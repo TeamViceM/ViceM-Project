@@ -7,6 +7,9 @@ behind one seam instead of being scrambled together on launch day.
 ViceM is an independent community project, not affiliated with Rockstar Games.
 It contains no code taken from any GPL project.
 
+## Live showcase (preview)
+https://www.youtube.com/watch?v=I1jo9uPKFog
+
 ## What is here
 
     apps/launcher/            the interface — React 18 + TypeScript (Vite)
