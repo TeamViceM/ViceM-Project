@@ -1,0 +1,95 @@
+[
+  {
+    "id": "bumps",
+    "tag": "devpost",
+    "title": "Bumps: a nudge from the people who play there",
+    "date": "2026-11-26",
+    "deck": "A vouch, not a verdict — three a day, live for three days, players only.",
+    "body": "Bumps are the community's way to say \"this deserves eyes now\": only players can cast one, each lasts three days, and you get three a day.",
+    "author": "the core devs",
+    "long": [
+      "Ratings answer a slow question: is this server good? A bump answers a fast one: where should people be looking right now? The two are deliberately separate systems — a bump never moves a rating, a ranking or the podium.",
+      "Only players can bump. A recorded session on a server unlocks the button, the same way it unlocks voting — a vouch from someone who has never been there is worth nothing.",
+      "Bumps cost something. You get three a day and each one is live for 72 hours, which makes a bump a rate rather than a tally: regulars keep vouching for the servers they keep playing, and a server the crowd stopped vouching for slides off the rail on its own. Withdraw any time; the slot comes back.",
+      "Bumps are for the under-served. Servers above the engagement ceiling cannot be bumped — they do not need the nudge — and neither can servers with a negative rating. The rail on Home is ranked by the last 24 hours, so it moves while you watch."
+    ]
+  },
+  {
+    "id": "welcome",
+    "tag": "announce",
+    "title": "Welcome to ViceM",
+    "date": "2026-11-23",
+    "deck": "The launcher for GTA VI multiplayer, built in the open.",
+    "body": "The launcher for GTA VI multiplayer, built in the open. This pre-alpha ships the full interface running on mock data — every screen you can click today is the real UI.",
+    "author": "the ViceM team",
+    "long": [
+      "ViceM exists for one job: make GTA VI multiplayer installable. One launcher, one masterlist, one click from browsing a community to standing in it — no forum threads full of mirrored .zip files, no \"disable your antivirus\" guides, no five competing updaters overwriting each other.",
+      "That job has two halves. The half you are looking at is the launcher itself: browse, judge, connect, stay informed. The other half — game detection, asset-pack downloads, process management — is the backend that slots in behind this same interface when the PC version of GTA VI exists.",
+      "Today this is a pre-alpha running entirely on mock data. That is a feature of the process, not a disclaimer we are embarrassed by: the interface is the part that takes years to get right, so it gets built and judged first. Every screen you can click is the real component, wired to a simulated masterlist.",
+      "A promise about honesty, because launchers are full of lies: player counts here are simulated and say so, ratings obey minimum-count floors (you will never see \"100% positive\" off two votes), and nothing on the front page is paid placement. Featured rows are labeled editorial picks. If we ever run actual advertising, it will look like advertising.",
+      "Welcome aboard. Watch this page — everything gets posted here first."
+    ]
+  },
+  {
+    "id": "launch-plan",
+    "tag": "devpost",
+    "title": "The launch-day plan",
+    "date": "2026-11-23",
+    "deck": "UI-first, so launch day is a backend swap — not a from-scratch scramble.",
+    "body": "We're building UI-first so that when GTA VI lands on PC, the technical side slots into existing interfaces instead of a from-scratch scramble. Game detection, the updater, and the vicem:// protocol are all scaffolded for that day.",
+    "author": "the core devs",
+    "long": [
+      "GTA VI ships to consoles first. The PC date is unknown, and we are treating that as runway rather than a wall — the scarce resource on launch day is never ideas, it is integration time.",
+      "The whole interface talks to a single DataSource seam. Today its mock implementation simulates a masterlist; tomorrow a Tauri-backed implementation calls vicem-core commands, and no component will know the difference. Game detection, the updater, and the vicem:// deep-link protocol are scaffolded behind the same line.",
+      "So PC launch day is a swap, not a scramble: point install detection at the real thing, flip the masterlist live, ship the same UI you have been clicking for months.",
+      "One line we will not cross early: nothing touches game files while there is no official position on modifications. Until then, ViceM reads metadata only — versions, manifests, counts. The join button rehearses its full state machine against a mock so the real one is a drop-in, not a rewrite."
+    ]
+  },
+  {
+    "id": "0-1-0",
+    "tag": "patch",
+    "title": "Pre-alpha 0.1.0",
+    "date": "2026-11-23",
+    "deck": "First scaffold: every screen of the launcher, running on the mock masterlist.",
+    "body": "First scaffold: Home, Servers (discover/favorites/history + detail pane), Direct Connect, Settings, first-run wizard, splash, and the mock masterlist with live player counts.",
+    "author": "the ViceM team",
+    "long": [
+      "What shipped: Home, Servers with the discover/favorites/history tabs and the detail pane, Direct Connect, Settings, the first-run wizard, the splash, and the mock masterlist underneath it all.",
+      "The mock breathes: player counts and ping drift every few seconds so the launcher feels alive before a real masterlist exists. It is labeled as simulation everywhere it shows up.",
+      "Known gaps, stated plainly: nothing persists beyond your settings, and joining does not connect you to anything — though the join flow runs its complete state chain (resolving, downloading, validating, launching) so the real backend inherits a finished flow rather than a stub.",
+      "Next up, in rough order: the announcements page you are reading right now, hover-card parity across every row, and the first pass of masterlist filtering built to survive contact with a real API."
+    ]
+  },
+  {
+    "id": "no-paid-placement",
+    "tag": "announce",
+    "title": "Masterlist policy: no paid placement",
+    "date": "2026-11-21",
+    "deck": "Ranking is earned. Featured rows are labeled editorial picks — never sold.",
+    "body": "No server can buy a position in ViceM. Not the default sort, not a category, not the front page. Ranking is earned through engagement and session votes; featured rows are labeled editorial picks.",
+    "author": "the ViceM team",
+    "long": [
+      "No server can buy a position in ViceM. Not the default sort, not a category, not the front page. This is policy before it is code, because retro-fitting integrity onto a marketplace is how marketplaces die.",
+      "What ranks servers: engagement (hours played across everyone, last thirty days) and session votes. Player count rewards being full; hours reward being loved. The leaderboard lets you switch the metric and see the difference — the podium is earned, not leased.",
+      "Featured rows are staff picks, and they say so — \"curated, not paid\" is printed under the heading. If promotion is ever sold, it will be a clearly labeled slot that never shares a surface with ranked results. Disguised advertising is a trust breach, and trust is the only currency a masterlist has.",
+      "New listings get a baseline-exposure guarantee through the fairness queue, so the chart cannot be locked in perpetuity by whoever arrived first. Discovery is a rotating duty, not a permanent property.",
+      "Enforcement: vote manipulation, inflated player counts, or misrepresenting a modpack gets a listing delisted. One strike policy while small, published process once it is not."
+    ]
+  },
+  {
+    "id": "rating-floors",
+    "tag": "devpost",
+    "title": "Why you'll never see '100% positive' from two votes",
+    "date": "2026-11-19",
+    "deck": "Minimum vote counts, two windows, session-weighted ballots.",
+    "body": "Below fifty votes a server is simply \"not yet rated\" — floors stop small samples from wearing big labels. Legendary needs 95% at 500+ votes. Ratings carry a 30-day window and an all-time window, and votes are weighted per play session.",
+    "author": "the core devs",
+    "long": [
+      "A server with two votes and two positive sessions is not \"100% positive\". It is unrated. Below fifty votes, ViceM says exactly that — small samples do not get to wear big labels.",
+      "The floors: legendary requires 95% positive at five hundred votes or more, excellent starts at 80%, and the grades step down through mixed and rough from there. The percentages are useless without the counts behind them, so the counts are always shown next to the label.",
+      "Every rating carries two windows: the last thirty days and all-time. A server that earned its halo in year one and rotted since will show its recent grade first — you see what you are actually joining, not what it used to be.",
+      "Votes are session-weighted: one ballot per play session, tied to time actually played. Bought accounts get expensive fast, and a coordinated bombing campaign has to actually play the game to land.",
+      "The vocabulary — Overwhelmingly Positive, Very Positive, Mixed — is borrowed from the store you already read these labels on, so none of it needs explaining. Familiar language, our thresholds, no surprises."
+    ]
+  }
+]

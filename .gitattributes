@@ -1,0 +1,10 @@
+# One line-ending convention in the repository, whatever the platform or Git's
+# own autocrlf: text is LF in the repository AND in the working copy. A Windows
+# batch file keeps CRLF, because cmd.exe reads it line by line.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.ico binary
+*.jpg binary
+*.woff2 binary
+*.mp4 binary

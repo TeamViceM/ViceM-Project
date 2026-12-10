@@ -1,0 +1,118 @@
+/* ViceM design tokens — docs/DESIGN.md is the source of truth. */
+:root {
+  /* surfaces */
+  --bg-0: #0b0c10;
+  --bg-1: #111319;
+  --bg-2: #171a22;
+  --bg-3: #1e2230;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.12);
+  /* opaque twins of the line colors (each composited on bg-2) — a
+     translucent hairline is 93% see-through and cover art bleeds through
+     it at fractional device pixels, reading as colored edge artifacts
+     once the hover overlay darkens the card interior */
+  --line-solid: #272a31;
+  --line-strong-solid: #33353d;
+
+  /* text */
+  --text-1: #f2f4f8;
+  --text-2: #9ba3b4;
+  /* was #5e6675 — 2.5:1 on bg-0, failed contrast while carrying real data
+     (row sub-lines, hosts, timestamps); ~4.5:1 now */
+  --text-3: #7a8394;
+
+  /* accents — pink acts, teal informs, amber warns */
+  --pink: #ff3d8a;
+  --pink-soft: rgba(255, 61, 138, 0.14);
+  --teal: #2ad4c4;
+  --teal-soft: rgba(42, 212, 196, 0.12);
+  --amber: #ffb454;
+  --amber-soft: rgba(255, 180, 84, 0.14);
+  --danger: #ff5c5c;
+  --danger-soft: rgba(255, 92, 92, 0.14);
+
+  /* grade ladder — one hue per rung; microlabels (global.css) and ribbons
+     (ui.css) share them so a theme can retune the whole ladder at once */
+  --grade-notorious: #e5484d;
+  --grade-toxic: var(--danger);
+  --grade-rough: #ff8a5c;
+  --grade-mixed: var(--amber);
+  --grade-good: #4ade80;
+  --grade-excellent: var(--teal);
+  --grade-legendary: #b26bff;
+  /* ribbon text per rung — dark on every rung except LEGENDARY */
+  --on-ribbon-notorious: #2b080a;
+  --on-ribbon-toxic: #2b080a;
+  --on-ribbon-rough: #241300;
+  --on-ribbon-mixed: #241300;
+  --on-ribbon-good: #14161d;
+  --on-ribbon-excellent: #04211f;
+  --on-ribbon-legendary: #fff;
+  /* text on the action accent — Noir flips the button to black-on-white */
+  --on-accent: #fff;
+  /* the two ambient glows behind everything (.vm-app::before) */
+  --ambient-a: rgba(255, 61, 138, 0.06);
+  --ambient-b: rgba(42, 212, 196, 0.045);
+
+  /* text scale — the five sizes that grow with the Text size setting
+     (microlabels ≤10.5px and display headings stay fixed on purpose) */
+  --text-scale: 1;
+  --fs-body: calc(13.5px * var(--text-scale));
+  --fs-small: calc(12.5px * var(--text-scale));
+  --fs-xs: calc(12px * var(--text-scale));
+  --fs-xxs: calc(11.5px * var(--text-scale));
+  --fs-3xs: calc(11px * var(--text-scale));
+
+  /* shell: the top bar's height (0 = left rail), where the content box starts
+     (.vm-content's padding-top — the bar plus its breathing room), the pin
+     offset of sticky surfaces, and the bar's glass tint (themes.css).
+     Sticky offsets are measured from the scroll container's CONTENT box, so
+     the padding already stands in for the bar and the pin itself is 0 —
+     adding the bar here pinned every sticky surface a second bar too low. */
+  --bar-h: 0px;
+  --content-top: 20px;
+  --sticky-top: 0px;
+  --glass: rgba(11, 12, 16, 0.72);
+
+  /* pointer feedback on surfaces — a faint wash over the dark themes, a faint
+     shade under the light one (a white wash on Daylight's paper is invisible,
+     and so is a white hairline). Rows take --hover, outlined controls take
+     --line-hover on their hover edge. */
+  --hover: rgba(255, 255, 255, 0.025);
+  --line-hover: rgba(255, 255, 255, 0.28);
+
+  /* the sunset family — full-bleed for branding, line variants for seams */
+  --grad-sunset: linear-gradient(100deg, #ff9e4a 0%, #ff3d8a 55%, #b26bff 100%);
+  --grad-sunset-v: linear-gradient(180deg, #ff9e4a, #ff3d8a 55%, #b26bff);
+  /* the ring/line variant: alphas chosen for EQUAL luminance over bg-0 (≈78)
+     so the hue travels orange → pink → violet without the ends reading
+     lighter than the middle — at 0.55 the orange end was luminance 100 and
+     every sunset-ringed card's left corners looked "whiter" than its edges */
+  --grad-sunset-line: linear-gradient(
+    100deg,
+    rgba(255, 158, 74, 0.4),
+    rgba(255, 61, 138, 0.65) 55%,
+    rgba(178, 107, 255, 0.55)
+  );
+
+  /* type */
+  --font-display: 'Outfit Variable', 'Segoe UI', sans-serif;
+  --font-body: 'Inter Variable', 'Segoe UI', sans-serif;
+  --font-mono: 'Cascadia Code', 'Consolas', monospace;
+
+  /* shape & motion — sharp. Rounded is for switches and play buttons only. */
+  --r-s: 4px;
+  --r-m: 6px;
+  --r-l: 8px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-fast: 150ms;
+  --t-med: 220ms;
+  /* sidebar toggle — long enough that the grid reflow reads as one motion */
+  --t-rail: 320ms;
+
+  /* elevation */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --glow-pink: 0 0 24px rgba(255, 61, 138, 0.35);
+  --ring: 0 0 0 3px rgba(255, 61, 138, 0.18);
+}

@@ -1,0 +1,43 @@
+[package]
+name = "vicem-runtime"
+description = "ViceM's runtime manager — the compat layer as a first-class object: catalog, Agility SDK, preflight, profiles, firewalled launch, telemetry, stop, backups, posture, the plugin pipe and the SixM session transport"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+vicem-core = { path = "../vicem-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+zip = { workspace = true }
+walkdir = { workspace = true }
+tar = { workspace = true }
+flate2 = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Wdk_System_SystemServices",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_IO",
+    "Win32_System_JobObjects",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Pipes",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_WindowsProgramming",
+    "Win32_UI_WindowsAndMessaging",
+] }
+# DXGI is a COM API and windows-sys 0.61 no longer carries it (the layer's own
+# snapshot takes it from here too): the adapter read in preflight uses the full crate.
+windows = { version = "0.62", features = [
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+] }
+
+[dev-dependencies]
+tempfile = "3"

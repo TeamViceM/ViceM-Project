@@ -1,0 +1,722 @@
+[
+  {
+    "serverId": "vice-nights",
+    "id": "vice-nights-p1",
+    "tag": "news",
+    "title": "The trial of Marcus Vale: jury call is Wednesday",
+    "deck": "Citizens sit the bench. The verdict writes the next arc — in character, on the record.",
+    "body": [
+      "Marcus Vale stands for the docks fire. Twelve citizen jurors, two player judges, and a verdict that stays canon whichever way it lands. Jurors are drawn from the whitelist roster at 20:00 on the night; if you are picked and do not show, it is a strike.",
+      "The gallery is open to everyone with a character. Press passes for the news faction — bring a notebook, not a pistol."
+    ],
+    "daysAgo": 0.4
+  },
+  {
+    "serverId": "vice-nights",
+    "id": "vice-nights-p2",
+    "tag": "patch",
+    "title": "3.7.2: a new phone, a quieter radio, forty fixes",
+    "deck": "The custom phone was rebuilt from scratch; the business ledger stops doubling sales.",
+    "body": [
+      "The phone's contact list now holds two hundred names, the radio remembers where each station was left, and the streaming app no longer drops a broadcast when a streamer walks indoors. Underneath: forty fixes from the October report thread.",
+      "Business owners: the ledger no longer counts a sale twice when the buyer reconnects mid-purchase. Balances were not touched."
+    ],
+    "daysAgo": 6
+  },
+  {
+    "serverId": "vice-nights",
+    "id": "vice-nights-p3",
+    "tag": "event",
+    "title": "Open floor at city hall",
+    "deck": "Bring your gripes and your permits. The council answers, in character.",
+    "body": [
+      "Once a month the council leaves the chamber and takes the floor: permit disputes, business grants, a complaint about the tow company. Five minutes each, a bell at four.",
+      "It is RP, not a town hall script — come as your character, and the minutes go in the city record."
+    ],
+    "daysAgo": 4
+  },
+  {
+    "serverId": "leonida-life",
+    "id": "leonida-life-p1",
+    "tag": "news",
+    "title": "Housing: mortgage rates drop to 4.1% on Monday",
+    "deck": "The central bank's first cut this season. Pre-approvals open at 09:00.",
+    "body": [
+      "The player-run central bank voted six to two to cut the mortgage rate from 5.6% to 4.1%, the first move since the spring. Pre-approvals open Monday at 09:00 at city hall; bring two weeks of payslips from your career.",
+      "Landlords: the rental cap moves with it. Contracts signed before Monday keep their old rate until renewal."
+    ],
+    "daysAgo": 1.2
+  },
+  {
+    "serverId": "leonida-life",
+    "id": "leonida-life-p2",
+    "tag": "event",
+    "title": "Court in session: jury call Thursday",
+    "deck": "Player judges, real cases. Only whitelisted members sit the bench.",
+    "body": [
+      "Thursday's docket: a fraud case from the property office, an appeal against a towing fine, and the first reading of the new business-zoning rule. Jurors are called at 19:30 sharp.",
+      "The bench is whitelisted members only; the public gallery is open to any character with a reason to be there."
+    ],
+    "daysAgo": 3
+  },
+  {
+    "serverId": "leonida-life",
+    "id": "leonida-life-p3",
+    "tag": "patch",
+    "title": "5.2.0: faction turf now shifts by the hour",
+    "deck": "Turf is no longer a weekly paint job — it moves as people actually hold it.",
+    "body": [
+      "Faction territory now updates every game hour from who is standing on it, not from a Sunday snapshot. A crew that holds a corner all week keeps it; a crew that logs off loses it by degrees.",
+      "Also in 5.2.0: the job list gained eight careers, including paramedic and court clerk, and the mortgage paperwork no longer eats the first page."
+    ],
+    "daysAgo": 9
+  },
+  {
+    "serverId": "ocean-drive",
+    "id": "ocean-drive-p1",
+    "tag": "event",
+    "title": "Friday: the neon strip cruise is back",
+    "deck": "Meet at the marina, roll out at 20:15. Custom cars welcome, stock tolerated.",
+    "body": [
+      "This Friday's route is the old one: marina, the strip, the causeway, back for the sunset. Roll-out is 20:15 sharp and nobody waits for a stock sedan, sorry.",
+      "The DJ booth is on the north pier from 19:00. If you are bringing something loud, tell the marshals at the gate."
+    ],
+    "daysAgo": 0.6
+  },
+  {
+    "serverId": "ocean-drive",
+    "id": "ocean-drive-p2",
+    "tag": "news",
+    "title": "Car meets get a permanent home on the pier",
+    "deck": "Every Saturday from this week: the north pier, a live DJ, no whitelist.",
+    "body": [
+      "The Saturday meets were drifting between parking lots all summer. From this week they have a home: the north pier, a booth, a DJ, and a marshal who will tell you to turn it down exactly once.",
+      "Stock cars are fine. What is not fine is bumping the line at the exit."
+    ],
+    "daysAgo": 5
+  },
+  {
+    "serverId": "ocean-drive",
+    "id": "ocean-drive-p3",
+    "tag": "patch",
+    "title": "1.9.4: the garage-anywhere menu gets a search box",
+    "deck": "Finally. Also: twelve cars added, three retired.",
+    "body": [
+      "The garage menu — all twelve pages of it — now has a search box. Type the name, press enter, the car is behind you. Twelve cars were added and three that nobody drove were retired to make room.",
+      "Spawn limits per district stay: four cars in ten minutes. The marshals can still see the counter."
+    ],
+    "daysAgo": 11
+  },
+  {
+    "serverId": "keys-racing",
+    "id": "keys-racing-p1",
+    "tag": "event",
+    "title": "Season 3 finale: the decider, tonight",
+    "deck": "A grid of twenty-four, stewards on, one race to settle the championship.",
+    "body": [
+      "It comes down to one race: forty-nine points between the top two, a grid of twenty-four, and a trophy that has never left the Keys. Qualifying is one shot, one lap; the race is thirty.",
+      "Stewards are on for the whole session. Track limits are a warning, then a three-second penalty, then a stop-and-go."
+    ],
+    "daysAgo": 0.2
+  },
+  {
+    "serverId": "keys-racing",
+    "id": "keys-racing-p2",
+    "tag": "news",
+    "title": "Season 4: prizes, a bigger grid, and a slower kerb",
+    "deck": "Sign-ups open after the finale. The kerb at the chicane is being lowered.",
+    "body": [
+      "Season 4 starts in three weeks. Sign-ups open right after tonight's race, the grid grows from twenty-four to thirty, and the prize fund is real this time — details with the entry list.",
+      "The chicane kerb is being lowered. It has ended four races this season; it will not end the next one."
+    ],
+    "daysAgo": 4
+  },
+  {
+    "serverId": "keys-racing",
+    "id": "keys-racing-p3",
+    "tag": "patch",
+    "title": "2.1.0: telemetry now exports to the lap archive",
+    "deck": "Every ranked lap is downloadable, with the steward's notes.",
+    "body": [
+      "Telemetry from every ranked session now writes to the lap archive at the end of the race, not the end of the week. You can download any of your own laps, and the stewards' notes come with them.",
+      "The archive search also accepts a car name now, which it should have from day one."
+    ],
+    "daysAgo": 13
+  },
+  {
+    "serverId": "port-gellhorn-milsim",
+    "id": "port-gellhorn-milsim-p1",
+    "tag": "news",
+    "title": "Operation Blue Heron: Saturday 19:00 UTC",
+    "deck": "A two-phase op out of the port. The attendance sheet is open.",
+    "body": [
+      "Blue Heron runs Saturday at 19:00 UTC: a convoy escort to the marsh depot, then a night defence when it goes wrong. Two phases, one life per phase, medics on both.",
+      "The attendance sheet is open until Friday midnight. If you sign and do not show, it is the usual strike — three and you wait a cycle."
+    ],
+    "daysAgo": 1
+  },
+  {
+    "serverId": "port-gellhorn-milsim",
+    "id": "port-gellhorn-milsim-p2",
+    "tag": "patch",
+    "title": "Modset 4.0.1: a smaller download, a fixed night vision",
+    "deck": "The modset drops six hundred megabytes; the tube no longer washes out indoors.",
+    "body": [
+      "The modset is 1.5 GB this cycle, down from 2.1: the map pack was re-packed and three duplicate terrain files were removed. Night vision no longer washes out when you step indoors, and the radio now keeps its last volume.",
+      "Auto-install on join covers the update. Delete your old mods folder if the launcher complains."
+    ],
+    "daysAgo": 8
+  },
+  {
+    "serverId": "port-gellhorn-milsim",
+    "id": "port-gellhorn-milsim-p3",
+    "tag": "event",
+    "title": "After-action: Blue Egret — the report and the fixes",
+    "deck": "What went wrong on the bridge, and the two rule changes that come from it.",
+    "body": [
+      "Blue Egret's after-action is posted in full on the forum: the bridge crossing took eleven minutes longer than planned because the lead vehicle lost its radio and nobody called the halt.",
+      "Two changes: every vehicle carries a spare long-range antenna, and the halt call now belongs to anyone who sees a problem, not just the element lead."
+    ],
+    "daysAgo": 15
+  },
+  {
+    "serverId": "ambrosia-dm",
+    "id": "ambrosia-dm-p1",
+    "tag": "news",
+    "title": "This week's rotation: gun game, then the shipyard only",
+    "deck": "Gun game Monday to Wednesday; the shipyard, all modes, until Sunday.",
+    "body": [
+      "The rotation this week is short on purpose: gun game takes Monday through Wednesday, then from Thursday every mode moves to the shipyard map, all day, until the ladder resets on Sunday.",
+      "The shipyard got its spawn points redone last patch, so give it another chance if you quit it in October."
+    ],
+    "daysAgo": 0.8
+  },
+  {
+    "serverId": "ambrosia-dm",
+    "id": "ambrosia-dm-p2",
+    "tag": "patch",
+    "title": "1.3.7: spawn protection now ends when you fire",
+    "deck": "The two-second shield was being used to walk into rooms. Not any more.",
+    "body": [
+      "Spawn protection still gives you two seconds, but it drops the instant you fire instead of lasting the full timer. Walking into a room behind the shield was never the plan.",
+      "Also: the killfeed now shows the arena's current mode tag, so a clip can prove what it was."
+    ],
+    "daysAgo": 7
+  },
+  {
+    "serverId": "ambrosia-dm",
+    "id": "ambrosia-dm-p3",
+    "tag": "event",
+    "title": "Ladder reset Sunday night — prizes for the top eight",
+    "deck": "The season ends; the top eight get the banner and the crate.",
+    "body": [
+      "The seasonal ladder resets Sunday at 23:59. The top eight keep the season banner on their card and get this season's crate; everyone else keeps their career stats and starts the climb again.",
+      "The last thirty minutes always get busy. Expect queues."
+    ],
+    "daysAgo": 3
+  },
+  {
+    "serverId": "vice-drift",
+    "id": "vice-drift-p1",
+    "tag": "event",
+    "title": "Tandem night moves to the foundry district",
+    "deck": "Thursday, 21:00. Two runs per driver, chase car on the outside.",
+    "body": [
+      "Tandem night moves to the foundry district this Thursday: wider entries, a longer straight between the warehouses, and room for a chase car on the outside line.",
+      "Two runs per driver in the first hour, then open pits. No grip tyres on the course — the policy is strict and the marshals can read a sidewall."
+    ],
+    "daysAgo": 1.5
+  },
+  {
+    "serverId": "vice-drift",
+    "id": "vice-drift-p2",
+    "tag": "news",
+    "title": "The regulars' build showcase: eight cars, no trash talk",
+    "deck": "A monthly show of the builds that get driven, not just photographed.",
+    "body": [
+      "The showcase is back: eight builds picked by the marshals for being driven hard rather than trailered. This month there is a tow truck with a turbo straight-six and a sedan on steelies that outruns both of the GT wings.",
+      "The rule for the comments thread is the rule for the pits: talk about the car, not the person. We have had enough of the other kind."
+    ],
+    "daysAgo": 12
+  },
+  {
+    "serverId": "vice-drift",
+    "id": "vice-drift-p3",
+    "tag": "patch",
+    "title": "2.6.3: the no-grip check moves to the launcher side",
+    "deck": "Tyre checks happen before you load in now, not after your first run.",
+    "body": [
+      "The tyre check used to run when you crossed the timing line. Now it runs before you load in, so a build that breaks the no-grip policy is refused at the door with a reason instead of being flagged mid-run.",
+      "Forty-one new parts in the tuning catalogue, mostly suspension and old-school wheels."
+    ],
+    "daysAgo": 20
+  },
+  {
+    "serverId": "grassrivers",
+    "id": "grassrivers-p1",
+    "tag": "event",
+    "title": "Hurricane weekend: build the shelter before it lands",
+    "deck": "A category three rolls in Saturday. Bring planks; leave with a base.",
+    "body": [
+      "The storm makes landfall Saturday evening and runs through the night. Before it does, the shelter at the ranger station needs walls, a roof and a generator — materials are in the donation chest at the gate.",
+      "After it passes: the wetlands get a week of storm damage, new salvage spawns, and the canoe routes close until the water drops."
+    ],
+    "daysAgo": 1.8
+  },
+  {
+    "serverId": "grassrivers",
+    "id": "grassrivers-p2",
+    "tag": "patch",
+    "title": "0.9.2: base decay is paused until a week has passed",
+    "deck": "Decay now starts on the eighth day away, not the second.",
+    "body": [
+      "Base decay was punishing people with jobs. From 0.9.2 a base starts decaying on the eighth day without its owner, not the second, and the tool cupboard shows the countdown in days rather than percent.",
+      "Crafting got a queue: line up five of the same recipe and walk away."
+    ],
+    "daysAgo": 10
+  },
+  {
+    "serverId": "grassrivers",
+    "id": "grassrivers-p3",
+    "tag": "news",
+    "title": "Scavenge economy: the trader buys pelts again",
+    "deck": "The fur trader is back at the north camp, with a price list.",
+    "body": [
+      "The fur trader returns to the north camp after a long absence. Prices are posted on the cabin wall: deer, boar, gator, and the odd condor if you can get one. Pelts only, no meat.",
+      "The meat stove at the same camp is a cookfire for anyone — that part never closed."
+    ],
+    "daysAgo": 25
+  },
+  {
+    "serverId": "kelly-cnr",
+    "id": "kelly-cnr-p1",
+    "tag": "event",
+    "title": "Heist night: the Kelly County vault",
+    "deck": "Both sides sign up at the courthouse. The bounty board doubles.",
+    "body": [
+      "Friday's heist is the big one: the county vault. Robbers sign up at the courthouse by 19:00, the sheriff picks the KCPD roster at 19:30, and the plan is whatever the crew can agree on in between.",
+      "The bounty board doubles for the night, and the cells stay open an hour longer for whoever gets caught."
+    ],
+    "daysAgo": 0.5
+  },
+  {
+    "serverId": "kelly-cnr",
+    "id": "kelly-cnr-p2",
+    "tag": "news",
+    "title": "Bounty board: wanted players now show their last known car",
+    "deck": "A small change to a much-used board.",
+    "body": [
+      "The bounty board now lists a wanted player's last known vehicle next to the reward. It is not a tracker — it is what a witness saw — but a pink Buccaneer on a county road is still a pink Buccaneer.",
+      "Bounties still expire after seventy-two hours. The board no longer shows expired entries at all."
+    ],
+    "daysAgo": 9
+  },
+  {
+    "serverId": "kelly-cnr",
+    "id": "kelly-cnr-p3",
+    "tag": "patch",
+    "title": "3.3.0: cuffs take three seconds, not one",
+    "deck": "Getting cuffed is now something you can see coming.",
+    "body": [
+      "Cuffing takes three seconds with a progress ring, up from one instant, and breaks if the officer takes a hit. It gives the robber one last decision to make.",
+      "Also: the vault door no longer opens through the wall if you stand at the wrong angle. We know who you are."
+    ],
+    "daysAgo": 16
+  },
+  {
+    "serverId": "mount-kalaga",
+    "id": "mount-kalaga-p1",
+    "tag": "news",
+    "title": "Still here — a word about October",
+    "deck": "The owner has been away; the regulars are keeping the lights on.",
+    "body": [
+      "A short honest note. The owner has been gone since early October and has not answered messages. In the meantime the trail route markers got fixed and the Friday fish-and-camp is still running because four regulars show up to run it.",
+      "If you are waiting on a whitelist application or a plot request, those are stuck until the owner returns. We are sorry. The trails are open."
+    ],
+    "daysAgo": 30
+  },
+  {
+    "serverId": "mount-kalaga",
+    "id": "mount-kalaga-p2",
+    "tag": "event",
+    "title": "Friday: fish and camp at the north lake",
+    "deck": "The regulars' standing invite. Bring a slow car and bait.",
+    "body": [
+      "Every Friday at 21:00 the regulars meet at the north lake: a trail run up, fishing until the box is full, a campfire, and a careful drive down. Any off-roader is welcome, stock or built.",
+      "There is no prize and no sign-up. It is just the thing we do."
+    ],
+    "daysAgo": 34
+  },
+  {
+    "serverId": "mount-kalaga",
+    "id": "mount-kalaga-p3",
+    "tag": "news",
+    "title": "Trail markers fixed on the east switchbacks",
+    "deck": "The missing markers on the east route are back, with reflectors.",
+    "body": [
+      "The east switchbacks lost most of their route markers over the summer. They are back, with reflective plates this time, so the night runs no longer end with someone's truck in a creek.",
+      "The camping site at the top has firewood in the locker again. Leave it tidier than you found it."
+    ],
+    "daysAgo": 60
+  },
+  {
+    "serverId": "hafen-nights",
+    "id": "hafen-nights-p1",
+    "tag": "event",
+    "title": "Samstags-Show am Hafen: diese Woche offen für alle",
+    "deck": "Cruising, Show-Builds, keine Whitelist. Treffpunkt 20:00 am Hauptkai.",
+    "body": [
+      "Am Samstag ist wieder Show am Hafen: Treffpunkt 20:00 am Hauptkai, ab 21:00 Cruising durch die Hafenkurve. Jeder ist willkommen, ganz egal ob Show-Build oder Alltagsauto.",
+      "Wer etwas vorführen will, meldet sich vor 20:30 an der Booth. Die Anlage ist diesmal größer."
+    ],
+    "daysAgo": 2
+  },
+  {
+    "serverId": "hafen-nights",
+    "id": "hafen-nights-p2",
+    "tag": "news",
+    "title": "Crew-Garagen: die Warteliste ist weg",
+    "deck": "Ab sofort bekommt jede Crew mit drei aktiven Mitgliedern eine Garage.",
+    "body": [
+      "Die Warteliste für Crew-Garagen ist abgeschafft. Jede Crew mit mindestens drei aktiven Mitgliedern bekommt auf Antrag eine Garage mit gemeinsamem Lager und einem Dyno-Platz.",
+      "Anmeldung über das Crew-Menü im Hafenbüro. Die alte Reihenfolge wird dabei nicht mehr berücksichtigt."
+    ],
+    "daysAgo": 8
+  },
+  {
+    "serverId": "hafen-nights",
+    "id": "hafen-nights-p3",
+    "tag": "patch",
+    "title": "1.1.0: Der Dyno misst jetzt auch oberhalb von 300",
+    "deck": "Und der Teilemarkt merkt sich eure Suche.",
+    "body": [
+      "Der Dyno brach bisher bei 300 km/h ab. Jetzt misst er bis 400, und die Kurve lässt sich als Bild speichern. Der Teilemarkt merkt sich die letzte Suche und die Sortierung.",
+      "Auf der Karte stimmten zwei Zufahrten nicht mit den Toren überein; das ist korrigiert."
+    ],
+    "daysAgo": 14
+  },
+  {
+    "serverId": "neon-kart",
+    "id": "neon-kart-p1",
+    "tag": "news",
+    "title": "Friday rotation: four new tracks, one old one retires",
+    "deck": "The rotation lands at 18:00; the lobby chat gets a mute button.",
+    "body": [
+      "Friday's rotation brings four new tracks — a harbour sprint, a rooftop figure-eight and two we are not spoiling — and retires the car park loop that everyone quit on sight.",
+      "The lobby chat gets a mute button this time as well. Use it. We are tired of writing the same apology."
+    ],
+    "daysAgo": 0.7
+  },
+  {
+    "serverId": "neon-kart",
+    "id": "neon-kart-p2",
+    "tag": "patch",
+    "title": "1.0.2: rubber-banding is gone from ranked",
+    "deck": "It was in the code. It is not any more. We are sorry.",
+    "body": [
+      "Ranked races had a small catch-up boost for the last three karts. It was meant to keep fields together; in practice it punished clean driving. It is removed from ranked and stays only in casual lobbies, where the room is told.",
+      "The standings now say so on the results screen."
+    ],
+    "daysAgo": 22
+  },
+  {
+    "serverId": "neon-kart",
+    "id": "neon-kart-p3",
+    "tag": "event",
+    "title": "Weekly league, week six: the standings",
+    "deck": "Twelve points cover the top five with two weeks to go.",
+    "body": [
+      "Week six is in the books and the top five are covered by twelve points with two weeks left. This week's tracks are the harbour sprint and the old figure-eight; races are Tuesday and Thursday at 20:00.",
+      "Standings and every heat are on the league page."
+    ],
+    "daysAgo": 5
+  },
+  {
+    "serverId": "grand-palm",
+    "id": "grand-palm-p1",
+    "tag": "event",
+    "title": "Build contest: a Vice dream home, deadline Sunday",
+    "deck": "Plot 12 is the canvas. Visitor voting all next week.",
+    "body": [
+      "This month's contest is a Vice dream home on plot twelve: any style, any budget, built in a week. Entries close Sunday at midnight and the plot is frozen until judging.",
+      "Visitors vote all next week at the gate board. The winner keeps the plot for the season and picks next month's brief."
+    ],
+    "daysAgo": 4.5
+  },
+  {
+    "serverId": "grand-palm",
+    "id": "grand-palm-p2",
+    "tag": "news",
+    "title": "Mentorship: twelve new builders paired this month",
+    "deck": "And we are looking for six more mentors for the winter.",
+    "body": [
+      "Twelve new builders were paired with mentors this month, and four of them have already finished a first build on their own plot. For the winter intake we need six more mentors — a couple of evenings a week, no teaching degree required.",
+      "Sign the sheet at the community hall if you can spare the time."
+    ],
+    "daysAgo": 18
+  },
+  {
+    "serverId": "grand-palm",
+    "id": "grand-palm-p3",
+    "tag": "patch",
+    "title": "2.0.0: plots get a second floor without a request",
+    "deck": "And the plot cap rises to four for crew builds.",
+    "body": [
+      "Plots now include a second floor by default; the old height request form is gone. The cap rises to four plots per player for crew builds, with the crew named on each.",
+      "Forty new props as well, mostly windows and railings, which is what people kept asking for."
+    ],
+    "daysAgo": 27
+  },
+  {
+    "serverId": "downtown-vice",
+    "id": "downtown-vice-p1",
+    "tag": "event",
+    "title": "Season 4: the docks open on Friday",
+    "deck": "A new district, new plots. Applications for the docks close at midnight.",
+    "body": [
+      "Season 4 opens Friday with the docks: a new district of warehouses, container plots and a fish market that actually buys fish. Forty dockside jobs go live with it.",
+      "Applications for the new plots close Thursday at midnight; the list is posted Friday morning outside city hall."
+    ],
+    "daysAgo": 2.5
+  },
+  {
+    "serverId": "downtown-vice",
+    "id": "downtown-vice-p2",
+    "tag": "news",
+    "title": "Elections: candidate filing opens next week",
+    "deck": "The player-run government changes hands in a month. Run, or vote.",
+    "body": [
+      "Candidate filing for the city government opens Monday and runs for ten days. Any character with thirty days in the city can file for council; mayor needs a council term behind them.",
+      "Debates are in character on the courthouse steps. The press faction moderates, as last season."
+    ],
+    "daysAgo": 7
+  },
+  {
+    "serverId": "downtown-vice",
+    "id": "downtown-vice-p3",
+    "tag": "patch",
+    "title": "7.1.3: a player kill leaves a two-week mark, not a life sentence",
+    "deck": "Hardcore stays hardcore; the paperwork gets shorter.",
+    "body": [
+      "Character kills now leave a two-week entry on the record of the killer rather than a permanent one. The death is still final for the victim — that is the server — but a player killer is no longer marked for life by a single night.",
+      "Also: death certificates print at the hospital, and the eighty-job list gained court clerk and dockhand."
+    ],
+    "daysAgo": 17
+  },
+  {
+    "serverId": "hamlet-trucking",
+    "id": "hamlet-trucking-p1",
+    "tag": "event",
+    "title": "Convoy night: the coast run, Thursday 20:00",
+    "deck": "Forty rigs last week. Bring a CB and patience.",
+    "body": [
+      "Thursday's convoy is the coast run: depot to the port, the long way, with the overtaking rule relaxed for the night. Meet at the depot for 19:45 for a 20:00 roll.",
+      "Forty trucks made it last week and nobody ended up in a ditch, which is a record. Company banners welcome on the trailers."
+    ],
+    "daysAgo": 1.1
+  },
+  {
+    "serverId": "hamlet-trucking",
+    "id": "hamlet-trucking-p2",
+    "tag": "news",
+    "title": "Companies: the fleet page shows maintenance now",
+    "deck": "A company's trucks, their condition, who is driving what.",
+    "body": [
+      "Company owners get a fleet page: every truck, its condition, the last driver and the next service. No more finding out that the wheel came off on the highway.",
+      "Drivers can see the same page for the trucks they are allowed to take. Maintenance costs come off the company account as before."
+    ],
+    "daysAgo": 14
+  },
+  {
+    "serverId": "hamlet-trucking",
+    "id": "hamlet-trucking-p3",
+    "tag": "patch",
+    "title": "1.4.9: trailers stop sliding on dry roads",
+    "deck": "The physics fix, plus a toll road that charges the right truck.",
+    "body": [
+      "Trailers no longer slide as if on ice at low speed on dry tarmac; wet roads still do, as they should. The toll road on the north route was charging the wrong account — it now bills the company whose trailer it is.",
+      "The job board also shows the distance to the second drop-off for multi-stop contracts."
+    ],
+    "daysAgo": 21
+  },
+  {
+    "serverId": "fight-club",
+    "id": "fight-club-p1",
+    "tag": "news",
+    "title": "Ranking da semana: duas vagas na classe média",
+    "deck": "O top 8 da classe média está com duas vagas abertas até domingo.",
+    "body": [
+      "Dois lutadores da classe média subiram de categoria e deixaram vagas no top 8. Para disputar, são precisas pelo menos cinco lutas registradas e um desafio marcado até domingo na academia.",
+      "As lutas vale-vaga acontecem na terça, a partir das 21:00, no ringue de baixo. Luta livre é bem-vinda, como sempre."
+    ],
+    "daysAgo": 1.3
+  },
+  {
+    "serverId": "fight-club",
+    "id": "fight-club-p2",
+    "tag": "event",
+    "title": "Noite de desafios abertos: quinta, todas as categorias",
+    "deck": "Sem ranking em jogo. Quem quiser entrar, coloca o nome na lista.",
+    "body": [
+      "Quinta é noite de desafios abertos: sem pontos, sem ranking, só luta. A lista abre às 20:00 no ringue principal e as categorias são montadas na hora, por peso.",
+      "Leve o seu material de treino. As regras continuam as mesmas: sem arma, sem desculpa."
+    ],
+    "daysAgo": 3.4
+  },
+  {
+    "serverId": "fight-club",
+    "id": "fight-club-p3",
+    "tag": "patch",
+    "title": "2.2.1: o placar agora mostra o que contou",
+    "deck": "Cada golpe pontuado aparece no replay, com o motivo.",
+    "body": [
+      "O placar mostrava só o total. Agora o replay mostra cada golpe que pontuou e por quê: limpo, contra-ataque ou derrubada. Dá para revisar a luta inteira depois.",
+      "Corrigimos também a contagem de tempo no clinche, que passava do limite em lutas de cinco rounds."
+    ],
+    "daysAgo": 12
+  },
+  {
+    "serverId": "crosstown",
+    "id": "crosstown-p1",
+    "tag": "news",
+    "title": "Sobre o ladder ranqueado: o que vamos fazer",
+    "deck": "O reset quebrou a confiança. Aqui está o plano para consertar.",
+    "body": [
+      "O reset do ladder apagou duas temporadas de pontos de uma hora para outra. Erro nosso. Os pontos antigos já foram restaurados a partir do backup, e a tabela de hoje é a tabela de antes do reset.",
+      "O ladder volta na segunda, com regras claras postadas no fórum: quando reseta, o que conta e quem auditou. Sem surpresa desta vez."
+    ],
+    "daysAgo": 0.9
+  },
+  {
+    "serverId": "crosstown",
+    "id": "crosstown-p2",
+    "tag": "event",
+    "title": "Guerra de bairro no fim de semana: Norte contra Sul",
+    "deck": "Os clãs escolhem os cantos. Cinco contra cinco, melhor de nove.",
+    "body": [
+      "Sábado tem guerra de bairro: os clãs do Norte contra os do Sul, melhor de nove, cinco de cada lado. O mapa é a avenida inteira e cada clã escolhe três cantos de largada até sexta.",
+      "A lista de jogadores fica no posto de gasolina. Vaga reservada só com clã confirmado."
+    ],
+    "daysAgo": 6
+  },
+  {
+    "serverId": "crosstown",
+    "id": "crosstown-p3",
+    "tag": "patch",
+    "title": "4.4.2: o respawn não deixa mais você nascer na frente da mira",
+    "deck": "E o placar do time não congela mais no fim da rodada.",
+    "body": [
+      "O ponto de renascimento agora escolhe o lugar mais longe do último atirador a te matar, dentro do seu lado do mapa. Acabou nascer de costas para o time inimigo.",
+      "O placar do time congelava na última rodada; foi corrigido, e o resultado aparece certo na tela final."
+    ],
+    "daysAgo": 19
+  },
+  {
+    "serverId": "vice-shores",
+    "id": "vice-shores-p1",
+    "tag": "event",
+    "title": "Carreras ilegales esta noche: el malecón, 23:00",
+    "deck": "Sin inscripción. La salida se anuncia por radio a las 22:45.",
+    "body": [
+      "Esta noche hay carreras por el malecón a partir de las 23:00. No hay inscripción: la salida se anuncia por la radio del servidor a las 22:45 y el recorrido no se repite.",
+      "La policía del servidor no participa, pero los del semáforo no esperan a nadie. Trae un coche que frene."
+    ],
+    "daysAgo": 0.3
+  },
+  {
+    "serverId": "vice-shores",
+    "id": "vice-shores-p2",
+    "tag": "news",
+    "title": "Quedada de barcos y aviones: domingo en la marina",
+    "deck": "Un paseo tranquilo hasta las islas. Todo el mundo invitado.",
+    "body": [
+      "El domingo quedamos en la marina con barcos y aviones para un paseo hasta las islas y vuelta. Salimos a las 19:00 y volvemos cuando se acabe la cerveza.",
+      "No hace falta tener vehículo: siempre sobra un asiento en algún yate. La gente nueva es bienvenida, como siempre."
+    ],
+    "daysAgo": 7.2
+  },
+  {
+    "serverId": "vice-shores",
+    "id": "vice-shores-p3",
+    "tag": "patch",
+    "title": "1.2.0: las fiestas de la playa ya no se caen a medianoche",
+    "deck": "El sonido del escenario ya no se corta y el bar sirve más rápido.",
+    "body": [
+      "Las fiestas de la playa se caían justo a medianoche porque el escenario perdía la fuente de sonido. Arreglado. El bar de la playa también atiende más rápido: tres pedidos a la vez en vez de uno.",
+      "El muelle nuevo, al norte, tiene combustible para lanchas y avionetas."
+    ],
+    "daysAgo": 28
+  },
+  {
+    "serverId": "rockridge",
+    "id": "rockridge-p1",
+    "tag": "patch",
+    "title": "3.0.4: el reinicio de la economía, en detalle",
+    "deck": "Qué se conserva, qué se pierde y qué pasa con tu negocio. Léelo antes de entrar.",
+    "body": [
+      "El reinicio de la economía llega con esta versión. Se conservan las casas y los vehículos comprados; se reinician el efectivo por encima de cincuenta mil y los negocios que llevan un mes cerrados. Nada más se toca.",
+      "Si tu negocio se vio afectado por error, abre un hilo en el foro antes del domingo y lo revisamos caso por caso."
+    ],
+    "daysAgo": 2.2
+  },
+  {
+    "serverId": "rockridge",
+    "id": "rockridge-p2",
+    "tag": "news",
+    "title": "La prensa de Rockridge busca reporteros",
+    "deck": "Tres plazas para el periódico de la ciudad. Se escribe en personaje.",
+    "body": [
+      "El periódico de la ciudad abre tres plazas de reportero. Se escribe en personaje, con fuente y firma, y el periódico sale dos veces por semana en el tablón del ayuntamiento.",
+      "Interesados: una nota al despacho de redacción, en el centro. No hace falta experiencia; sí puntualidad."
+    ],
+    "daysAgo": 5.5
+  },
+  {
+    "serverId": "rockridge",
+    "id": "rockridge-p3",
+    "tag": "event",
+    "title": "Juicio en el juzgado: el caso de la banda del puerto",
+    "deck": "Jurado popular el viernes a las 21:00. El público puede entrar.",
+    "body": [
+      "El viernes a las 21:00 se juzga en el juzgado de Rockridge el caso de la banda del puerto: seis imputados, dos jueces jugador y un jurado de ocho ciudadanos sorteados entre los inscritos.",
+      "La galería está abierta a cualquier personaje. La prensa tiene dos asientos reservados."
+    ],
+    "daysAgo": 9.5
+  },
+  {
+    "serverId": "hd-universe",
+    "id": "hd-universe-p1",
+    "tag": "news",
+    "title": "Rencontre hebdomadaire : les classiques de Leonida",
+    "deck": "Mercredi 21:00, trois courses, qualification en un tour.",
+    "body": [
+      "Mercredi à 21:00, trois courses sur les classiques de Leonida : le circuit du port, la boucle du centre-ville et le tracé de nuit. Qualification en un tour, départ sur la grille.",
+      "Inscriptions au tableau du club jusqu'à 20:30. Les nouveaux pilotes sont les bienvenus, et le classement repart à zéro pour eux."
+    ],
+    "daysAgo": 1.7
+  },
+  {
+    "serverId": "hd-universe",
+    "id": "hd-universe-p2",
+    "tag": "patch",
+    "title": "2.8.0 : le modset passe en HD complet",
+    "deck": "Téléchargement plus long, circuits plus nets.",
+    "body": [
+      "Le modset passe en HD complet : textures des circuits, barrières et stands refaits. Le téléchargement est plus long d'un tiers, une seule fois.",
+      "Les temps de secteur s'affichent désormais sur l'écran de qualification, ce qui manquait depuis le début."
+    ],
+    "daysAgo": 11
+  },
+  {
+    "serverId": "hd-universe",
+    "id": "hd-universe-p3",
+    "tag": "event",
+    "title": "Endurance : les deux heures de Port Gellhorn",
+    "deck": "Des équipages de deux, relais libre, dimanche après-midi.",
+    "body": [
+      "Dimanche, une course d'endurance de deux heures à Port Gellhorn, par équipages de deux avec relais libre. Ravitaillement et changement de pilote au stand ; pénalité si l'un des deux roule plus d'une heure.",
+      "Les équipages s'inscrivent sur le forum jusqu'à samedi soir. Il reste huit places."
+    ],
+    "daysAgo": 24
+  }
+]

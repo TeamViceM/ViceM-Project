@@ -1,0 +1,103 @@
+
+Preloading shaders: every shader of the title is translated, then the pipelines the game
+made in earlier runs are built, and those it needs while loading are stored where it loads
+them from at the start, so it does not stop to make them while you play.
+This takes a while, and possibly a long time, depending on your hardware (CPU above all).
+What is done is kept: stopped (close this window), the next preload goes on from there.
+A later update of this build, or a new graphics driver, may need a new preload.
+
+[2m2026-11-29T11:58:37.431399Z[0m [32m INFO[0m [2mvictory_gpu::host[0m[2m:[0m host device on the card the monitor is on, else the one with the most memory of its own (VICTORY_ADAPTER names another) [3madapter[0m[2m=[0mNVIDIA GeForce GTX 1650 [3mown_memory_mb[0m[2m=[0m3935
+[2m2026-11-29T11:58:37.431551Z[0m [32m INFO[0m [2mvictory_gpu::tdr[0m[2m:[0m GPU timeout detection (TdrLevel, TdrDelay, TdrDdiDelay) [3mlevel[0m[2m=[0mdefault [3mdelay[0m[2m=[0mdefault [3mddi_delay[0m[2m=[0mdefault
+[2m2026-11-29T11:58:37.432133Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::samplers[0m[2m:[0m static samplers made in the order of the cache's list [3msamplers[0m[2m=[0m7
+[2m2026-11-29T11:58:37.432162Z[0m [32m INFO[0m [2mvictory_gpu::host[0m[2m:[0m host wave lanes [3mmin[0m[2m=[0m32 [3mmax[0m[2m=[0m32
+[2m2026-11-29T11:58:37.432384Z[0m [32m INFO[0m [2mvictory_gpu::host[0m[2m:[0m host shader model [3mmodel[0m[2m=[0m6.8 [3mruntime[0m[2m=[0mSome("D:\\vicem\\build\\victory-nvidia\\target\\release\\D3D12\\D3D12Core.dll")
+[2m2026-11-29T11:58:37.432448Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::refused[0m[2m:[0m host shader caps [3mshader_model[0m[2m=[0m6.8 [3mwave_min[0m[2m=[0m32 [3mwave_max[0m[2m=[0m32 [3mwave_ops[0m[2m=[0mtrue [3mnative16[0m[2m=[0mtrue [3mint64[0m[2m=[0mtrue [3mdoubles[0m[2m=[0mtrue [3mrovs[0m[2m=[0mtrue [3mbarycentrics[0m[2m=[0mtrue [3mtyped_uav_loads[0m[2m=[0mtrue [3mno_typed_load[0m[2m=[0m"" [3mbinding_tier[0m[2m=[0m3 [3mmesh_tier[0m[2m=[0m10 [3matomic64_typed[0m[2m=[0mtrue [3matomic64_heap[0m[2m=[0mtrue
+[2m2026-11-29T11:58:37.484101Z[0m [32m INFO[0m [2mvictory_gpu::host[0m[2m:[0m host D3D12 device ready
+[2m2026-11-29T11:58:37.484246Z[0m [32m INFO[0m [2mvictory_gpu::descriptor::host[0m[2m:[0m host view heaps hold 1000000 views; view indices are clamped to the null slot at the end from the first shader on [3mviews[0m[2m=[0m1000000 [3mraw_twins[0m[2m=[0mfalse
+1000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 19 s
+2000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 23 s
+3000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 28 s
+4000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 31 s
+5000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 33 s
+6000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 35 s
+7000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 39 s
+8000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 42 s
+9000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 45 s
+10000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 49 s
+11000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 53 s
+12000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 56 s
+13000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 63 s
+14000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 71 s
+15000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 75 s
+16000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 79 s
+17000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 96 s
+18000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 102 s
+19000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 111 s
+20000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 118 s
+21000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 123 s
+22000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 140 s
+23000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 198 s
+24000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 263 s
+25000 shaders in the cache, file 27 of 34 (79 %, 84 % of bytes), 265 s
+25789 shaders in the cache, 196 do not translate, 268 s
+    195  converter shader.dxil v1: GFX10 code at 0x0: a container without a vertex, pixel, compute or mesh program is not supported  (e.g. d82a0a5a22471c77)
+      1  converter shader.dxil v1: GFX10 code at 0xae80: a lane mask holding lanes elsewhere read as data is not supported  (e.g. dbdbf36298727135)
+Pipeline warm-up: only pipelines used by earlier runs (--all warms every known pipeline)
+60681 pipelines known, 0 made before (40425f41d7ee8efd, on NVIDIA GeForce GTX 1650), 0 bad; 19 to make, 8 processes
+19 made in 2 s (0 have no host pipeline, 0 ended their process); ms each: median 17.9, p90 308.2, p99 435.4, most 435, sum 1 s
+into the pipeline library: 20 pipelines (loading and slow ones), 8 threads
+[2m2026-11-29T12:03:07.297548Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"vertex" [3mhash[0m[2m=[0m58d926085fca4999 [3muser_data[0m[2m=[0m0 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.297559Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"vertex" [3mhash[0m[2m=[0m571fe570756bc393 [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.297695Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"vertex" [3mhash[0m[2m=[0mf272259e344bd8d9 [3muser_data[0m[2m=[0m0 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.297699Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"vertex" [3mhash[0m[2m=[0m6719e1bc1f82443a [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.297702Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"vertex" [3mhash[0m[2m=[0m80cb958cde505e15 [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.297894Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"pixel" [3mhash[0m[2m=[0m02c6cf86ca283ce1 [3muser_data[0m[2m=[0m0 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.297986Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"pixel" [3mhash[0m[2m=[0medc1cad8ffb79bc9 [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.298148Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"pixel" [3mhash[0m[2m=[0mf9bf13c6c099ccec [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m1 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.298204Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"pixel" [3mhash[0m[2m=[0m87141c47c3443436 [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m1 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.298252Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"pixel" [3mhash[0m[2m=[0ma1f23b1756077215 [3muser_data[0m[2m=[0m2 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.298325Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"compute" [3mhash[0m[2m=[0m4c0ac499ad613809 [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m1
+[2m2026-11-29T12:03:07.306473Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::library[0m[2m:[0m host pipeline library loaded [3mbytes[0m[2m=[0m159622 [3mmapped[0m[2m=[0mtrue
+[2m2026-11-29T12:03:07.306874Z[0m [32m INFO[0m [2mvictory_gpu::memguard[0m[2m:[0m memory guard: a driver compile starts one at a time while free physical memory is under the first floor, and is put off while it would leave commit under the second (VICTORY_MEMORY_FLOOR_MB, VICTORY_COMMIT_FLOOR_MB; 0 turns a check off) [3mphysical_mb[0m[2m=[0m1024 [3mcommit_mb[0m[2m=[0m4096
+[2m2026-11-29T12:03:07.306915Z[0m [32m INFO[0m [2mvictory_gpu::compilemem[0m[2m:[0m compile memory: a driver compile starts only while the PC's commit, less what the compiles running are expected to take (first guess 1024 MB each, then learned), stays over the commit floor; under the soft floor of free memory they go one at a time (VICTORY_COMPILE_MEMORY=0 turns it off) [3mon[0m[2m=[0mtrue
+[2m2026-11-29T12:03:07.324689Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex 58d926085fca4999, pixel edc1cad8ffb79bc9]
+[2m2026-11-29T12:03:07.325190Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex 571fe570756bc393, pixel 02c6cf86ca283ce1]
+[2m2026-11-29T12:03:07.325213Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"vertex" [3mhash[0m[2m=[0mf7f331c8c5b3a0d8 [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.325457Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex 58d926085fca4999, pixel edc1cad8ffb79bc9]
+[2m2026-11-29T12:03:07.325603Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"vertex" [3mhash[0m[2m=[0md166c341988178de [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.325988Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"vertex" [3mhash[0m[2m=[0m67e814f3c3be6dac [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.326007Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"pixel" [3mhash[0m[2m=[0m3bfe730f7e24ee1a [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m1 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.326167Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"pixel" [3mhash[0m[2m=[0me370f602fa0db9b2 [3muser_data[0m[2m=[0m0 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.326579Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"pixel" [3mhash[0m[2m=[0m46447d58f4954cd1 [3muser_data[0m[2m=[0m2 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.327190Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex d166c341988178de, pixel e370f602fa0db9b2]
+[2m2026-11-29T12:03:07.334542Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"compute" [3mhash[0m[2m=[0mebe4e53f031f5249 [3muser_data[0m[2m=[0m2 [3msamplers[0m[2m=[0m4 [3mms[0m[2m=[0m7
+[2m2026-11-29T12:03:07.337730Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex 80cb958cde505e15, pixel f9bf13c6c099ccec]
+[2m2026-11-29T12:03:07.338169Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"vertex" [3mhash[0m[2m=[0mdfafaf385b2f94e8 [3muser_data[0m[2m=[0m0 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.338407Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"pixel" [3mhash[0m[2m=[0m06295fb1d1aefb78 [3muser_data[0m[2m=[0m0 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.354643Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex dfafaf385b2f94e8, pixel 06295fb1d1aefb78]
+[2m2026-11-29T12:03:07.354810Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex 6719e1bc1f82443a, pixel a1f23b1756077215]
+[2m2026-11-29T12:03:07.354927Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex 6719e1bc1f82443a, pixel a1f23b1756077215]
+[2m2026-11-29T12:03:07.355337Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"vertex" [3mhash[0m[2m=[0m3cbf9d0ff906c983 [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.355754Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"pixel" [3mhash[0m[2m=[0mb424d979b3c665e4 [3muser_data[0m[2m=[0m2 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.358312Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"compute" [3mhash[0m[2m=[0m052a2316a03b9ba1 [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m3
+[2m2026-11-29T12:03:07.365179Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex 67e814f3c3be6dac, pixel 46447d58f4954cd1]
+[2m2026-11-29T12:03:07.372510Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex f7f331c8c5b3a0d8, pixel 3bfe730f7e24ee1a]
+[2m2026-11-29T12:03:07.375804Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex 3cbf9d0ff906c983, pixel b424d979b3c665e4]
+[2m2026-11-29T12:03:07.384684Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex f272259e344bd8d9, pixel 87141c47c3443436]
+[2m2026-11-29T12:03:07.385203Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"vertex" [3mhash[0m[2m=[0md5b1bcfe40fd84b2 [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.385513Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"pixel" [3mhash[0m[2m=[0mfb0b42420f99e5e7 [3muser_data[0m[2m=[0m2 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.400787Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex d5b1bcfe40fd84b2, pixel fb0b42420f99e5e7]
+[2m2026-11-29T12:03:07.401313Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"vertex" [3mhash[0m[2m=[0m98b739f0e80dfb84 [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.401590Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"pixel" [3mhash[0m[2m=[0m872592596b3651f0 [3muser_data[0m[2m=[0m2 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.401804Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[compute 4c0ac499ad613809]
+[2m2026-11-29T12:03:07.402588Z[0m [32m INFO[0m [2mvictory_gpu::pipeline[0m[2m:[0m shader translated [3mstage[0m[2m=[0m"compute" [3mhash[0m[2m=[0ma133bf0a24aff410 [3muser_data[0m[2m=[0m1 [3msamplers[0m[2m=[0m0 [3mms[0m[2m=[0m0
+[2m2026-11-29T12:03:07.427771Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex 98b739f0e80dfb84, pixel 872592596b3651f0]
+[2m2026-11-29T12:03:07.459610Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[compute a133bf0a24aff410]
+[2m2026-11-29T12:03:07.459847Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex dfafaf385b2f94e8, pixel 06295fb1d1aefb78]
+[2m2026-11-29T12:03:07.711061Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[compute 052a2316a03b9ba1]
+[2m2026-11-29T12:03:07.711343Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[vertex 571fe570756bc393, pixel 02c6cf86ca283ce1]
+[2m2026-11-29T12:03:09.529052Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::host[0m[2m:[0m host pipeline [3mshaders[0m[2m=[0m[compute ebe4e53f031f5249]
+[2m2026-11-29T12:03:09.531434Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::library[0m[2m:[0m title pipelines to start early [3mpipelines[0m[2m=[0m19
+[2m2026-11-29T12:03:09.535191Z[0m [32m INFO[0m [2mvictory_gpu::pipeline::library[0m[2m:[0m host pipeline library saved [3mbytes[0m[2m=[0m544250 [3mearly[0m[2m=[0m19 [3mmade[0m[2m=[0m20 [3mloaded[0m[2m=[0m0 [3mstarted_early[0m[2m=[0m0 [3mload_ms_each[0m[2m=[0m0 [3mmake_ms_each[0m[2m=[0m155
+20 of 20 in the pipeline library in 2 s
+exit=0

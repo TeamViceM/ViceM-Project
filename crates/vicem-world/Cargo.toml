@@ -1,0 +1,22 @@
+[package]
+name = "vicem-world"
+description = "Read-only map-query service over the SixNG-decoded world (the first SixM server component)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "vicem-world"
+path = "src/main.rs"
+
+[dependencies]
+vicem-core = { path = "../vicem-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+axum = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+http-body-util = "0.1"
+http = "1"
+tower = { version = "0.5", features = ["util"] }

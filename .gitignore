@@ -1,0 +1,9 @@
+node_modules/
+dist/
+target/
+apps/launcher/src-tauri/gen/
+*.local
+.snaptmp.*
+__pycache__/
+*.pyc
+*.stackdump

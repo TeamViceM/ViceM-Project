@@ -1,0 +1,445 @@
+/* Base: reset, app shell, shared controls. Component styles live in ui.css. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* native widget defaults follow the platform light theme otherwise —
+   the scrollbar corner painted a literal white square whenever a pane
+   (e.g. the server detail column) grew scrollable */
+html {
+  color-scheme: dark;
+}
+
+/* UI scale (Settings → Appearance): zoom on <html> scales layout, text,
+   icons AND every fixed overlay together. Pointer-driven overlays divide
+   their coords by the scale (HoverCard, ServerMenu); FLIP divides by a
+   measured ratio (smooth.ts) — legacy Chromium reports rects unzoomed,
+   modern Chromium zoomed. */
+html[data-ui-scale='90'] {
+  zoom: 0.9;
+}
+html[data-ui-scale='110'] {
+  zoom: 1.1;
+}
+html[data-ui-scale='125'] {
+  zoom: 1.25;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-0);
+  color: var(--text-1);
+  /* the font shorthand can't host the --fs-body token cleanly — split, so
+     the body size follows the Text size setting like every other text */
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--pink-soft);
+  color: var(--text-1);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-3);
+  border-radius: 5px;
+  border: 2px solid var(--bg-0);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* Outline, not box-shadow: a shadow ring is lost on any element that carries
+   its own box-shadow (button glows) — later equal-specificity rules simply
+   replaced it, leaving e.g. the hero Play button with NO visible focus. An
+   outline always paints, follows each element's own radius, and composes
+   with existing shadows. Inputs keep their border+ring treatment below. */
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
+/* ---- app shell ---- */
+
+.vm-app {
+  display: grid;
+  grid-template-columns: 216px 1fr;
+  /* minmax(0,1fr) stops the row from growing past the viewport — without it
+     the grid row auto-sizes to content and .vm-content never scrolls */
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  opacity: 1;
+  transition: opacity 300ms var(--ease), grid-template-columns var(--t-rail) var(--ease);
+}
+.vm-app[data-rail='compact'] {
+  grid-template-columns: 60px 1fr;
+}
+.vm-app[data-boot='true'] {
+  opacity: 0;
+}
+
+.vm-main {
+  position: relative; /* the top bar positions against this */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.vm-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* stable gutter: reserving the scrollbar lane keeps the content width
+     constant as pages grow/shrink — without it every size change that
+     crosses the scroll threshold reflows every card a scrollbar-width
+     wider/narrower (the "cards resize when the list shortens" bug) */
+  scrollbar-gutter: stable;
+  /* the top edge is the shell's (--content-top): 20px under the left rail,
+     the bar + 20px under the top bar */
+  padding: var(--content-top) 24px 28px;
+}
+
+/* ---- shared controls ---- */
+
+.vm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--r-s);
+  border: 1px solid transparent;
+  background: var(--bg-3);
+  color: var(--text-1);
+  font-weight: 500;
+  cursor: pointer;
+  transition: filter var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.vm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vm-btn-primary {
+  background: var(--pink);
+  color: var(--on-accent);
+}
+.vm-btn-primary:not(:disabled):hover {
+  filter: brightness(1.12);
+  box-shadow: var(--glow-pink);
+}
+
+.vm-btn-ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--text-2);
+}
+.vm-btn-ghost:not(:disabled):hover {
+  color: var(--text-1);
+  border-color: var(--line-hover);
+}
+
+.vm-iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.vm-iconbtn:hover {
+  color: var(--text-1);
+  border-color: var(--line-hover);
+}
+.vm-iconbtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  color: var(--text-3);
+}
+
+.vm-input,
+.vm-select {
+  padding: 8px 10px;
+  border-radius: var(--r-s);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+  color: var(--text-1);
+  font: 400 13px var(--font-body);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.vm-input:disabled {
+  color: var(--text-3);
+  cursor: not-allowed;
+}
+.vm-input:focus,
+.vm-select:focus {
+  border-color: var(--pink);
+  box-shadow: var(--ring);
+  outline: none;
+}
+.vm-input-wide {
+  width: 320px;
+}
+
+.vm-select {
+  cursor: pointer;
+}
+.vm-select option {
+  background: var(--bg-2);
+}
+
+/* Micro-labels: the anti-bubble. Bare uppercase text, heavy tracking,
+   color carries the meaning. Used for status, tags, section labels. */
+.vm-microlabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.vm-microlabel-pink,
+.vm-microlabel-announce {
+  color: var(--pink);
+}
+.vm-microlabel-teal,
+.vm-microlabel-devpost {
+  color: var(--teal);
+}
+.vm-microlabel-amber,
+.vm-microlabel-patch {
+  color: var(--amber);
+}
+/* a creator's post: an event call reads like the event tags, news like an announcement */
+.vm-microlabel-event {
+  color: var(--teal);
+}
+.vm-microlabel-news {
+  color: var(--pink);
+}
+/* event tags — the same ladder the grade labels use */
+.vm-microlabel-race {
+  color: var(--teal);
+}
+.vm-microlabel-rp {
+  color: var(--pink);
+}
+.vm-microlabel-meetup {
+  color: var(--amber);
+}
+.vm-microlabel-tournament {
+  color: var(--grade-legendary);
+}
+.vm-microlabel-update {
+  color: var(--text-2);
+}
+/* Session-vote grades — one hue per rung, a readable ladder from worst to
+   best: crimson → red → orange → amber → mint → teal → violet.
+   Pink is deliberately NOT a grade color (it's the action/brand accent):
+   the old legendary-pink sat one hue from the danger reds and read "bad".
+   Hues are tokens (--grade-*, tokens.css) so themes can retune the ladder. */
+.vm-microlabel-notorious {
+  color: var(--grade-notorious);
+}
+.vm-microlabel-toxic {
+  color: var(--danger);
+}
+.vm-microlabel-rough {
+  color: var(--grade-rough);
+}
+.vm-microlabel-mixed {
+  color: var(--amber);
+}
+.vm-microlabel-good {
+  color: var(--grade-good);
+}
+.vm-microlabel-excellent {
+  color: var(--teal);
+}
+.vm-microlabel-legendary {
+  color: var(--grade-legendary);
+}
+/* the preflight's findings — faint is information, amber is a warning, the
+   danger red stops a launch */
+.vm-microlabel-info {
+  color: var(--text-3);
+}
+.vm-microlabel-warn {
+  color: var(--amber);
+}
+.vm-microlabel-block {
+  color: var(--danger);
+}
+
+.vm-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: vm-pulse 2.4s var(--ease) infinite;
+}
+@keyframes vm-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 180, 84, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(255, 180, 84, 0);
+  }
+}
+/* the game running: the same pulse in the live green */
+.vm-pulse-dot.vm-pulse-live {
+  animation-name: vm-pulse-live;
+}
+@keyframes vm-pulse-live {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(74, 222, 128, 0);
+  }
+}
+
+/* Tags with structure (detail pane) — square, hairline, quiet. */
+.vm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: var(--fs-3xs);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.vm-chip-pink {
+  color: var(--pink);
+  border-color: rgba(255, 61, 138, 0.4);
+  background: var(--pink-soft);
+}
+.vm-chip-warn {
+  color: var(--amber);
+  border-color: rgba(255, 180, 84, 0.4);
+  background: var(--amber-soft);
+}
+.vm-chip-teal {
+  color: var(--teal);
+  border-color: rgba(42, 212, 196, 0.4);
+  background: var(--teal-soft);
+}
+.vm-chip-btn {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  text-transform: none;
+  letter-spacing: 0;
+  /* a chip worn by a button keeps the tag's look: without this the browser's
+     button face (a flat grey block) sits under every one of them */
+  appearance: none;
+  background: none;
+}
+.vm-chip-btn:hover {
+  color: var(--text-1);
+  border-color: var(--line-hover);
+}
+
+.vm-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--pink);
+  font-weight: 500;
+  cursor: pointer;
+}
+.vm-link:hover {
+  text-decoration: underline;
+}
+
+.vm-card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+/* ---- skeleton ---- */
+
+.vm-skel {
+  height: 54px;
+  border-radius: var(--r-s);
+  margin-bottom: 6px;
+  background: linear-gradient(90deg, var(--bg-2) 25%, var(--bg-3) 50%, var(--bg-2) 75%);
+  background-size: 200% 100%;
+  animation: vm-shimmer 1.2s infinite linear;
+}
+
+@keyframes vm-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---- accessibility ---- */
+
+html[data-reduce-motion='1'] *,
+html[data-reduce-motion='1'] *::before,
+html[data-reduce-motion='1'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* OS-level "reduce motion" gets the same treatment by default; an explicit
+   in-app choice ('0' = animations on) overrides the OS preference */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-reduce-motion='0']) *,
+  html:not([data-reduce-motion='0']) *::before,
+  html:not([data-reduce-motion='0']) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

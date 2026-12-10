@@ -1,0 +1,5 @@
+v=1
+server=their-vps.example:30120
+code=K7QM2X
+name=Nova
+expires=2100-01-01T00:00:00Z

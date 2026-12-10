@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "victory-nvidia",
+      "repo": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "pin": { "tag": "v2026.11.28.03", "commit": "829188e969ff", "tarballSha256": "ec349842a4d901e2b9f9c0f6407d9b2774d22a9c4e8d28e45aa4647b9bf451d7" },
+      "license": "GPL-3.0-or-later",
+      "toolchain": "1.98.1",
+      "build": ["cargo", "build", "--locked", "--release", "-p", "victory"],
+      "artifact": "target/release/victory.exe",
+      "agility": {
+        "version": "1.614.1",
+        "url": "https://api.nuget.org/v3-flatcontainer/microsoft.direct3d.d3d12/1.614.1/microsoft.direct3d.d3d12.1.614.1.nupkg",
+        "nupkgSha256": "9880aa91602dd51dd6cf7911a2bca7a2323513b15338573cde014b3356eeaff2",
+        "dllSha256": "8a23d826b25b4329522ff451cb52b7f2b34d7f2913cfeb878371ce8bd765fe2d",
+        "signer": "Microsoft Corporation",
+        "inside": "build/native/bin/x64/D3D12Core.dll",
+        "installTo": "D3D12/D3D12Core.dll"
+      },
+      "profiles": [
+        { "id": "4gb-menus", "name": "4 GB — menus", "class": "4gb-menus", "series": "s", "fpsCap": 30,
+          "dlss": "off", "frameGen": false, "measured": true,
+          "env": { "VICTORY_TEXTURE_BUDGET_MB": "1536", "VICTORY_CARD_ROOM_FOR_TARGETS_MB": "1536",
+                   "VICTORY_THIN": "0", "VICTORY_JOIN_PARTS": "1", "VICTORY_PIPELINE_WORKERS": "2" },
+          "expects": "menus run at 30 fps; the world is not playable on 4 GB yet (0.4 fps, dark)" },
+        { "id": "4gb-world-attempt", "name": "4 GB — world attempt", "class": "4gb-menus", "series": "s", "fpsCap": 30,
+          "dlss": "off", "frameGen": false, "measured": false,
+          "env": { "VICTORY_TEXTURE_BUDGET_MB": "1536", "VICTORY_CARD_ROOM_FOR_TARGETS_MB": "1536",
+                   "VICTORY_THIN": "0", "VICTORY_JOIN_PARTS": "1", "VICTORY_PIPELINE_WORKERS": "2",
+                   "VICTORY_RENDER_SCALE": "0.5", "VICTORY_UPSCALER": "6" },
+          "expects": "3–4 fps in the open world at best — an estimate from a 4 GB-class recipe, not measured" },
+        { "id": "8gb-safe", "name": "8 GB — safe mode", "class": "8gb-safe", "series": "s", "fpsCap": 30,
+          "dlss": "off", "frameGen": false, "measured": false,
+          "env": { "VICTORY_TEXTURE_BUDGET_MB": "1536", "VICTORY_CARD_ROOM_FOR_TARGETS_MB": "1536",
+                   "VICTORY_THIN": "0", "VICTORY_JOIN_PARTS": "1" },
+          "expects": "3D visible; DLSS stays black on 8 GB — from the runtime's docs, not measured here" },
+        { "id": "12gb-standard", "name": "12 GB — standard", "class": "12gb-standard", "series": "x", "fpsCap": 60,
+          "dlss": "if-rtx", "frameGen": false, "measured": false,
+          "env": {},
+          "expects": "the runtime's own defaults, Series X 1440p — from the READMEs, not measured here" },
+        { "id": "16gb-full", "name": "16 GB — full", "class": "16gb-full", "series": "x", "fpsCap": 60,
+          "dlss": "if-rtx", "frameGen": true, "measured": false,
+          "env": {},
+          "expects": "Series X 1440p, DLSS on RTX, frame generation on RTX 40+ — not measured here" }
+      ],
+      "notes": "menus verified at 30 fps on a 4 GB card; the open world is not viable there"
+    }
+  ]
+}

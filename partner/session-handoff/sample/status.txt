@@ -1,0 +1,4 @@
+v=1
+state=in_session
+players=2
+detail=

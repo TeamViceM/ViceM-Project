@@ -1,0 +1,335 @@
+/* Themes — token overrides keyed on html[data-theme] (data/appearance.ts).
+   Vice is the :root default in tokens.css; each block below changes ONLY
+   what its palette needs. Sunset branding (seams, wordmark, hero gradient)
+   is identical in every theme. Overlays that sit on art (scrims, hero text
+   shadows) are hardcoded on purpose — they live on images everywhere. */
+
+html[data-theme='noir'] {
+  color-scheme: dark;
+  --bg-0: #0a0a0b;
+  --bg-1: #111113;
+  --bg-2: #161618;
+  --bg-3: #1d1d20;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.12);
+  --line-solid: #262629;
+  --line-strong-solid: #333338;
+  --text-1: #f5f5f7;
+  --text-2: #9a9aa3;
+  --text-3: #7c7c86;
+  /* white acts: the action accent is the text color itself */
+  --pink: #f5f5f7;
+  --pink-soft: rgba(255, 255, 255, 0.1);
+  --on-accent: #0a0a0b;
+  --glow-pink: 0 0 24px rgba(255, 255, 255, 0.14);
+  --ring: 0 0 0 3px rgba(255, 255, 255, 0.14);
+  --ambient-a: rgba(255, 255, 255, 0.025);
+  --ambient-b: rgba(42, 212, 196, 0.03);
+  --glass: rgba(10, 10, 11, 0.72);
+}
+
+html[data-theme='neon'] {
+  color-scheme: dark;
+  --bg-0: #0b0714;
+  --bg-1: #120c1f;
+  --bg-2: #181126;
+  --bg-3: #211833;
+  --line: rgba(200, 170, 255, 0.08);
+  --line-strong: rgba(200, 170, 255, 0.14);
+  --line-solid: #262038;
+  --line-strong-solid: #37305a;
+  --text-1: #f4f0fb;
+  --text-2: #a89fc0;
+  --text-3: #7d7499;
+  --pink: #ff2fb3;
+  --pink-soft: rgba(255, 47, 179, 0.16);
+  --on-accent: #fff;
+  --teal: #2ee6ff;
+  --teal-soft: rgba(46, 230, 255, 0.12);
+  --glow-pink: 0 0 28px rgba(255, 47, 179, 0.45);
+  --ring: 0 0 0 3px rgba(255, 47, 179, 0.22);
+  --ambient-a: rgba(255, 47, 179, 0.09);
+  --ambient-b: rgba(46, 230, 255, 0.07);
+  --glass: rgba(11, 7, 20, 0.72);
+}
+
+html[data-theme='ocean'] {
+  color-scheme: dark;
+  --bg-0: #071015;
+  --bg-1: #0b161d;
+  --bg-2: #101d26;
+  --bg-3: #16262f;
+  --line: rgba(160, 230, 240, 0.08);
+  --line-strong: rgba(160, 230, 240, 0.14);
+  --line-solid: #1b2a33;
+  --line-strong-solid: #2a3d47;
+  --text-1: #eef6f8;
+  --text-2: #93aeb6;
+  --text-3: #6a8791;
+  /* cyan acts — with dark text on it (white on cyan fails contrast) */
+  --pink: #22c8e6;
+  --pink-soft: rgba(34, 200, 230, 0.13);
+  --on-accent: #06181d;
+  --teal: #5fe3c9;
+  --teal-soft: rgba(95, 227, 201, 0.12);
+  --glow-pink: 0 0 24px rgba(34, 200, 230, 0.35);
+  --ring: 0 0 0 3px rgba(34, 200, 230, 0.2);
+  --ambient-a: rgba(34, 200, 230, 0.06);
+  --ambient-b: rgba(95, 227, 201, 0.05);
+  --glass: rgba(7, 16, 21, 0.72);
+}
+
+/* Daylight — light surfaces, accents and the grade ladder one step darker
+   so 10px labels survive on white; ribbons keep their hues with white text.
+   The @media copy below gives Auto the same palette (CSS has no mixins). */
+html[data-theme='daylight'] {
+  color-scheme: light;
+  --bg-0: #f3f4f7;
+  --bg-1: #ffffff;
+  --bg-2: #ffffff;
+  --bg-3: #e9ebf0;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.14);
+  --line-solid: #d9dce3;
+  --line-strong-solid: #c8ccd6;
+  --text-1: #15171c;
+  --text-2: #4c525e;
+  --text-3: #6b7280;
+  --pink: #d81b74;
+  --pink-soft: rgba(216, 27, 116, 0.12);
+  --on-accent: #fff;
+  --teal: #0f9c90;
+  --teal-soft: rgba(15, 156, 144, 0.12);
+  --amber: #b86e00;
+  --amber-soft: rgba(184, 110, 0, 0.12);
+  --danger: #c63a3a;
+  --danger-soft: rgba(198, 58, 58, 0.12);
+  --glow-pink: 0 0 24px rgba(216, 27, 116, 0.22);
+  --ring: 0 0 0 3px rgba(216, 27, 116, 0.18);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --ambient-a: rgba(216, 27, 116, 0.05);
+  --ambient-b: rgba(15, 156, 144, 0.05);
+  --grade-notorious: #d13238;
+  --grade-rough: #bf5518;
+  --grade-mixed: #a86400;
+  --grade-good: #128a45;
+  --grade-excellent: #0d8c81;
+  --grade-legendary: #8439dc;
+  --on-ribbon-notorious: #fff;
+  --on-ribbon-toxic: #fff;
+  --on-ribbon-rough: #fff;
+  --on-ribbon-mixed: #fff;
+  --on-ribbon-good: #fff;
+  --on-ribbon-excellent: #fff;
+  --glass: rgba(255, 255, 255, 0.74);
+  /* light surfaces: feedback shades instead of washes */
+  --hover: rgba(0, 0, 0, 0.045);
+  --line-hover: rgba(0, 0, 0, 0.3);
+}
+
+/* On art — cover cards and the carousel paint the same fixed dark scrims in
+   every theme (art is unpredictable, so the scrim never lightens), and a
+   light theme's ink sinks into them: the title went near-black on near-black,
+   the grade labels turned dark, the join cap vanished. Those containers carry
+   `vm-onart` and keep the Vice palette inside — text, accents, the grade
+   ladder. Surface tokens (bg, lines, shadows) stay themed: the card's own
+   frame sits on the page, not on art. Dark themes need nothing here — their
+   ink is already light. */
+/* the scope root also re-declares `color`: inherited text (the carousel
+   title takes body's color) must pick up the on-art ink too — overriding
+   --text-1 alone only reaches elements that resolve it themselves */
+.vm-onart {
+  color: var(--text-1);
+}
+html[data-theme='daylight'] .vm-onart {
+  --text-1: #f2f4f8;
+  --text-2: #9ba3b4;
+  --text-3: #7a8394;
+  --pink: #ff3d8a;
+  --pink-soft: rgba(255, 61, 138, 0.14);
+  --on-accent: #fff;
+  --teal: #2ad4c4;
+  --teal-soft: rgba(42, 212, 196, 0.12);
+  --amber: #ffb454;
+  --amber-soft: rgba(255, 180, 84, 0.14);
+  --danger: #ff5c5c;
+  --danger-soft: rgba(255, 92, 92, 0.14);
+  --glow-pink: 0 0 24px rgba(255, 61, 138, 0.35);
+  --ring: 0 0 0 3px rgba(255, 61, 138, 0.18);
+  --grade-notorious: #e5484d;
+  --grade-toxic: var(--danger);
+  --grade-rough: #ff8a5c;
+  --grade-mixed: var(--amber);
+  --grade-good: #4ade80;
+  --grade-excellent: var(--teal);
+  --grade-legendary: #b26bff;
+  --on-ribbon-notorious: #2b080a;
+  --on-ribbon-toxic: #2b080a;
+  --on-ribbon-rough: #241300;
+  --on-ribbon-mixed: #241300;
+  --on-ribbon-good: #14161d;
+  --on-ribbon-excellent: #04211f;
+  --on-ribbon-legendary: #fff;
+}
+
+/* Auto = Daylight when the OS says light, Vice (the :root default) otherwise */
+@media (prefers-color-scheme: light) {
+  html[data-theme='auto'] {
+    color-scheme: light;
+    --bg-0: #f3f4f7;
+    --bg-1: #ffffff;
+    --bg-2: #ffffff;
+    --bg-3: #e9ebf0;
+    --line: rgba(0, 0, 0, 0.08);
+    --line-strong: rgba(0, 0, 0, 0.14);
+    --line-solid: #d9dce3;
+    --line-strong-solid: #c8ccd6;
+    --text-1: #15171c;
+    --text-2: #4c525e;
+    --text-3: #6b7280;
+    --pink: #d81b74;
+    --pink-soft: rgba(216, 27, 116, 0.12);
+    --on-accent: #fff;
+    --teal: #0f9c90;
+    --teal-soft: rgba(15, 156, 144, 0.12);
+    --amber: #b86e00;
+    --amber-soft: rgba(184, 110, 0, 0.12);
+    --danger: #c63a3a;
+    --danger-soft: rgba(198, 58, 58, 0.12);
+    --glow-pink: 0 0 24px rgba(216, 27, 116, 0.22);
+    --ring: 0 0 0 3px rgba(216, 27, 116, 0.18);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.08);
+    --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --ambient-a: rgba(216, 27, 116, 0.05);
+    --ambient-b: rgba(15, 156, 144, 0.05);
+    --grade-notorious: #d13238;
+    --grade-rough: #bf5518;
+    --grade-mixed: #a86400;
+    --grade-good: #128a45;
+    --grade-excellent: #0d8c81;
+    --grade-legendary: #8439dc;
+    --on-ribbon-notorious: #fff;
+    --on-ribbon-toxic: #fff;
+    --on-ribbon-rough: #fff;
+    --on-ribbon-mixed: #fff;
+    --on-ribbon-good: #fff;
+    --on-ribbon-excellent: #fff;
+    --glass: rgba(255, 255, 255, 0.74);
+    /* light surfaces: feedback shades instead of washes */
+    --hover: rgba(0, 0, 0, 0.045);
+    --line-hover: rgba(0, 0, 0, 0.3);
+  }
+  /* Auto under a light OS gets the same on-art Vice palette (see above) */
+  html[data-theme='auto'] .vm-onart {
+    --text-1: #f2f4f8;
+    --text-2: #9ba3b4;
+    --text-3: #7a8394;
+    --pink: #ff3d8a;
+    --pink-soft: rgba(255, 61, 138, 0.14);
+    --on-accent: #fff;
+    --teal: #2ad4c4;
+    --teal-soft: rgba(42, 212, 196, 0.12);
+    --amber: #ffb454;
+    --amber-soft: rgba(255, 180, 84, 0.14);
+    --danger: #ff5c5c;
+    --danger-soft: rgba(255, 92, 92, 0.14);
+    --glow-pink: 0 0 24px rgba(255, 61, 138, 0.35);
+    --ring: 0 0 0 3px rgba(255, 61, 138, 0.18);
+    --grade-notorious: #e5484d;
+    --grade-toxic: var(--danger);
+    --grade-rough: #ff8a5c;
+    --grade-mixed: var(--amber);
+    --grade-good: #4ade80;
+    --grade-excellent: var(--teal);
+    --grade-legendary: #b26bff;
+    --on-ribbon-notorious: #2b080a;
+    --on-ribbon-toxic: #2b080a;
+    --on-ribbon-rough: #241300;
+    --on-ribbon-mixed: #241300;
+    --on-ribbon-good: #14161d;
+    --on-ribbon-excellent: #04211f;
+    --on-ribbon-legendary: #fff;
+  }
+}
+
+/* Text size — the --fs-* tokens grow together; microlabels and display
+   headings are not tokens and stay put */
+html[data-text-scale='108'] {
+  --text-scale: 1.08;
+}
+html[data-text-scale='111'] {
+  --text-scale: 1.11;
+}
+
+/* Density — compact tightens the working surfaces only; nothing changes
+   size, just breathing room. Block + right edges only on the server row: its
+   LEFT padding belongs to selection (10 → 50 is what unveils the quick-join
+   strip, animated), and this selector outranks .vm-srv-row.sel — the
+   shorthand froze the push and the strip never slid out. */
+html[data-density='compact'] .vm-srv-row {
+  padding-block: 7px;
+  padding-right: 10px;
+}
+html[data-density='compact'] .vm-srv-card,
+html[data-density='compact'] .vm-rail-list .vm-srv-card {
+  padding: 8px 10px;
+}
+html[data-density='compact'] .vm-section {
+  margin-bottom: 16px;
+}
+html[data-density='compact'] .vm-status {
+  padding: 9px 14px 9px 18px;
+  margin-bottom: 10px;
+}
+html[data-density='compact'] .vm-tab {
+  padding: 5px 1px;
+}
+html[data-density='compact'] .vm-facet {
+  padding: 3px 2px 4px;
+}
+html[data-density='compact'] .vm-mini {
+  padding: 4px 8px;
+}
+html[data-density='compact'] .vm-lb-row {
+  padding: 5px 10px;
+}
+html[data-density='compact'] .vm-detail {
+  padding: 10px 14px 14px;
+  gap: 9px;
+}
+html[data-density='compact'] .vm-setting-row {
+  padding: 6px 0;
+}
+html[data-density='compact'] .vm-card {
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+html[data-density='compact'] .vm-home-rail {
+  gap: 14px;
+}
+html[data-density='compact'] .vm-seg button {
+  padding: 5px 12px;
+}
+html[data-density='compact'] .vm-store-grid,
+html[data-density='compact'] .vm-squares,
+html[data-density='compact'] .vm-cards {
+  gap: 8px;
+}
+
+/* Life layer — the film grain (.vm-app::after) and the ambient glows (::before) */
+html[data-grain='off'] .vm-app::after,
+html[data-ambient='off'] .vm-app::before {
+  display: none;
+}
+
+/* Navigation shell — written by data/appearance.ts. Top mode: a 56px bar
+   over the content; the content box starts 20px below it (.vm-content's
+   padding-top), and sticky surfaces pin right there (--sticky-top: 0). */
+html[data-nav='top'] {
+  --bar-h: 56px;
+  --content-top: calc(var(--bar-h) + 20px);
+}
+html[data-nav='top'] .vm-app {
+  grid-template-columns: minmax(0, 1fr);
+}

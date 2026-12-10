@@ -1,0 +1,13 @@
+[package]
+name = "vicem-core"
+description = "Game-agnostic core of the ViceM launcher (UI-free, Tauri-free)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"

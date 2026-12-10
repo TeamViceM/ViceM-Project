@@ -1,0 +1,7649 @@
+/* Component & page styles. Tokens + shared controls are in tokens/global. */
+/* Design language: sharp corners, hairline structure, sunset seams (2px     */
+/* gradient bars), micro-labels instead of bubbles, film grain + ambient    */
+/* glow for life. See docs/DESIGN.md "Signature moves".                     */
+
+/* ---- app ambient: pink/teal glow + film grain ---- */
+
+.vm-app {
+  position: relative;
+}
+.vm-app::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 480px at 88% -12%, var(--ambient-a), transparent 65%),
+    radial-gradient(760px 420px at -8% 112%, var(--ambient-b), transparent 65%);
+}
+.vm-app::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+  opacity: 0.035;
+}
+
+/* ---- sidebar ---- */
+
+.vm-sidebar {
+  position: relative;
+  background: var(--bg-1);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px 14px;
+}
+
+.vm-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0 22px;
+}
+.vm-wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  flex: 1;
+  user-select: none;
+  background: var(--grad-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vm-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.vm-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--text-2);
+  font: 500 13px var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.vm-nav-item:hover {
+  background: var(--bg-2);
+  color: var(--text-1);
+}
+.vm-nav-item.active {
+  background: var(--bg-2);
+  color: var(--text-1);
+}
+/* sunset seam — the active marker */
+.vm-nav-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 0;
+  border-radius: 1px;
+  background: var(--grad-sunset-v);
+  transition: height var(--t-med) var(--ease);
+}
+.vm-nav-item.active::before {
+  height: 18px;
+}
+
+.vm-sidebar-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* compact icon rail — labels become tooltips, content reclaims the width */
+.vm-app[data-rail='compact'] .vm-sidebar {
+  padding: 18px 8px 14px;
+}
+.vm-app[data-rail='compact'] .vm-brand-row {
+  flex-direction: column;
+  gap: 14px;
+  padding: 2px 0 22px;
+}
+.vm-app[data-rail='compact'] .vm-wordmark {
+  flex: none;
+  font-size: 24px;
+  letter-spacing: 0;
+  text-align: center;
+}
+.vm-app[data-rail='compact'] .vm-nav-item {
+  justify-content: center;
+  padding: 9px 0;
+}
+.vm-app[data-rail='compact'] .vm-nav-label {
+  display: none;
+}
+.vm-app[data-rail='compact'] .vm-sidebar-foot {
+  gap: 4px;
+}
+.vm-flip {
+  transform: rotate(180deg);
+}
+.vm-rail-toggle {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+/* ---- footer ---- */
+
+.vm-footer {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 24px;
+  background: var(--bg-1);
+  color: var(--text-3);
+  font-size: var(--fs-3xs);
+  letter-spacing: 0.04em;
+}
+/* sunset seam across the top of the footer */
+.vm-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 61, 138, 0.5) 25%,
+    rgba(178, 107, 255, 0.45) 75%,
+    transparent
+  );
+}
+.vm-footer-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.vm-dot-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 8px var(--teal);
+  animation: vm-pulse 2.8s var(--ease) infinite;
+}
+
+/* ---- splash ---- */
+
+.vm-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg-0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vm-splash-scan {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.022) 0 1px,
+    transparent 1px 3px
+  );
+  pointer-events: none;
+}
+.vm-splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.vm-splash-word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 34px;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em; /* optically re-center the tracking */
+  background: var(--grad-sunset);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vm-sheen 2.6s linear infinite;
+  user-select: none;
+}
+@keyframes vm-sheen {
+  to {
+    background-position: 220% center;
+  }
+}
+.vm-splash-bar {
+  width: 230px;
+  height: 3px;
+  background: var(--bg-3);
+  overflow: hidden;
+  margin-top: 28px;
+}
+.vm-splash-fill {
+  height: 100%;
+  width: 0;
+  background: var(--grad-sunset);
+  animation: vm-boot 1.35s var(--ease) forwards;
+}
+@keyframes vm-boot {
+  to {
+    width: 100%;
+  }
+}
+.vm-splash-caption {
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ---- toasts ---- */
+
+.vm-toasts {
+  position: fixed;
+  right: 18px;
+  bottom: 46px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 90;
+}
+.vm-toast {
+  position: relative;
+  display: flex; /* a text toast: the message and its ×; an unlock: tile · body · × */
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  max-width: min(420px, calc(100vw - 36px));
+  padding: 10px 14px 10px 17px;
+  border-radius: var(--r-s);
+  background: var(--bg-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-2);
+  font-size: var(--fs-small);
+  color: var(--text-1);
+  animation: vm-toast-in 200ms var(--ease);
+}
+/* an unlock (components/Toast.tsx, the 'achievement' kind): the tile beside
+   a microlabel over the name, the teal seam on the left */
+.vm-toast-achievement::before {
+  background: var(--teal);
+}
+.vm-toast-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.vm-toast-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.vm-toast-label {
+  color: var(--teal);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.vm-toast::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--grad-sunset-v);
+}
+.vm-toast-error::before {
+  background: var(--danger);
+}
+.vm-toast-pending::before {
+  background: var(--amber);
+}
+@keyframes vm-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---- wizard modal ---- */
+
+.vm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(6, 7, 10, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vm-modal-card {
+  position: relative;
+  /* tall wizard steps must keep their actions reachable — the body never
+     scrolls (overflow:hidden), so the card scrolls on its own */
+  overflow-y: auto;
+  max-height: calc(100vh - 48px);
+  width: 480px;
+  max-width: calc(100vw - 48px);
+  background: var(--bg-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-l);
+  box-shadow: var(--shadow-2);
+  padding: 26px 28px 22px;
+}
+.vm-modal-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--grad-sunset);
+}
+.vm-modal-card h2 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.vm-modal-card p {
+  color: var(--text-2);
+  margin-bottom: 16px;
+}
+.vm-modal-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.vm-dot {
+  width: 14px;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--bg-3);
+  transition: background var(--t-fast) var(--ease);
+}
+.vm-dot.on {
+  background: var(--pink);
+}
+.vm-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ---- page scaffolding ---- */
+
+.vm-page {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+.vm-page-center {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8vh;
+}
+.vm-page-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+/* the page title is a label, not a control — no seam under it. The sunset
+   seam is reserved for selectable things in their selected state (nav items,
+   tabs, theme cards); a static heading wearing it blurred that rule. */
+.vm-page-head h1 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.vm-page-sub {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+
+/* ---- home: status strip ---- */
+
+.vm-status {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px 13px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+  margin-bottom: 14px;
+  color: var(--text-2);
+}
+.vm-status::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--grad-sunset-v);
+}
+.vm-status svg {
+  color: var(--text-3);
+  flex: none;
+}
+.vm-status b {
+  color: var(--text-1);
+  margin-right: 8px;
+}
+.vm-status .vm-microlabel {
+  margin-left: auto;
+}
+/* the game strip: the same box, two lines of words, one control that never
+   moves — a fixed-width slot so Play → Stop is not a layout event */
+.vm-game-strip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.vm-game-strip-text b {
+  margin-right: 8px;
+}
+.vm-game-strip-sub {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+.vm-game-strip-btn {
+  flex: none;
+  width: 96px;
+  display: flex;
+  justify-content: flex-end;
+}
+.vm-game-strip-btn .vm-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---- home: hero ---- */
+
+.vm-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 22px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--r-l);
+  background:
+    /* Scrim over sunset: opaque dark under the text (~first half), a smooth
+       blend through the middle, then the full sunset gradient shows through
+       on the right where no content lives. Border ring comes from the
+       border-box layer, as before. */
+    linear-gradient(90deg, #1c1614 0%, #23111c 48%, rgba(35, 17, 28, 0) 78%) padding-box,
+    var(--grad-sunset) border-box;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+.vm-hero-play {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  /* solid saturated pink — a gradient button on a gradient-tinted card
+     melted into the background; solid separates cleanly */
+  background: var(--pink);
+  color: var(--on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow:
+    0 6px 26px rgba(255, 61, 138, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.vm-hero-play:hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 6px 32px rgba(255, 61, 138, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+.vm-hero-body {
+  position: relative;
+  z-index: 1;
+}
+.vm-hero-label {
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--pink);
+  font-weight: 700;
+}
+.vm-hero-name {
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 700;
+  margin: 2px 0;
+  /* solid white for most of the run so it always reads; a saturated pink
+     tail keeps the Vice flavor without washing out (pastels failed) */
+  background: linear-gradient(95deg, var(--text-1) 58%, #ff5c9e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.vm-hero-meta {
+  color: #c9d0dc;
+  font-size: 13px;
+}
+
+/* ---- showcase media (Steam capsule behavior: static → hover plays) ---- */
+
+.vm-show-imgs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  /* the clip that matters. `overflow: hidden` becomes an INTEGER scissor in
+     the compositor, and an integer scissor expands to whole device pixels —
+     so whenever a composited picture (Ken Burns on hover, the carousel's
+     autoplay) sits under a card at a fractional device position (the hover
+     lift is 2.5–3.1 device px at 125%), the picture painted one extra row
+     past the clip at the top and bottom: over the ring, outside the hover
+     scrim, a bright 1px line. A clip-path is a float-precise anti-aliased
+     mask instead — no expansion at any zoom or DPI. Keep the overflow too
+     (intersection can only be tighter; it is the fallback). */
+  clip-path: inset(0);
+}
+/* the palette loading bed — first child of the clip box, under the pictures,
+   unmounted by ShowcaseMedia once the first picture decoded (anything left
+   under a loaded picture shows through its corner arcs' anti-aliased pixels) */
+.vm-show-ph {
+  position: absolute;
+  inset: 0;
+}
+.vm-show-imgs img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  /* permanent 5% overscan: at scale(1) any rasterization rounding at the
+     edges exposed 1px hairlines of the palette gradient underneath —
+     read as a glitchy shadow while scrolling fast */
+  transform: scale(1.05);
+  transition: opacity 700ms var(--ease);
+}
+.vm-show-imgs img.on {
+  opacity: 1;
+}
+.vm-show-imgs.kb img.on {
+  /* mounted only while playing/hover — never at rest, so banner art is
+     never a separately-composited layer during page scrolls (Edge/older
+     Chromium rasterizes those late → gradient placeholder "leaks") */
+  animation: vm-kb 5.5s linear forwards;
+}
+@keyframes vm-kb {
+  from {
+    transform: scale(1.05) translate(0, 0);
+  }
+  to {
+    transform: scale(1.13) translate(-1.2%, -0.8%);
+  }
+}
+/* video layer sits above the images (later in DOM) but only fades in once
+   buffered + playing — never a flash of bare gradient */
+.vm-show-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 320ms var(--ease);
+}
+.vm-show-video.on {
+  opacity: 1;
+}
+
+/* ---- big front-page carousel ---- */
+
+.vm-carousel {
+  position: relative;
+  height: 300px;
+  /* radius + 1 so the INNER radius (the picture's visible corner) stays 7px
+     under the 2px ring below — the outer edge just gains the ring's width */
+  border-radius: calc(var(--r-l) + 1px);
+  overflow: hidden;
+  /* solid, two DEVICE px — same reasons as the cover card (see
+     .vm-cover-card): the translucent 7–12%-white twin let bright art bleed
+     under the ring, and a 1px ring cannot render a solid pixel around a
+     corner diagonal at fractional device pixels. In --dev-px so the inner
+     edge lands on the device grid at every zoom/DPI */
+  border: calc(var(--dev-px, 1px) * 2) solid var(--line-strong-solid);
+  margin-bottom: 22px;
+  background: var(--bg-2);
+}
+.vm-carousel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 700ms var(--ease);
+  pointer-events: none;
+}
+.vm-carousel-slide.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.vm-carousel-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(11, 12, 16, 0.94) 0%, rgba(11, 12, 16, 0.78) 34%, rgba(11, 12, 16, 0.12) 68%, rgba(11, 12, 16, 0.4) 100%),
+    linear-gradient(0deg, rgba(11, 12, 16, 0.6), transparent 42%);
+}
+.vm-carousel-body {
+  position: absolute;
+  left: 28px;
+  bottom: 24px;
+  z-index: 2;
+  max-width: 540px;
+}
+.vm-carousel-label {
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--pink);
+  font-weight: 700;
+}
+.vm-carousel-name {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  margin: 3px 0 6px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+}
+.vm-carousel-desc {
+  color: #c9d0dc;
+  font-size: 13px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.vm-carousel-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  margin-bottom: 14px;
+}
+.vm-carousel-actions {
+  display: flex;
+  gap: 10px;
+}
+.vm-carousel-ghost {
+  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.25);
+}
+/* out-specifies .vm-btn-ghost's own :hover rule (:not(:disabled) makes it
+   0,3,0 — it beats this button's 0,2,0): without it the ghost flips to --text-1
+   and a white hairline on hover, right on the scrim */
+.vm-btn.vm-carousel-ghost:not(:disabled):hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.vm-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.vm-carousel:hover .vm-carousel-arrow {
+  opacity: 1;
+}
+/* tab focus must reveal the arrow too — otherwise the ring draws on an
+   invisible button (arrows are hover-only at rest) */
+.vm-carousel-arrow:focus-visible {
+  opacity: 1;
+}
+.vm-carousel-arrow:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+.vm-carousel-arrow.prev {
+  left: 12px;
+}
+.vm-carousel-arrow.prev svg {
+  transform: rotate(180deg);
+}
+.vm-carousel-arrow.next {
+  right: 12px;
+}
+.vm-carousel-dots {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  z-index: 3;
+  display: flex;
+  gap: 5px;
+}
+.vm-carousel-dot {
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.42); /* was 0.28 — near-invisible on art */
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--t-fast) var(--ease);
+}
+.vm-carousel-dot:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+.vm-carousel-dot.on {
+  background: var(--pink);
+}
+
+/* ---- mixed storefront layouts (each band gets its own grammar) ---- */
+
+/* split band: big capsules left, compact stack right (Steam Specials shape).
+   Always exactly three tracks — [big big stack] can never wrap below the
+   capsules no matter how the sidebar eats the width. Wherever Featured runs
+   3-up, these thirds ARE its tracks (the stack sits under the third staff
+   pick); where Featured demotes to 2-up the capsules run smaller than the
+   picks instead of stealing the stack's column */
+.vm-split {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+/* New & trending's lone hero spans the two big-card tracks, putting its
+   stack in the same column as Popular's. The single row is 1fr so the card
+   fills the wrapper even when the stack (taller than the 16:9 natural
+   height at narrow widths) is what defines the row */
+.vm-split-hero {
+  grid-column: span 2;
+  display: grid;
+  grid-template-rows: 1fr;
+}
+/* aspect-ratio otherwise beats grid stretch here — force the fill so the
+   hero stays flush with the stack when the stack defines the row height */
+.vm-split-hero > .vm-cover-card {
+  height: 100%;
+}
+.vm-split-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* a lone stack card owns the whole column — stretch to the row height the
+   hero sets instead of leaving dead space under its natural 16:10 (media
+   is absolutely positioned, so it crops to fill) */
+.vm-split-stack > .vm-cover-card:only-child {
+  flex: 1;
+  aspect-ratio: auto;
+}
+/* popular's compact stack must NEVER dictate the row height — it is pinned
+   to exactly one big card's height (same 16:10, equal track widths), so the
+   big cards keep their size no matter how many rows sit beside them, and
+   the rows grow/shrink evenly to fill the column instead */
+.vm-split-stack-pop {
+  aspect-ratio: 16 / 10;
+}
+.vm-split-stack-pop > .vm-mini {
+  flex: 1;
+  /* rows must be able to dip under their content height — three rows'
+     min-content (3×row + gaps) otherwise outweighs the pinned 16:10 stack
+     and pushes the whole row (and the big cards) taller */
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---- jump back in — the compact real-session strip ---- */
+.vm-jumpbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-solid);
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+  margin-bottom: 18px;
+}
+.vm-jumpbar-label {
+  flex: none;
+  margin-right: 4px;
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.vm-jumpchip {
+  /* Equal shares of the bar, capped so a lone chip can't stretch absurdly —
+     4 chips fill the strip edge to edge at full width and every chip is the
+     same size, so long names ellipsize at one shared x-position (uniform
+     grid look) instead of truncating at a fixed character count.
+     min-width: 0 is the hard cut: without it a chip's automatic minimum is
+     its content width, and long nowrap names push the row straight past
+     the edge the cards above and below end at. container-type makes the
+     chip a query container so the when-stamp folds away while tight. */
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 300px;
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--text-1);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.vm-jumpchip:hover {
+  background: var(--bg-2);
+  border-color: var(--line);
+}
+.vm-jumpchip-name {
+  /* Grow to the chip's own width (not a fixed max) — the when-stamp and
+     arrow right-pack uniformly, and ellipsis tracks the actual chip size
+     as the window resizes. min-width: 0 is what lets the span shrink. */
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vm-jumpchip-when {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+/* Tight chip: drop the timestamp before crushing the name to nothing. */
+@container (max-width: 199px) {
+  .vm-jumpchip-when {
+    display: none;
+  }
+}
+.vm-jumpchip .vm-srv-card-join {
+  width: 22px;
+  height: 22px;
+}
+
+/* join confirmation (jump-back-in chips) — wizard modal frame + a server
+   identity row so the ask names exactly what you're resuming */
+.vm-joinconfirm-server {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+  margin-bottom: 16px;
+}
+.vm-joinconfirm-id b {
+  display: block;
+  font-size: 14px;
+}
+.vm-joinconfirm-id span {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-3xs);
+}
+
+/* compact list rows (sidebar stacks / rising lists) */
+.vm-mini {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.vm-mini:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-3);
+}
+.vm-mini-thumb {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: var(--r-s);
+  overflow: hidden;
+}
+.vm-mini-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vm-mini-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+.vm-mini-name {
+  font-weight: 600;
+  font-size: var(--fs-small);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vm-mini-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-3);
+  font-size: var(--fs-3xs);
+}
+.vm-mini-sub .vm-dot-live {
+  width: 5px;
+  height: 5px;
+}
+.vm-mini-rating {
+  font-size: 9px;
+  flex: none;
+}
+.vm-mini-trend {
+  font-family: var(--font-mono);
+  font-size: var(--fs-3xs);
+  font-weight: 600;
+  flex: none;
+}
+.vm-mini-trend.up {
+  color: var(--teal);
+}
+.vm-mini-trend.down {
+  color: var(--danger);
+}
+
+/* ---- hover card (dwell peek, Steam-style) ---- */
+
+.vm-hovercard {
+  position: fixed;
+  z-index: 70;
+  width: 328px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+  pointer-events: none;
+  animation: vm-toast-in 160ms var(--ease);
+}
+.vm-hc-banner {
+  position: relative;
+  height: 96px;
+}
+.vm-hc-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.45));
+}
+.vm-hc-banner .vm-ribbon {
+  top: 9px;
+  left: 9px;
+}
+.vm-hc-region {
+  position: absolute;
+  right: 9px;
+  bottom: 6px;
+  z-index: 2;
+  padding: 3px 7px;
+  border-radius: 3px;
+  background: rgba(8, 9, 13, 0.55);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.92);
+}
+.vm-hc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px 12px;
+}
+.vm-hc-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+.vm-hc-host {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+.vm-hc-desc {
+  color: var(--text-2);
+  font-size: var(--fs-xxs);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.vm-hc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.vm-hc-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--text-3);
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+}
+.vm-hc-stats b {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+/* ---- community: votes + comments ---- */
+
+.vm-community {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 2px;
+  border-top: 1px solid var(--line);
+}
+.vm-community-note {
+  font-family: var(--font-body);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--teal);
+}
+.vm-vote-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vm-vote-q {
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  flex: 1;
+}
+.vm-vote-btns {
+  display: flex;
+  gap: 6px;
+}
+.vm-vote-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  background: var(--bg-1);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease);
+}
+.vm-vote-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.vm-vote-btn.up:not(:disabled):hover,
+.vm-vote-btn.up.on {
+  color: var(--teal);
+  border-color: rgba(42, 212, 196, 0.5);
+  background: var(--teal-soft);
+}
+.vm-vote-btn.down:not(:disabled):hover,
+.vm-vote-btn.down.on {
+  color: var(--danger);
+  border-color: rgba(255, 92, 92, 0.5);
+  background: var(--danger-soft);
+}
+.vm-vote-btn.sm {
+  width: 28px;
+  height: 26px;
+}
+.vm-vote-hint {
+  font-size: 10px;
+  color: var(--text-3);
+  font-style: italic;
+}
+.vm-vote-hint.done {
+  color: var(--text-2);
+}
+
+.vm-cmts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vm-cmt {
+  display: flex;
+  gap: 9px;
+}
+.vm-cmt-ava {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--bg-3);
+  color: var(--text-2);
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vm-cmt-body {
+  min-width: 0;
+  flex: 1;
+}
+/* the review header: verdict badge leading, the date at the far end */
+.vm-cmt-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1px;
+}
+.vm-cmt-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.vm-cmt-verdict.up {
+  color: var(--teal);
+}
+.vm-cmt-verdict.down {
+  color: var(--danger);
+}
+.vm-cmt-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+.vm-cmt-meta b {
+  font-size: var(--fs-xs);
+}
+.vm-cmt-hours {
+  color: var(--teal);
+  font-size: 10px;
+}
+.vm-cmt-when {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: 10px;
+}
+.vm-cmt-body p {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  margin-bottom: 3px;
+}
+.vm-cmt-helpful {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--text-3);
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease);
+}
+.vm-cmt-helpful:hover,
+.vm-cmt-helpful.on {
+  color: var(--teal);
+}
+.vm-cmt-compose {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.vm-cmt-input {
+  flex: 1;
+  resize: none;
+  font-family: var(--font-body);
+  line-height: 1.4;
+}
+
+.vm-rate-prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-xxs);
+  color: var(--text-2);
+  padding: 2px 0;
+  animation: vm-toast-in 200ms var(--ease);
+}
+
+/* ---- leaderboard (top communities) ---- */
+
+.vm-lb-metrics {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 12px;
+  align-items: flex-end;
+}
+/* bookmark tabs — no box, just type + sunset underline; the selected one
+   grows and lifts slightly, like raising a bookmark to pull it out */
+.vm-lb-metric {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 6px 2px 8px;
+  color: var(--text-3);
+  font: 600 12px var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform-origin: bottom center;
+  transition: color var(--t-med) var(--ease), font-size var(--t-med) var(--ease),
+    transform var(--t-med) var(--ease);
+}
+.vm-lb-metric:hover {
+  color: var(--text-1);
+}
+.vm-lb-metric::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--grad-sunset);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--t-med) var(--ease);
+}
+.vm-lb-metric.on {
+  color: var(--text-1);
+  transform: translateY(-2px);
+  /* no font-size growth: it reflowed every sibling sideways on switch */
+}
+.vm-lb-metric.on::after {
+  transform: scaleX(1);
+}
+
+.vm-lb {
+  border-top: 1px solid var(--line);
+}
+.vm-lb-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--t-fast) var(--ease);
+}
+.vm-lb-row:hover {
+  background: var(--hover);
+}
+
+/* #1 earns the spotlight: taller row, gold wash, sunset seam */
+.vm-lb-row.first {
+  padding: 13px 10px;
+  background: linear-gradient(90deg, rgba(255, 209, 102, 0.07), rgba(255, 61, 138, 0.04) 45%, transparent 70%);
+}
+.vm-lb-row.first::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #ffd166, #ff3d8a);
+}
+.vm-lb-row.first .vm-lb-name {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.vm-lb-row.first .vm-lb-value b {
+  font-size: 19px;
+  background: linear-gradient(95deg, #ffd166, #ff9e4a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vm-lb-medal {
+  width: 34px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+}
+.vm-lb-row.first .vm-lb-medal {
+  width: 40px;
+}
+.vm-lb-medal.gold {
+  color: #ffd166;
+  filter: drop-shadow(0 0 9px rgba(255, 209, 102, 0.6));
+}
+.vm-lb-medal.silver {
+  color: #c7cfda;
+}
+.vm-lb-medal.bronze {
+  color: #d29a6b;
+}
+
+.vm-lb-thumb {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: var(--r-s);
+  overflow: hidden;
+}
+.vm-lb-row.first .vm-lb-thumb {
+  width: 54px;
+  height: 54px;
+}
+.vm-lb-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vm-lb-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+.vm-lb-name {
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vm-lb-sub {
+  color: var(--text-3);
+  font-size: var(--fs-3xs);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--t-fast) var(--ease);
+}
+.vm-lb-sub.desc {
+  color: var(--text-2);
+  font-family: var(--font-body);
+}
+
+.vm-lb-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  color: var(--text-2);
+  font-size: var(--fs-xxs);
+}
+.vm-lb-live .vm-dot-live {
+  width: 5px;
+  height: 5px;
+}
+.vm-lb .vm-microlabel {
+  flex: none;
+  font-size: 9px;
+}
+
+.vm-lb-value {
+  margin-left: auto;
+  flex: none;
+  text-align: right;
+}
+.vm-lb-value b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+}
+.vm-lb-value span {
+  color: var(--text-3);
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 760px) {
+  .vm-lb-live {
+    display: none;
+  }
+}
+
+/* ranked shelf: horizontal snap-scroll strip with rank numerals */
+.vm-shelf {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 6px;
+}
+.vm-shelf .vm-cover-card {
+  flex: 0 0 218px;
+  scroll-snap-align: start;
+}
+
+/* ---- events strip (EventStrip) — one row under Top communities. The card
+   IS a cover card (art, ring, whole-device-px lift, shadow and on-art ink
+   come from .vm-cover-card), so the pixel rules that fixed the cover cards
+   apply here too; this block is its strip sizing and its content. */
+.vm-events-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  /* whole-card pages: the head's arrows scroll by exactly the cards the row
+     shows, and any scroll settles on a card edge */
+  scroll-snap-type: x mandatory;
+  /* a scroll container clips BOTH axes at its padding box: without this
+     headroom the card's 2-device-px hover lift rose out of the row and the
+     ring — exactly those top two pixels — was cut off on hover */
+  padding-top: calc(var(--dev-px, 1px) * 2);
+  padding-bottom: 6px;
+  /* the arrows page the row; the native bar under the cards is noise */
+  scrollbar-width: none;
+}
+.vm-events-row::-webkit-scrollbar {
+  display: none;
+}
+/* strip sizing: (the row − its gaps) / the cards the row shows — N cards
+   always span it exactly, never a half-empty row and never a sliver of the
+   next one. --ev-per-view is the row's own fit at the 200px floor
+   (EventStrip measures it; 4 until then, and the floor holds the line for
+   that first frame); flex-grow fills the row when fewer events than that
+   remain, capped so one or two in a wide column do not become posters.
+   0,2,0 on purpose — it must beat .vm-cover-card's width: 100% wherever
+   that block sits. */
+.vm-cover-card.vm-ev-card {
+  flex: 1 0 max(200px, calc((100% - (var(--ev-per-view, 4) - 1) * 10px) / var(--ev-per-view, 4)));
+  width: auto;
+  max-width: 420px;
+  scroll-snap-align: start;
+}
+/* the hover lift is a PAINT offset here, not the cover card's transform.
+   Inside the composited scroll row a transform promotes the card to its own
+   layer; the compositor places that layer at the row's fractional device
+   offset and resamples it — the hover ring came out as two blended rows,
+   dimmer than at rest (measured at DSF 1.25 × zoom 1.25). `top` keeps the
+   card in the row's paint layer: the ring stays the same two crisp device
+   px, just moved. Same whole-device-px size, same no-transition rule. */
+.vm-cover-card.vm-ev-card:hover {
+  transform: none;
+  top: calc(var(--dev-px, 1px) * -2);
+}
+/* the event's bottom block (title, server, action) is taller than the cover
+   card's two-line identity — the scrim grows with it */
+.vm-cover-card.vm-ev-card::after {
+  height: 82%;
+}
+/* the two top corners, one chip grammar: the time leads, the tag takes the
+   region slot */
+.vm-ev-top {
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  right: 10px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+}
+/* the time as text — on the event card it is a chip (below); the rail row
+   and the server card's rows print it bare on the page */
+.vm-ev-when {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  white-space: nowrap; /* a time never breaks across lines */
+}
+.vm-ev-when.live {
+  color: var(--pink);
+}
+/* on the card both corners are the same chip — the same dark glass, the
+   same box — because that part of the card is raw art (the scrim only
+   covers the identity block): the theme's text-2 grey and bare
+   hue-coloured type both vanished over a bright banner. White ink for the
+   time, the tag keeps its hue (it reads on the glass whatever the art). */
+.vm-ev-card .vm-ev-when,
+.vm-ev-tag {
+  flex-shrink: 0;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--r-s);
+  background: rgba(8, 9, 13, 0.78);
+  line-height: 1;
+}
+.vm-ev-card .vm-ev-when {
+  color: #fff;
+}
+.vm-ev-card .vm-ev-when.live {
+  color: var(--pink);
+}
+.vm-ev-tag {
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+}
+/* the ladder's neutral rung is --text-2 — the one grey that sinks into the
+   glass, so on art "update" takes the time chip's white */
+.vm-ev-card .vm-microlabel-update {
+  color: #fff;
+}
+/* identity — anchored to the bottom: the action sits bottom-left and the
+   count bottom-right at the same spot on every card whatever the title's
+   length (a one-line title leaves its slack above, not below) */
+.vm-ev-body {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 9px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.vm-ev-title {
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.3;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.vm-ev-server {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 10.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vm-ev-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  container: evfoot / inline-size; /* the pile folds by the foot's width, not the window's */
+}
+.vm-ev-going {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.vm-ev-card .vm-ev-going {
+  color: rgba(255, 255, 255, 0.72);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+}
+/* I'm going → ✓ Going: the bump button's outline, teal when committed (the join
+   "Connected" language — a commitment, not a vouch). One width in both
+   states — the wider ✓ Going sets it — so the tap never shifts the count
+   beside it, and the check slides in instead of popping: its clip box grows
+   from 0 to 24px (past any icon-size setting, so the icon leaves the box
+   at its own width) while it fades up */
+.vm-rsvp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6.5em; /* the wider ✓ Going measures up to 6.45em across the text/icon size settings — I'm going holds that width */
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease);
+}
+.vm-rsvp-btn:hover {
+  color: var(--text-1);
+  border-color: var(--line-hover);
+}
+.vm-rsvp-btn.on {
+  color: var(--teal);
+  border-color: rgba(42, 212, 196, 0.5);
+  background: var(--teal-soft);
+}
+.vm-rsvp-check {
+  display: inline-flex;
+  overflow: hidden;
+  max-width: 0;
+  margin-right: 0;
+  opacity: 0;
+}
+.vm-rsvp-btn.on .vm-rsvp-check {
+  animation: vm-check-in var(--t-med) var(--ease) forwards;
+}
+@keyframes vm-check-in {
+  from {
+    max-width: 0;
+    margin-right: 0;
+    opacity: 0;
+  }
+  to {
+    max-width: 24px;
+    margin-right: 5px;
+    opacity: 1;
+  }
+}
+/* on art: the outline goes white over a dark glass, the commitment stays
+   teal — after the base .on rule: equal specificity, order decides */
+.vm-ev-card .vm-rsvp-btn {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(8, 9, 13, 0.55);
+}
+.vm-ev-card .vm-rsvp-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(8, 9, 13, 0.75);
+}
+.vm-ev-card .vm-rsvp-btn.on {
+  color: var(--teal);
+  border-color: rgba(42, 212, 196, 0.55);
+  background: rgba(8, 9, 13, 0.72);
+}
+/* Join (live) keeps the RSVP pill's width: one action column across the row */
+.vm-btn.vm-ev-join {
+  justify-content: center;
+  min-width: 6.5em;
+  height: 26px;
+  padding: 0 12px;
+  font-size: var(--fs-xs);
+}
+/* paging arrows live in the head, not over the cards: at strip height a
+   side-overlay arrow would sit on the edge cards' titles. One button at the
+   right end: › until the row's end, then the same button turned over — two
+   glyphs in one box, the turn squeezes one to nothing while the other grows
+   (a mirror at rest resamples soft under the zoom — see .vm-ev-glyph). A
+   left-end arrow exists only on a row longer than two pages. An arrow with
+   nothing to do folds away (max-width + margin + opacity + scale) and
+   unfolds the same way — [hidden] popped it in and out mid-sweep. The gap
+   is the arrow's own margin so it folds with the box. */
+.vm-ev-arrows {
+  display: flex;
+  align-self: center;
+  margin-left: auto;
+}
+.vm-ev-arrow-icon {
+  display: grid;
+  place-items: center;
+}
+.vm-ev-glyph {
+  grid-area: 1 / 1;
+  /* both chevrons are centred in their boxes (see Icon), so each squeezes
+     about the same axis and the turn has no sideways slide */
+  transform-origin: 50% 50%;
+  transition: transform var(--t-med) var(--ease);
+}
+/* the visible glyph carries NO transform at rest — a transform under the
+   app zoom resamples it soft (a mirrored ‹ came out blurry); only the turn
+   itself transforms, one glyph to nothing while the other grows from it */
+.vm-ev-glyph.l {
+  transform: scaleX(0);
+}
+.vm-ev-arrow.back .vm-ev-glyph.r {
+  transform: scaleX(0);
+}
+.vm-ev-arrow.back .vm-ev-glyph.l {
+  transform: none;
+}
+.vm-ev-arrow {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  max-width: 26px;
+  height: 26px;
+  /* the UA button padding (6px) left a 12px content box — narrower than the
+     glyph at any icon bump — and the overflowing glyph started at the
+     content edge, ~3px right of the button's centre; the grid centres it */
+  padding: 0;
+  margin-right: 4px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg-2);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease), max-width var(--t-med) var(--ease),
+    margin var(--t-med) var(--ease), border-width var(--t-med) var(--ease),
+    opacity var(--t-fast) var(--ease), transform var(--t-med) var(--ease);
+}
+.vm-ev-arrow:last-child {
+  margin-right: 0;
+}
+.vm-ev-arrow:hover {
+  color: var(--text-1);
+  border-color: var(--line-hover);
+  background: var(--bg-3);
+}
+.vm-ev-arrow.off {
+  max-width: 0;
+  margin-right: 0;
+  border-width: 0;
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+}
+/* rail: "You're going" — a server row with the event as its name. The going
+   state is a check in the top-right corner, never a second button squeezed
+   into the row; the check is the withdraw toggle and turns into an × on
+   hover. A live event shows Join there instead. */
+.vm-going-row {
+  position: relative;
+  /* a grid item of .vm-rail-list: without this its min-content (the nowrap
+     meta line) is the track's floor and the row outgrows the rail */
+  min-width: 0;
+}
+.vm-going-row .vm-srv-card-body {
+  min-width: 0;
+  /* both lines end here — 11px short of the corner check (the other rail
+     rows' body is a div with an ellipsizing name; this row's was a span,
+     an inline box, which cannot clip: a long title ran under the check) */
+  padding-right: 26px;
+}
+.vm-going-row.live .vm-srv-card-body {
+  padding-right: 58px;
+}
+.vm-going-row .vm-srv-card-meta {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vm-going-check {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--teal-soft);
+  color: var(--teal);
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.vm-going-check svg {
+  grid-area: 1 / 1;
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.vm-going-check svg:last-child {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.vm-going-check:hover {
+  background: var(--pink-soft);
+  color: var(--pink);
+}
+.vm-going-check:hover svg:first-child {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.vm-going-check:hover svg:last-child {
+  opacity: 1;
+  transform: none;
+}
+.vm-going-join {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  height: 22px;
+  padding: 0 10px;
+  font-size: var(--fs-xxs);
+}
+/* server card: "Upcoming events" rows. The track is `minmax(0, 1fr)` for the
+   same reason as the about column: the row's nowrap chips + title must
+   ellipsize inside the card, not size the card */
+.vm-ev-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.vm-ev-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg-1);
+}
+.vm-ev-row.live {
+  border-color: rgba(255, 61, 138, 0.45);
+}
+.vm-ev-row-title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* the card's about column is 375px beside the community column — on one line
+   the title had ~110px left ("Open floo…"). Narrow columns get the rail-row
+   grammar instead: the title over its meta (tag · when · going) with the
+   action at the end of the meta line, so the title keeps the whole width.
+   Wide columns (the one-column card) keep the single line. */
+@container about (max-width: 520px) {
+  .vm-ev-row {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    column-gap: 10px;
+    row-gap: 3px;
+    align-items: center;
+    padding: 6px 8px;
+  }
+  .vm-ev-row > .vm-ev-row-title {
+    grid-area: 1 / 1 / 2 / 5;
+  }
+  .vm-ev-row > .vm-microlabel {
+    grid-area: 2 / 1;
+  }
+  .vm-ev-row > .vm-ev-when {
+    grid-area: 2 / 2;
+  }
+  .vm-ev-row > .vm-ev-going,
+  .vm-ev-row > .vm-who {
+    grid-area: 2 / 3;
+  }
+  .vm-ev-row > .vm-rsvp-btn,
+  .vm-ev-row > .vm-ev-join {
+    grid-area: 2 / 4;
+    justify-self: end;
+  }
+}
+.vm-cover-rank {
+  position: absolute;
+  left: 10px;
+  bottom: 2px;
+  z-index: 5;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+}
+
+/* square tile grid (compact categories) */
+.vm-squares {
+  display: grid;
+  /* Fixed count, not auto-fill — the sidebar rail animates the content
+     width continuously, and auto-fill flips its column count every time
+     that width crosses a track threshold, snapping every tile mid-toggle
+     (the exact fight .vm-store-grid.lg documents below). A fixed count
+     scales continuously; the count only changes at viewport breakpoints,
+     and the viewport never moves during a rail toggle. 4 tracks = the
+     gems capacity, so the row fills edge to edge — auto-fill's surplus
+     tracks were leaving a dead strip on the right at wide windows. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 1250px) {
+  .vm-squares {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.vm-cover-card.sq {
+  aspect-ratio: 1 / 1;
+}
+.vm-cover-card.sq .vm-cover-name {
+  font-size: var(--fs-xxs);
+}
+.vm-cover-card.sq .vm-cover-players {
+  font-size: var(--fs-3xs);
+}
+
+/* narrow-window fold: the stack drops under the capsules below 1080px */
+@media (max-width: 1080px) {
+  .vm-split {
+    grid-template-columns: 1fr;
+  }
+  .vm-split-hero {
+    grid-column: auto;
+  }
+}
+
+/* ---- home: storefront sections (Steam front-page grammar) ---- */
+
+.vm-section {
+  margin-bottom: 26px;
+}
+.vm-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.vm-section-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.vm-section-title::after {
+  content: '';
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  margin-left: 10px;
+  vertical-align: 2px;
+  background: var(--grad-sunset);
+  border-radius: 1px;
+}
+.vm-section-sub {
+  color: var(--text-3);
+  font-size: var(--fs-xxs);
+}
+.vm-section-all {
+  margin-left: auto;
+  font-size: var(--fs-xxs);
+}
+
+.vm-store-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+  gap: 10px;
+}
+.vm-store-grid.lg {
+  /* featured = the biggest cards on the page: wider tiles than any other
+     band, sunset-framed — the recommended go-to servers read at a glance.
+     280px min keeps three tracks alive across the sidebar toggle; at 312
+     the grid flips 2-up↔3-up mid-transition and snaps the whole page */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+/* ---- cover cards (Steam capsule grid: full-bleed art + corner ribbons) ---- */
+
+.vm-cover-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  /* solid, not --line: the 7%-white twin leaks cover art at fractional
+     device pixels (see --line-solid in tokens). Two DEVICE px (--dev-px),
+     not 1px: a ring needs at least ~2 device px to have a FULLY-covered
+     pixel along a corner diagonal — a 1px ring (1.25–1.6 device px) is
+     anti-aliased on both edges there and never reaches its own colour, so on
+     bright art the picture appeared to bleed through a ring that "got cut
+     off" at every corner. And in device px, not CSS px: 2 CSS px is 2.5
+     device px at 125%, which puts the ring's INNER edge on a half pixel —
+     where the picture's clip and the hover scrim anti-alias separately and a
+     sliver of un-darkened art shows between them. radius + 1 keeps the inner
+     radius (the picture's visible corner) at 5px; the card's outer box is
+     unchanged (border-box). */
+  border: calc(var(--dev-px, 1px) * 2) solid var(--line-solid);
+  border-radius: calc(var(--r-m) + 1px);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  background: var(--bg-2);
+  /* no transition on transform: the lift below is a whole number of device
+     px and must not animate THROUGH fractional positions — every fractional
+     frame puts the ring's inner edge on a half pixel, where the picture's
+     clip and the hover scrim anti-alias separately and a sliver of
+     un-darkened art flashes along the top and bottom (the "spark" on the
+     first hover). It steps; the ring and the shadow still glide. */
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.vm-cover-card:hover {
+  border-color: var(--line-strong-solid);
+  /* two DEVICE px (--dev-px), not 2 CSS px. The compositor paints a
+     transformed layer at its exact fractional position while the layout box
+     is pixel-snapped, so a lift of 2 CSS px (2.5 device px at 125%) put the
+     card's edge on a half pixel: the ring rendered as three partial pixels
+     and a sliver of un-darkened art showed between it and the scrim. Any
+     whole-device-px lift is crisp at every zoom and DPI. */
+  transform: translateY(calc(var(--dev-px, 1px) * -2));
+  box-shadow: var(--shadow-2);
+}
+.vm-cover-card.lg {
+  aspect-ratio: 16 / 9;
+  /* two device px like the base ring (see .vm-cover-card) — here the sunset
+     gradient shows through the transparent border */
+  border: calc(var(--dev-px, 1px) * 2) solid transparent;
+  /* opaque bg-0 bed under the sunset ring — without it the ring is laid
+     over the page and raw art bleeds through it at fractional device
+     pixels; this is the bottom-edge look (ring over the dark scrim)
+     made uniform on all four sides */
+  background:
+    linear-gradient(var(--bg-2), var(--bg-2)) padding-box,
+    var(--grad-sunset-line) border-box,
+    linear-gradient(var(--bg-0), var(--bg-0)) border-box;
+}
+.vm-cover-card.lg:hover {
+  box-shadow: var(--shadow-2), 0 0 26px rgba(255, 61, 138, 0.16);
+}
+
+/* tier split: the Featured grid is the only place that keeps the poster
+   chrome — taller art, a thicker sunset frame and a resting glow make the
+   staff picks read as framed posters, while every other lg capsule
+   (Popular bigs, the New & trending hero) drops to the flat utility
+   border. Paint-only: nothing here reflows, so the rail toggle stays
+   continuous */
+.vm-store-grid.lg .vm-cover-card {
+  aspect-ratio: 16 / 10;
+  border: calc(var(--dev-px, 1px) * 2) solid transparent;
+  box-shadow: 0 0 22px rgba(255, 61, 138, 0.1);
+}
+.vm-store-grid.lg .vm-cover-card:hover {
+  box-shadow: var(--shadow-2), 0 0 34px rgba(255, 61, 138, 0.22);
+}
+.vm-split .vm-cover-card.lg {
+  border-color: var(--line-solid);
+  background: var(--bg-2);
+}
+.vm-split .vm-cover-card.lg:hover {
+  box-shadow: var(--shadow-2);
+}
+
+/* full-bleed art layer: the card is the fixed block, the media sits behind
+   it edge-to-edge (inset 0 = padding box) and is cropped by the card's
+   rounded clip */
+.vm-cover-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* identity scrim — keeps the bottom-right block readable on any art */
+.vm-cover-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58%;
+  z-index: 2;
+  background: linear-gradient(0deg, rgba(8, 9, 13, 0.88) 0%, rgba(8, 9, 13, 0.45) 55%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ribbons — skewed tags, color carries the label. z-5: above the hover
+   scrim (z-4), which otherwise washes the rating out exactly when the
+   user inspects the card */
+.vm-cover-ribbons {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 60px);
+}
+.vm-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  transform: skewX(-10deg);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+.vm-ribbon > span,
+.vm-ribbon > svg {
+  transform: skewX(10deg);
+}
+.vm-ribbon-pick {
+  padding: 4px 10px;
+  font-size: 9.5px;
+  color: #fff;
+  background: var(--grad-sunset);
+  background-size: 220% auto;
+  animation: vm-sheen 2.8s linear infinite;
+  box-shadow: 0 2px 12px rgba(255, 61, 138, 0.55);
+}
+/* grade ribbons — the same ladder as the microlabels (see global.css):
+   crimson → red → orange → amber → mint → teal → violet. Dark text on
+   every rung except LEGENDARY, which carries white — the ultimate rank
+   gets the one inverted chip on the shelf. */
+.vm-ribbon-notorious {
+  color: var(--on-ribbon-notorious);
+  background: var(--grade-notorious);
+}
+.vm-ribbon-toxic {
+  color: var(--on-ribbon-toxic);
+  background: var(--danger);
+}
+.vm-ribbon-rough {
+  color: var(--on-ribbon-rough);
+  background: var(--grade-rough);
+}
+.vm-ribbon-mixed {
+  color: var(--on-ribbon-mixed);
+  background: var(--amber);
+}
+.vm-ribbon-good {
+  color: var(--on-ribbon-good);
+  background: var(--grade-good);
+}
+.vm-ribbon-excellent {
+  color: var(--on-ribbon-excellent);
+  background: var(--teal);
+}
+.vm-ribbon-legendary {
+  color: var(--on-ribbon-legendary);
+  background: var(--grade-legendary);
+}
+.vm-ribbon-full {
+  color: var(--amber);
+  background: rgba(20, 12, 4, 0.78);
+  border: 1px solid rgba(255, 180, 84, 0.5);
+}
+
+.vm-cover-region {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* hover enrichment — fades in under the ribbons, above the media */
+.vm-cover-info {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* top-anchored — the bottom-right identity
+                                  block owns the lower corner */
+  gap: 6px;
+  padding: 38px 12px 10px;
+  background: linear-gradient(180deg, rgba(8, 9, 13, 0.62), rgba(8, 9, 13, 0.86));
+  opacity: 0;
+  transition: opacity var(--t-med) var(--ease);
+  pointer-events: none;
+}
+.vm-cover-info.on {
+  opacity: 1;
+}
+.vm-cover-desc {
+  color: #c9d0dc;
+  font-size: var(--fs-xxs);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.vm-cover-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.vm-cover-tag {
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 3px;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.85);
+}
+.vm-cover-meta {
+  color: var(--text-3);
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* persistent identity — bottom right, the price-tag position */
+.vm-cover-id {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  max-width: 82%;
+  pointer-events: none;
+}
+/* quick-join cap — icon-only: no block, no outline, just the white arrow
+   (the span keeps its box purely as the hover/click target). Size stays
+   proportional to the card's rendered width so caps track the grid. Pointing
+   at the cap crossfades the arrow into the shared sunset gradient
+   (#vm-play-grad), which then breathes brighter — the same pulse language
+   as the servers quick-join. */
+.vm-cover-play {
+  position: absolute;
+  left: 10px;
+  bottom: 9px;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 12%, 72px);
+  aspect-ratio: 1;
+  color: var(--text-1);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.vm-cover-play .vm-vimark {
+  width: 66%;
+  height: 66%;
+}
+.vm-cover-card:hover .vm-cover-play,
+.vm-cover-play:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+/* ranked tiles: the rank numeral and the join cap share the bottom-left
+   corner — on hover the cap replaces the rank instead of stamping over it */
+.vm-cover-card:hover .vm-cover-rank {
+  opacity: 0;
+}
+.vm-cover-rank {
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+/* ---- the VI→arrow join signature (JoinGlyph) ----
+   The app's one join animation. Rest: the letters VI in the wordmark's
+   typographic proportions. Host hover/focus (host carries `vm-joinhost`):
+   1. the letters reshape into the arrow's outline by GEOMETRY transition
+      (the path `d` itself interpolates — V's apex swings into the chevron
+      point, its outer leg folds into the bottom edge, the I slides left
+      and stretches into the closing edge). No element transforms:
+      transformed paths would carry their paint server along and drift out
+      of the shared gradient field;
+   2. at the fill's first frame the strokes AND the interior take the
+      gradient together — one continuous user-space field, fully synced;
+   3. the whole glyph breathes (pulse).
+   Skins: default = gradient recolor (dark surfaces); `vm-joinhost-solid`
+   alongside it keeps everything currentColor for sunset surfaces (primary
+   buttons, the row strip) where gradient-on-gradient would mush. */
+.vm-vimark {
+  display: block;
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+.vm-vimark path {
+  fill: none;
+  stroke: currentColor;
+  /* typographic VI proportions — cap height ~9.3, letter width ~8.4, one
+     letter-gap before the I, an 800-weight stem (~2.7) */
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vm-vi-v {
+  d: path('M7 7.5 L11.2 16.75 L15.4 7.5');
+  transition: d 560ms cubic-bezier(0.65, 0, 0.35, 1),
+    stroke 1ms linear 430ms; /* recolor on the fill's exact first frame */
+}
+.vm-vi-i {
+  d: path('M18.6 7.5 L18.6 16.75');
+  transition: d 560ms cubic-bezier(0.65, 0, 0.35, 1),
+    stroke 1ms linear 430ms;
+}
+/* the fill path — MUST out-specify `.vm-vimark path` above (which would
+   otherwise force fill:none onto it — an empty outline) */
+.vm-vimark path.vm-vi-fill {
+  fill: url(#vm-play-grad);
+  stroke: none;
+  opacity: 0;
+  transition: opacity 450ms var(--ease);
+}
+/* stage 1 — the letters become the outline: exact edges of the fill */
+.vm-joinhost:hover .vm-vi-v,
+.vm-joinhost:focus-visible .vm-vi-v {
+  d: path('M8.5 5.5 L18.5 12 L8.5 18.5');
+}
+.vm-joinhost:hover .vm-vi-i,
+.vm-joinhost:focus-visible .vm-vi-i {
+  d: path('M8.5 5.5 L8.5 18.5');
+}
+.vm-joinhost:hover .vm-vi-fill,
+.vm-joinhost:focus-visible .vm-vi-fill {
+  opacity: 1;
+  transition-delay: 430ms; /* no delay on exit (base rule) — snappy return */
+}
+/* stages 2+3 — gradient skin: everything recolors at the same instant
+   (shared user-space field), then breathes together */
+.vm-joinhost:not(.vm-joinhost-solid):hover .vm-vi-v,
+.vm-joinhost:not(.vm-joinhost-solid):hover .vm-vi-i,
+.vm-joinhost:not(.vm-joinhost-solid):focus-visible .vm-vi-v,
+.vm-joinhost:not(.vm-joinhost-solid):focus-visible .vm-vi-i {
+  stroke: url(#vm-play-grad-u);
+}
+.vm-joinhost:not(.vm-joinhost-solid):hover .vm-vimark,
+.vm-joinhost:not(.vm-joinhost-solid):focus-visible .vm-vimark {
+  animation: vm-cap-pulse 1.5s ease-in-out 930ms infinite;
+}
+/* solid skin — currentColor fill for sunset surfaces (kept AFTER the
+   gradient rule: equal specificity, order wins) */
+.vm-joinhost-solid path.vm-vi-fill {
+  fill: currentColor;
+}
+/* …and it breathes too: white can't brightness() any brighter, so the solid
+   skin pulses as a glow instead — same cadence, same delays */
+.vm-joinhost-solid:hover .vm-vimark,
+.vm-joinhost-solid:focus-visible .vm-vimark {
+  animation: vm-cap-glow 1.5s ease-in-out 930ms infinite;
+}
+@keyframes vm-cap-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.85));
+  }
+}
+/* context sizing: the row strip wants a touch more presence */
+.vm-row-join .vm-vimark {
+  width: 19px;
+  height: 19px;
+}
+
+/* ---- right-click server menu (ServerMenu) ---- */
+
+.vm-menu {
+  position: fixed;
+  z-index: 300; /* above hover cards and everything else */
+  min-width: 200px;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+  animation: vm-menu-in 130ms var(--ease);
+}
+@keyframes vm-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.vm-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--text-1);
+  font-size: var(--fs-small);
+  text-align: left;
+  cursor: pointer;
+}
+.vm-menu-item svg {
+  color: var(--text-3);
+  flex: none;
+}
+.vm-menu-item:hover {
+  background: var(--bg-3);
+}
+.vm-menu-item:hover svg {
+  color: var(--pink);
+}
+/* join in flight (host carries vm-join-locked): the glyph HOLDS its final
+   arrow state — un-hovering a disabled button must not relax it back to VI
+   while the label still reads a progress state. Released when the join
+   clears and the button returns to normal; the same staged timing plays on
+   lock, and the solid skin keeps breathing as a "working" glow. */
+.vm-joinhost.vm-join-locked .vm-vi-v {
+  d: path('M8.5 5.5 L18.5 12 L8.5 18.5');
+}
+.vm-joinhost.vm-join-locked .vm-vi-i {
+  d: path('M8.5 5.5 L8.5 18.5');
+}
+.vm-joinhost.vm-join-locked .vm-vi-fill {
+  opacity: 1;
+  transition-delay: 430ms; /* fill arrives after the outline closes, as always */
+}
+.vm-joinhost-solid.vm-join-locked .vm-vimark {
+  animation: vm-cap-glow 1.5s ease-in-out 930ms infinite;
+}
+@keyframes vm-cap-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.55);
+  }
+}
+.vm-cover-name {
+  font-weight: 700;
+  font-size: var(--fs-small);
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.vm-cover-card.lg .vm-cover-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+}
+/* staff picks shout a little louder than the Popular capsules */
+.vm-store-grid.lg .vm-cover-card .vm-cover-name {
+  font-size: 21px;
+}
+.vm-cover-players {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+}
+/* live influx chip — amber, mono, quiet: velocity made visible */
+.vm-cover-surge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--amber);
+  padding: 1px 5px;
+  border: 1px solid var(--amber-soft);
+  border-radius: 3px;
+  background: var(--amber-soft);
+}
+
+/* ---- smooth list churn (see data/smooth.ts) ----
+   WAAPI FLIP: moved rows/cards animate their own transform, entered ones
+   rise in, and exited ones leave behind a fixed-position ghost that fades.
+   The ghost carries no interactivity and never traps clicks. */
+.flip-ghost {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-ghost {
+    display: none;
+  }
+}
+.vm-cover-card.lg .vm-cover-players {
+  font-size: var(--fs-body);
+}
+.vm-cover-players .vm-dot-live {
+  width: 5px;
+  height: 5px;
+}
+.vm-cover-players em {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.65);
+}
+.vm-cover-sub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.6);
+}
+.vm-version-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--teal);
+}
+
+/* ---- home: blocks, cards, news ---- */
+
+.vm-block {
+  margin-bottom: 26px;
+}
+.vm-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.vm-block-head h2 {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.vm-cards {
+  display: grid;
+  /* Same fight as .vm-squares above: auto-fill snapped its column count
+     every rail toggle. Fixed 4 (= the feed's capacity, row always full),
+     stepped only at viewport breakpoints. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 1480px) {
+  .vm-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1200px) {
+  .vm-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Sparse feed: a lone card takes the full row, a pair splits it — an
+   under-filled quarter-row read as an incomplete layout, not a rhythm.
+   3-4 items sit in the fixed 4-track grid untouched. */
+.vm-cards > :only-child {
+  grid-column: 1 / -1;
+}
+.vm-cards > :first-child:nth-last-child(2),
+.vm-cards > :nth-child(2):last-child {
+  grid-column: span 2;
+}
+.vm-srv-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.vm-srv-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+.vm-srv-card-body {
+  min-width: 0;
+}
+.vm-srv-card-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vm-srv-card-meta {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+.vm-srv-card-join {
+  margin-left: auto;
+  color: var(--pink);
+  opacity: 0;
+  transition: opacity var(--t-fast) var(--ease);
+}
+.vm-srv-card:hover .vm-srv-card-join {
+  opacity: 1;
+}
+.vm-empty-small {
+  color: var(--text-3);
+  font-size: var(--fs-small);
+  padding: 8px 2px;
+}
+
+.vm-news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+}
+.vm-news-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+}
+.vm-news-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+.vm-news-top time {
+  color: var(--text-3);
+  font-size: var(--fs-3xs);
+  font-family: var(--font-mono);
+}
+.vm-news-card h3 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.vm-news-card p {
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+
+/* ---- home: wide layout + right rail ---- */
+
+/* Home (and Announcements) drop the 1060px cap: the right rail absorbs the
+   margin the old centered column left dead — especially with the sidebar
+   collapsed, where the centered layout left ~400px of nothing on each side. */
+.vm-page-wide {
+  max-width: none;
+}
+.vm-home-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+.vm-home-rail {
+  position: sticky;
+  /* pins at the content top (20px under the bar / the rail) — see
+     --sticky-top in tokens.css; never flush against the window edge */
+  top: var(--sticky-top);
+  display: grid;
+  /* minmax(0, 1fr), like the main column: an `auto` track grows to the
+     widest row's min-content — a "You're going" row's nowrap meta line
+     pushed the whole rail to 304px inside 300px, and the row's action
+     poked out of the rail's clip ("the button is outside the frame") */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  /* short windows: the rail scrolls on its own instead of losing its end.
+     The height is FIT to the visible area from where the rail starts
+     (hooks/useStickyFit) — a vh cap ran off-screen under the page head, and
+     vh is scaled under legacy CSS zoom while the window is not */
+  max-height: 100vh; /* fallback until the fit lands (same frame, pre-paint) */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.vm-rail-news {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.vm-rail-news:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+.vm-rail-news-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.vm-rail-news-top time {
+  color: var(--text-3);
+  font-size: var(--fs-3xs);
+  font-family: var(--font-mono);
+}
+.vm-rail-news-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.vm-rail-news-deck {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: var(--fs-xxs);
+  line-height: 1.45;
+}
+.vm-rail-list {
+  display: grid;
+  /* the rows' nowrap names must ellipsize, never widen the track (see the
+     rail's own minmax above) */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.vm-rail-list .vm-srv-card {
+  padding: 9px 11px;
+}
+
+/* ---- community bumps (data/bumps.ts) — amber: attention ---- */
+.vm-bump-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--amber);
+  white-space: nowrap;
+}
+/* one hue, three intensities — unlike the rating ladder's seven hues */
+.vm-microlabel.vm-bump-tier-rising {
+  color: var(--text-2);
+}
+.vm-microlabel.vm-bump-tier-buzzing {
+  color: var(--amber);
+}
+.vm-microlabel.vm-bump-tier-fire {
+  color: var(--amber);
+  text-shadow: 0 0 10px rgba(255, 180, 84, 0.45);
+}
+.vm-bump-tier-none {
+  color: var(--text-3);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.vm-bump-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease);
+}
+.vm-bump-btn:not(:disabled):hover,
+.vm-bump-btn.on {
+  color: var(--amber);
+  border-color: rgba(255, 180, 84, 0.5);
+  background: var(--amber-soft);
+}
+.vm-bump-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+/* the server card spells the act out: icon + word, a real button to find */
+.vm-bump-btn.labeled {
+  width: auto;
+  height: 30px;
+  gap: 6px;
+  padding: 0 12px 0 10px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+/* rail row: a div role=button (a button can't nest in a button) */
+.vm-bump-row {
+  gap: 10px;
+}
+/* two-line head in the 300px rail: title + see-all, then the sub full-width
+   (order pushes the sub after the link so the auto margin keeps see-all
+   right-aligned on the first line) */
+.vm-bump-head {
+  flex-wrap: wrap;
+}
+.vm-bump-head .vm-section-sub {
+  order: 3;
+  flex: 0 0 100%;
+}
+.vm-bump-head .vm-section-all {
+  white-space: nowrap;
+}
+.vm-bump-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 1px;
+}
+.vm-bump-budget {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--text-3);
+  font-size: var(--fs-xxs);
+}
+.vm-bump-pips {
+  display: inline-flex;
+  gap: 3px;
+}
+.vm-bump-pips i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bg-3);
+}
+.vm-bump-pips i.on {
+  background: var(--amber);
+}
+.vm-bump-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+
+/* ---- announcements page ---- */
+/* two panes (see .vm-page-fill): the list is a static column, the article
+   pane scrolls on its own and starts at the masthead on every swap. (A
+   sticky list drops down whenever a selection resets the page scroll.) */
+.vm-anno {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  /* the row is bounded: a long list scrolls in its column, the page never does */
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+.vm-anno-list {
+  display: grid;
+  gap: 0;
+  align-content: start;
+  min-height: 0;
+  overflow-y: auto;
+  /* the deck's grammar: a column divided from the article by one hairline */
+  padding: 14px 16px 14px 24px;
+  border-right: 1px solid var(--line);
+}
+.vm-anno-pane {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  /* the pane reaches toward the window edge so its scrollbar sits there */
+  padding: 28px 24px 28px 0;
+  margin-right: -12px;
+}
+.vm-anno-item {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 12px 12px 12px 14px;
+  border: 0;
+  /* rows divided by hairlines, not floating cards */
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease);
+}
+/* tag filter chips — same facet language as the servers page */
+.vm-anno-tags {
+  display: flex;
+  flex-wrap: wrap;
+  /* four chips fit the list column without wrapping */
+  gap: 4px 8px;
+  margin-bottom: 12px;
+}
+.vm-anno-item:hover {
+  background: var(--hover);
+}
+.vm-anno-item.on {
+  background: var(--bg-2);
+}
+/* the column closes with a hairline too */
+.vm-anno-list > .vm-anno-item:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+/* sunset seam marks the selection — same mark as the servers list rows */
+.vm-anno-item.on::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--grad-sunset-v);
+}
+.vm-anno-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.vm-anno-item-top time {
+  color: var(--text-3);
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  /* dates never reflow under wrapped titles — fixed column, always */
+  white-space: nowrap;
+  padding-left: 12px;
+}
+.vm-anno-item-title {
+  font-weight: 600;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+}
+/* how the post landed — helpfuls and thread length, before you open it */
+.vm-anno-item-meta {
+  display: flex;
+  gap: 12px;
+  margin-top: 2px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+.vm-anno-item-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.vm-anno-article {
+  /* the whole right side, and a flex
+     column at least as tall as the pane, so the comment box can be its foot */
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0;
+}
+/* the comment box: the article's pinned foot — `margin-top: auto` puts it at
+   the bottom of the pane when the thread is short, `sticky` keeps it there
+   when the article is long. It never rides under the last comment. */
+.vm-anno-composer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  margin-top: auto;
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-1);
+}
+.vm-anno-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.vm-anno-meta time {
+  color: var(--text-3);
+  font-size: var(--fs-3xs);
+  font-family: var(--font-mono);
+}
+.vm-anno-article h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.vm-anno-deck {
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.vm-anno-byline {
+  margin: 10px 0 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: var(--fs-xxs);
+}
+.vm-anno-body p {
+  margin: 14px 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-body);
+  line-height: 1.68;
+}
+/* under the article: the reaction row, then the thread — both held to the
+   article's reading width so the pane's slack stays on the right */
+.vm-anno-foot {
+  margin-top: 30px;
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--line);
+}
+.vm-anno-rate {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vm-anno-rate-q {
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
+/* a thumb with its count — the vote button's grammar (teal / red when live) */
+.vm-anno-thumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  background: var(--bg-1);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease);
+}
+.vm-anno-thumb b {
+  font-weight: 600;
+}
+.vm-anno-thumb.up:not(:disabled):hover,
+.vm-anno-thumb.up.on {
+  color: var(--teal);
+  border-color: rgba(42, 212, 196, 0.5);
+  background: var(--teal-soft);
+}
+.vm-anno-thumb.down:not(:disabled):hover,
+.vm-anno-thumb.down.on {
+  color: var(--danger);
+  border-color: rgba(255, 92, 92, 0.5);
+  background: var(--danger-soft);
+}
+.vm-anno-comments {
+  margin-top: 24px;
+}
+.vm-anno-comments .vm-detail-label {
+  margin-bottom: 10px;
+}
+/* the review column throws the date to the far end; on the wide article it
+   belongs beside the author, where the eye already is */
+.vm-anno-comments .vm-cmt-when {
+  margin-left: 0;
+}
+
+/* ---- the News page's own: full bleed, a masthead with the section
+   switch, rows with a new-post dot and — for creators — their server's tile;
+   the Sources panel. The page keeps its two-pane contracts (above). */
+.vm-page-anno {
+  margin-right: -24px;
+  margin-left: -24px;
+  width: auto;
+}
+.vm-news-head {
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 0;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.vm-news-head .vm-seg {
+  margin-left: auto;
+}
+.vm-news-seg button {
+  display: inline-flex;
+  align-items: center;
+}
+/* what's new in a section — a small sunset count on the switch */
+.vm-seg-count {
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--grad-sunset);
+  color: #14151b;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 16px;
+}
+.vm-seg-count[hidden] {
+  display: none;
+}
+.vm-anno-item-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+/* a post not opened yet wears a sunset dot; opening it clears it */
+.vm-new-dot {
+  display: none;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--grad-sunset);
+}
+.vm-anno-item.new .vm-new-dot {
+  display: inline-block;
+}
+.vm-anno-item.new .vm-anno-item-title {
+  color: var(--text-1);
+}
+/* a creator's row and byline: the server's tile, round, and its name */
+.vm-anno-item-server {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: var(--fs-3xs);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vm-anno-item-server .vm-avatar,
+.vm-anno-server .vm-avatar,
+.vm-news-source .vm-avatar {
+  border-radius: 50%;
+}
+.vm-anno-server {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vm-anno-server-open {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+/* where the creators' posts come from: the sentence, and the panel it opens */
+.vm-news-sources-wrap {
+  margin-bottom: 12px;
+}
+.vm-news-sources {
+  font-size: var(--fs-xs);
+}
+.vm-news-sources-panel {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg-2);
+}
+.vm-news-joined-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+.vm-news-source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: var(--fs-xs);
+}
+.vm-news-source-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vm-news-source-how {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+.vm-news-mute {
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+}
+.vm-news-mute:hover {
+  color: var(--text-1);
+}
+.vm-news-mute.on {
+  color: var(--amber);
+}
+.vm-news-empty {
+  padding: 12px 14px;
+}
+/* the review box holds the bottom of the detail pane while the reviews are
+   in view — never riding under the last one */
+.vm-community .vm-cmt-compose {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 4px;
+  padding: 12px 0 6px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+  /* the scroller's bottom padding below the box is painted the same colour,
+     or the last review's last line shows through it */
+  box-shadow: 0 28px 0 var(--bg-2);
+}
+/* in the bled page the pane ends at the window edge: no negative right margin
+   (it poked past the page and raised a horizontal scrollbar) */
+.vm-page-anno .vm-anno-pane {
+  margin-right: 0;
+  padding: 28px 24px 0 36px;
+}
+.vm-anno-item-server-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* narrow windows: rails fold back under the content instead of cramping it */
+@media (max-width: 980px) {
+  .vm-home-cols,
+  .vm-anno {
+    grid-template-columns: 1fr;
+  }
+  .vm-home-rail {
+    position: static;
+  }
+  /* stacked: back to natural flow — the page scrolls and the article follows
+     the list (a fixed-height pane under a tall list would be a sliver); a
+     selection brings the article into view (Announcements.tsx) */
+  .vm-page-anno {
+    height: auto;
+  }
+  .vm-page-anno .vm-anno {
+    grid-template-rows: none;
+    flex: none;
+  }
+  .vm-page-anno .vm-anno-pane {
+    min-height: 0;
+    overflow: visible;
+    scrollbar-gutter: auto;
+    padding: 20px 24px 0;
+    margin-right: 0;
+  }
+  /* the page scrolls here, not the pane: the box sits where it is */
+  .vm-anno-composer {
+    position: static;
+  }
+  .vm-page-anno .vm-anno-list {
+    padding: 14px 24px;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* ---- servers: toolbar ---- */
+
+.vm-servers-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+/* bare text tabs with a sunset underline — no segmented box */
+.vm-tabs {
+  display: flex;
+  gap: 20px;
+}
+.vm-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  font: 600 11.5px var(--font-body);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  padding: 8px 1px;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease);
+}
+.vm-tab:hover {
+  color: var(--text-2);
+}
+.vm-tab.on {
+  color: var(--text-1);
+}
+.vm-tab.on::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--grad-sunset);
+}
+.vm-search {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  height: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  background: var(--bg-2);
+  color: var(--text-3);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.vm-search:focus-within {
+  border-color: var(--pink);
+  box-shadow: var(--ring);
+}
+.vm-search input {
+  flex: 1;
+  border: 0;
+  background: none;
+  color: var(--text-1);
+  font: 400 13px var(--font-body);
+  outline: none;
+  min-width: 0;
+}
+.vm-servers-toolbar .vm-select {
+  height: 32px;
+  padding: 0 8px;
+}
+
+/* ---- servers: facets (bookmark tabs, same grammar as lb-metrics) ---- */
+
+.vm-facets {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.vm-facet {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 5px 2px 7px;
+  color: var(--text-3);
+  font: 600 12px var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform-origin: bottom center;
+  transition: color var(--t-med) var(--ease), font-size var(--t-med) var(--ease),
+    transform var(--t-med) var(--ease);
+}
+.vm-facet:hover {
+  color: var(--text-1);
+}
+.vm-facet::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--grad-sunset);
+  transform: scaleX(0);
+  transition: transform var(--t-med) var(--ease);
+}
+.vm-facet.on {
+  color: var(--text-1);
+  transform: translateY(-2px);
+  /* no font-size growth: it reflowed every sibling sideways on switch */
+}
+.vm-facet.on::after {
+  transform: scaleX(1);
+}
+
+/* hide-full is a list filter, not a gamemode — parked at the strip's right
+   end behind a hairline so it stops reading as a seventh category */
+.vm-facet-toggle {
+  margin-left: auto;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+
+/* ---- servers: body — a hairline table, not floating cards ---- */
+
+/* the list keeps its width and hugs the left edge (726px at the 125% layout
+   of a 1920 window, capped at 760); the card takes everything else */
+.vm-servers-body {
+  display: grid;
+  grid-template-columns: clamp(560px, 47%, 760px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  /* keep the last row off the footer — the list ends flush otherwise */
+  margin-bottom: 28px;
+}
+.vm-srv-list {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+
+.vm-srv-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px 1fr 86px 74px 30px;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  /* padding-left animates with selection: the content slides right as the
+     quick-join strip unveils at the seam (see .vm-row-join) */
+  transition: background var(--t-fast) var(--ease), padding-left 360ms var(--ease);
+}
+.vm-srv-row:hover {
+  background: var(--hover);
+}
+.vm-srv-row.sel {
+  background: var(--bg-2);
+  /* room for the unveiled quick-join button */
+  padding-left: 50px;
+}
+/* No seam marker on selected rows anymore: the quick-join button's solid
+   sunset left edge IS the selection line now (plus the row lift and the
+   pushed content). The old hairline next to a rounded button read as a
+   leftover — straight-vs-round with a gap between them. */
+/* quick-join button — THE selection marker: solid sunset left edge doubling
+   as the selection line, gradient morphing into nothing rightward, normal
+   rounded corners. The selected row's padding transition unveils it with the
+   same 360ms ease the content push uses.
+   On hover it FILLS the whole left side (the two styles combined — rounded
+   inset control at rest, full-zone gradient slab under the pointer) and the
+   solid zone breathes brighter while the right-side morph stays frozen. */
+.vm-row-join {
+  position: absolute;
+  left: 3px;
+  top: 8px;
+  bottom: 8px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 47px; /* seam + button = the 50px the content is pushed by */
+  padding-left: 12px;
+  border: 0;
+  border-radius: 9px;
+  overflow: hidden; /* clips the shine sweep to the button */
+  background: linear-gradient(
+    90deg,
+    rgba(255, 61, 138, 0.92) 0%,
+    rgba(255, 110, 61, 0.5) 55%,
+    rgba(255, 138, 77, 0) 92%
+  ); /* fully transparent before the edge — no faint boundary at the box */
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(-14px);
+  pointer-events: none;
+  transition: opacity 360ms var(--ease), transform 360ms var(--ease),
+    left var(--t-fast) var(--ease), top var(--t-fast) var(--ease),
+    bottom var(--t-fast) var(--ease), width var(--t-fast) var(--ease),
+    border-radius var(--t-fast) var(--ease), filter var(--t-fast) var(--ease);
+}
+.vm-row-join.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+/* hover = fill mode: the whole left zone, keeping the same 9px radius as
+   the compact form; the icon grows into the extra room */
+.vm-row-join.on:not(:disabled):hover {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 50px;
+  border-radius: 9px;
+  filter: brightness(1.18);
+}
+.vm-row-join svg {
+  display: block;
+  transition: transform var(--t-fast) var(--ease);
+}
+.vm-row-join.on:not(:disabled):hover svg {
+  transform: scale(1.22);
+}
+/* the pulse — a brightening layer anchored ONLY over the solid zone (it is
+   fully gone by 55%, right where the gradient's solid part ends). Its
+   opacity breathes on hover: the left side glows, while the right-side fade
+   into the row is untouched — moving or brightening THAT would expose the
+   seam between button and row. */
+.vm-row-join::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 55%);
+  opacity: 0;
+  pointer-events: none;
+}
+.vm-row-join.on:not(:disabled):hover::after {
+  animation: vm-glow-pulse 1.5s ease-in-out infinite;
+}
+@keyframes vm-glow-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.vm-srv-info {
+  min-width: 0;
+}
+.vm-srv-name {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  /* the name itself yields first, with an ellipsis; the badges never
+     shrink (no flex:none below = clipped mid-letter at ~1100px) */
+}
+.vm-srv-name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vm-srv-name .vm-full-badge,
+.vm-srv-name .vm-srv-rating {
+  flex: none;
+}
+.vm-full-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.vm-srv-sub {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-3);
+  font-size: var(--fs-xxs);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.vm-srv-rating {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+.vm-srv-rating-none {
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.vm-srv-players {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  text-align: right;
+  transition: color var(--t-fast) var(--ease);
+}
+.vm-srv-players span {
+  color: var(--text-3);
+  font-size: var(--fs-3xs);
+  font-weight: 500;
+}
+.vm-srv-players.full {
+  color: var(--amber);
+}
+.vm-srv-row.sel .vm-srv-players:not(.full) {
+  background: var(--grad-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.vm-srv-row.sel .vm-srv-players:not(.full) span {
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: var(--text-3);
+}
+
+.vm-srv-ping {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: flex-end;
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
+.vm-ping-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--text-3);
+}
+.vm-srv-ping.p-good .vm-ping-dot {
+  background: var(--teal);
+}
+.vm-srv-ping.p-mid .vm-ping-dot {
+  background: var(--amber);
+}
+.vm-srv-ping.p-bad .vm-ping-dot {
+  background: var(--danger);
+}
+
+.vm-star {
+  background: none;
+  border: 0;
+  color: var(--text-3);
+  padding: 4px;
+  border-radius: var(--r-s);
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease);
+}
+.vm-star:hover {
+  color: var(--amber);
+}
+.vm-star.on {
+  color: var(--amber);
+}
+.vm-star.on svg {
+  fill: currentColor;
+}
+
+.vm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 48px 0;
+  color: var(--text-3);
+}
+.vm-empty p {
+  font-size: var(--fs-small);
+}
+
+/* ---- servers: detail pane ---- */
+
+/* sticky right column: the server card fills it (fitted by useStickyFit;
+   the join lives in the card head) */
+.vm-detail-col {
+  position: sticky;
+  top: var(--sticky-top); /* the content top — see --sticky-top in tokens.css */
+  display: flex;
+  flex-direction: column;
+  /* fitted to the visible area from where the column starts
+     (hooks/useStickyFit); this is only the pre-fit fallback */
+  max-height: 100vh;
+}
+/* the join owns the head's right end: its status (that join's state + bar, or
+   the rate prompt once connected) sits LEFT of the button, which stays put */
+.vm-detail-joinwrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-left: auto;
+  flex: none;
+}
+/* a fixed slot: the messages changing must not move the block's edges */
+.vm-detail-joinwrap .vm-join-state {
+  width: 190px;
+}
+/* which server the in-flight join belongs to (shown while you browse others) */
+.vm-join-host {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-3);
+  font-style: italic;
+}
+.vm-join-dock-rate {
+  flex: none;
+}
+.vm-detail {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain; /* wheel at scroll end must not chain into the page */
+  border: 1px solid transparent;
+  border-radius: var(--r-l);
+  background:
+    linear-gradient(var(--bg-2), var(--bg-2)) padding-box,
+    var(--grad-sunset-line) border-box;
+  /* sections carry the card's padding; the gallery is a rounded block
+     inside the about column */
+  padding: 18px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  /* keyed per server: settles back from a rightward nudge — the "push" that
+     unveils it — tweened on the MAIN thread (hooks/useSlideIn.ts), never a
+     CSS animation: a composited card drew the banner's edges on fractions
+     for the whole entrance */
+  /* animation: vm-detail-in — retired, see useSlideIn */
+  /* the card is its own container: its WIDTH (not the window's) decides
+     whether the community column sits beside the about column */
+  container: detail / inline-size;
+}
+
+/* head + tags under the gallery: avatar | title block (takes the slack) |
+   join (status, button — pinned to the right edge) */
+.vm-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.vm-detail-head > .vm-detail-id {
+  min-width: 0;
+  flex: 1;
+}
+.vm-detail-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+/* a long name truncates before it pushes the join off its edge */
+.vm-detail-name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* the star rides the title: a tight hit area that doesn't grow the line */
+.vm-detail-star {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+}
+/* the join button keeps its width through the states — "Connected" must not
+   pull the status slot sideways */
+.vm-detail-join {
+  min-width: 9.6em;
+}
+/* in flight it's locked, not gone: readable at a dimmer sunset, a progress
+   cursor; connected turns it into a teal "done" — a confirmation, not a CTA */
+.vm-detail-join.vm-join-locked:disabled {
+  opacity: 0.62;
+  cursor: progress;
+}
+.vm-detail-join.vm-join-done:disabled {
+  opacity: 1;
+  cursor: default;
+  background: var(--teal-soft);
+  border-color: rgba(42, 212, 196, 0.5);
+  color: var(--teal);
+}
+.vm-detail-host {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content; /* the hit area is the address, not the slack beside it */
+  max-width: 100%;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-top: 2px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xxs);
+  cursor: pointer;
+}
+/* a long address truncates with the title when the join's status needs room */
+.vm-detail-host-addr {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vm-detail-host:hover {
+  color: var(--text-2);
+}
+/* who runs it — under the host address; the handle rides the line's mono
+   and size, un-bolded */
+.vm-detail-owner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+.vm-detail-owner .vm-player-handle {
+  font-size: inherit;
+  font-weight: 500;
+}
+.vm-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 0 0;
+}
+/* about | community — one column until the card is wide enough */
+.vm-detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px 28px;
+  padding: 16px 0 0;
+  align-items: start;
+}
+.vm-detail-about,
+.vm-detail-side {
+  display: grid;
+  /* a `minmax(0, 1fr)` track, never the implicit `auto`: an auto track grows
+     to the widest item's min-content, and a nowrap line (the events row's
+     tag · when · title · going · RSVP) pushed the about column to 450px
+     inside 375px — every item stretched to the track, the gallery banner
+     included, and it painted over the community column */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+  align-content: start;
+}
+/* the about column is its own container: the rules grid goes single-column
+   while the column is narrow (the card's two-column mode leaves it ~375px) */
+.vm-detail-about {
+  container: about / inline-size;
+}
+/* thresholds are the card's CONTENT box (padding excluded): the 125% layout
+   of a 1920 window gives a 759px card = 713px of content */
+@container detail (min-width: 640px) {
+  .vm-detail-body {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+/* one-column card: a cinematic crop keeps the banner from eating the card */
+@container detail (max-width: 639px) {
+  .vm-gallery-banner {
+    max-height: 260px;
+  }
+  /* a narrower card: the title needs the room more than the status does */
+  .vm-detail-joinwrap .vm-join-state {
+    width: 150px;
+  }
+}
+.vm-detail-lede {
+  font-size: var(--fs-body);
+  line-height: 1.55;
+}
+/* the side column is 300px: two vote boxes side by side, the label row
+   underneath — the three-across layout only worked at the old pane width */
+.vm-detail-side .vm-rating {
+  grid-template-columns: 1fr 1fr;
+}
+.vm-detail-side .vm-rating-label {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+/* ---- the showcase gallery (ShowcaseGallery) ----
+   Steam capsule grammar on the card: the selected image as a 16:9 banner
+   (click → lightbox), a 4-up thumbnail row under it; the selected thumb wears
+   the sunset seam. On art: fixed light ink, never theme tokens. */
+.vm-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* never an implicit auto track: the banner's device-snapped width must not grow the thumbs row */
+  gap: 8px;
+  flex: none;
+}
+.vm-gallery-banner {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  /* wide cards never grow a wall-sized banner */
+  max-height: 400px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-m);
+  overflow: hidden;
+  /* the clip must be float-precise: the hover zoom makes the <img> a
+     composited layer, and `overflow: hidden` is an INTEGER scissor there —
+     at 125% the banner's edge sat on a half pixel, the half-blended edge
+     column snapped to fully covered on hover (a brighter 1px line down the
+     right side) and the box jumped by a pixel as it snapped (a shake before
+     the zoom). The same fix as the Home cards' corner leaks. */
+  clip-path: inset(0 round var(--r-m));
+  background-size: cover;
+  background-position: center;
+  cursor: zoom-in;
+}
+.vm-gallery-banner:disabled {
+  cursor: default;
+}
+.vm-gallery-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* NO transition on transform, and no :hover scale here: the zoom is
+     tweened on the main thread (hooks/useHoverZoom.ts). A transitioned
+     transform is composited for the ride and demoted at the end — the two
+     rasterizers placed this fractional box differently at 125%, and the
+     picture snapped a pixel sideways with a flash at its right edge every
+     time the hover ended */
+}
+.vm-gallery-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+.vm-gallery-banner > span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  padding: 4px 9px;
+  border-radius: 3px;
+  background: rgba(8, 9, 13, 0.55);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+.vm-gallery-expand {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 2;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(-3px);
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.7));
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.vm-gallery-banner:not(:disabled):hover .vm-gallery-expand {
+  opacity: 0.9;
+  transform: none;
+}
+.vm-gallery-thumbs {
+  display: grid;
+  gap: 8px;
+}
+.vm-gallery-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  overflow: hidden;
+  background: var(--bg-1);
+  cursor: pointer;
+  opacity: 0.68;
+  transition: opacity var(--t-fast) var(--ease);
+}
+.vm-gallery-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.vm-gallery-thumb:hover {
+  opacity: 1;
+}
+.vm-gallery-thumb.on {
+  opacity: 1;
+}
+.vm-gallery-thumb.on::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--grad-sunset);
+}
+.vm-gallery-thumb.more img {
+  filter: brightness(0.4);
+}
+.vm-gallery-thumb.more b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---- about extras (ServerAbout, ActivityBand) ---- */
+.vm-highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.vm-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+.vm-highlights svg {
+  color: var(--teal);
+  flex: none;
+  margin-top: 3px;
+}
+
+/* ---- achievements (components/AchievementTile.tsx, ServerAchievements.tsx) ----
+   The tile: the icon over its palette; a one-device-px inner highlight
+   (whole at any zoom); locked = the same tile at 0.45, never a filter. The
+   server card wraps tiles with their name and condition. */
+.vm-ach-tile {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: var(--r-s);
+  color: rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 0 0 calc(var(--dev-px, 1px) * 1) rgba(255, 255, 255, 0.22);
+}
+.vm-ach-tile.locked {
+  opacity: 0.45;
+}
+.vm-ach-block {
+  display: grid;
+  gap: 8px;
+}
+.vm-ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+}
+.vm-ach-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg-1);
+}
+.vm-ach-text {
+  min-width: 0;
+}
+.vm-ach-name {
+  color: var(--text-1);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vm-ach-desc {
+  color: var(--text-3);
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vm-ach-item.locked .vm-ach-name {
+  color: var(--text-3);
+}
+
+.vm-activity {
+  display: grid;
+  gap: 8px;
+}
+.vm-activity-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.vm-activity-stats > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.vm-activity-stats b {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+}
+.vm-activity-stats span {
+  color: var(--text-3);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.vm-activity-stats .vm-activity-trend {
+  margin-left: auto;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.vm-activity-trend.rising {
+  color: var(--teal);
+}
+.vm-activity-trend.falling {
+  color: var(--amber);
+}
+.vm-activity-trend.flat {
+  color: var(--text-3);
+}
+.vm-activity-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.vm-activity-grid {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 6;
+}
+.vm-activity-axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.vm-rules {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+}
+.vm-rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg-1);
+}
+.vm-rule dt {
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.vm-rule dd {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--text-1);
+  font-size: var(--fs-xxs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vm-rule.req dd {
+  color: var(--amber);
+}
+.vm-rule.req svg {
+  flex: none;
+}
+@container about (max-width: 520px) {
+  .vm-rules {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vm-history {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.vm-history-stats {
+  display: flex;
+  gap: 18px;
+}
+.vm-history-stats > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.vm-history-stats b {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+.vm-history-stats span {
+  color: var(--text-3);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.vm-history .vm-btn {
+  margin-left: auto;
+}
+
+/* ---- lightbox (Lightbox) — a fixed layer over everything, on art:
+   fixed light ink, blur under it. The view is two transform layers: the
+   stage carries the pan, the img carries zoom + rotate, both on the SAME
+   glide — a wheel or click zoom moves pan and scale together, and one
+   shared easing is what keeps the point under the cursor pinned through
+   the animation. A drag lifts only the stage's glide (.dragging) so the
+   pan tracks the pointer 1:1 while a zoom still in flight finishes on
+   its own layer. */
+.vm-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: grid;
+  place-items: center;
+  background: rgba(5, 6, 9, 0.93);
+  backdrop-filter: blur(6px);
+  user-select: none;
+  animation: vm-lb-in 180ms var(--ease);
+}
+@keyframes vm-lb-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.vm-lightbox-stage {
+  /* its own plane: a pan moves the layer, never repaints the shadow */
+  will-change: transform;
+  transition: transform var(--t-med) var(--ease);
+}
+.vm-lightbox-stage.dragging {
+  transition: none;
+}
+.vm-lightbox img {
+  display: block;
+  max-width: min(92vw, 1400px);
+  max-height: 84vh;
+  border-radius: var(--r-s);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  transform-origin: center;
+  transition: transform var(--t-med) var(--ease);
+  cursor: zoom-in;
+  touch-action: none;
+}
+.vm-lightbox img.pannable {
+  cursor: grab;
+}
+.vm-lightbox img.pannable:active {
+  cursor: grabbing;
+}
+.vm-lightbox-arrow,
+.vm-lightbox-close {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 11, 16, 0.6);
+  color: #fff;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease);
+}
+.vm-lightbox-arrow {
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  transform: translateY(-50%);
+}
+.vm-lightbox-arrow.prev {
+  left: 18px;
+}
+.vm-lightbox-arrow.next {
+  right: 18px;
+}
+.vm-lightbox-close {
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+}
+.vm-lightbox-arrow:hover,
+.vm-lightbox-close:hover {
+  background: rgba(255, 61, 138, 0.4);
+}
+.vm-lightbox-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: var(--r-l);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 11, 16, 0.8);
+  color: #fff;
+}
+.vm-lightbox-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.vm-lightbox-group + .vm-lightbox-group {
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+.vm-lightbox-bar button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+}
+.vm-lightbox-bar button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.vm-lightbox-bar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.vm-lightbox-zoom,
+.vm-lightbox-count {
+  min-width: 48px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+/* two-window rating block */
+.vm-rating {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+}
+.vm-rating > div {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  padding: 8px 10px;
+}
+.vm-rating b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+}
+/* neutral text for the vote-count captions — NOT for the graded
+   microlabel beside them: this blunt span rule (0,1,1) out-ranks
+   every .vm-microlabel-* variant (0,1,0) and would drain the grade colors */
+.vm-rating span:not(.vm-microlabel) {
+  color: var(--text-3);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.vm-rating-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+/* Steam verbiage sits with the numbers — the familiar long-form next to
+   the actual vote counts (short ViceM label stays on top) */
+.vm-rating-steam {
+  color: var(--teal);
+  font-size: var(--fs-3xs);
+  font-weight: 600;
+  text-align: center;
+}
+.vm-hc-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  flex-wrap: wrap;
+}
+.vm-hc-steam {
+  color: var(--teal);
+  font-size: var(--fs-3xs);
+  font-weight: 600;
+}
+/* Steam verbiage tones, Steam store style: every positive
+   tier blue → our teal, Mixed yellow → amber, below 40% red → danger.
+   The .vm-rating-scoped selectors must out-rank the blunt
+   `.vm-rating span:not(.vm-microlabel)` caption rule (0,2,1) — hence the
+   extra ancestor class (0,3,0). */
+.vm-rating .vm-rating-steam.vm-tone-pos,
+.vm-hc-steam.vm-tone-pos {
+  color: var(--teal);
+}
+.vm-rating .vm-rating-steam.vm-tone-mid,
+.vm-hc-steam.vm-tone-mid {
+  color: var(--amber);
+}
+.vm-rating .vm-rating-steam.vm-tone-neg,
+.vm-hc-steam.vm-tone-neg {
+  color: var(--danger);
+}
+
+/* join-flow status, left of the card's join button: the state line over a
+   thin bar. The download fills the bar with its percentage; every other
+   state has no number, so the bar sweeps instead of pretending */
+.vm-join-state {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  animation: vm-toast-in 200ms var(--ease);
+}
+.vm-join-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vm-join-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+.vm-join-line b {
+  flex: none;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+.vm-join-bar {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--bg-3);
+  overflow: hidden;
+}
+.vm-join-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--grad-sunset);
+  transition: width 140ms linear;
+}
+.vm-join-state.indeterminate .vm-join-bar i {
+  animation: vm-join-sweep 1.1s var(--ease) infinite;
+}
+@keyframes vm-join-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.vm-chip-mono {
+  font-family: var(--font-mono);
+}
+.vm-detail-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.vm-detail-desc {
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+.vm-detail-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 6px;
+}
+.vm-detail-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.vm-detail-stats > div {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  padding: 9px 10px;
+}
+.vm-detail-stats b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--grad-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.vm-detail-stats span {
+  color: var(--text-3);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.vm-detail-join {
+  justify-content: center;
+  background: var(--grad-sunset);
+}
+.vm-detail-join:not(:disabled):hover {
+  filter: brightness(1.1);
+  box-shadow: var(--glow-pink);
+}
+
+/* ---- avatar ---- */
+
+.vm-avatar {
+  flex: none; /* never stretch inside a flex head */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-s);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-display);
+  font-weight: 700;
+  flex: none;
+  user-select: none;
+}
+
+/* ---- player handle + card (components/PlayerCard.tsx) ----
+   A name is a button: link-coloured, pink on hover. Its card is the hover
+   card's body grammar without the banner — but interactive: pointer-events
+   on, a bridged gap so the pointer can travel from the name onto it. People
+   are round tiles; servers keep their squares (this rule follows .vm-avatar
+   on purpose — same specificity, the later one wins). */
+.vm-player-ava {
+  border-radius: 50%;
+  font-family: var(--font-mono);
+}
+.vm-player {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.vm-player-handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--text-1);
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease);
+}
+.vm-player-handle:hover,
+.vm-player-handle[aria-expanded='true'] {
+  color: var(--pink);
+}
+.vm-player-handle:focus-visible {
+  outline: calc(var(--dev-px, 1px) * 2) solid var(--pink);
+  outline-offset: calc(var(--dev-px, 1px) * 2);
+}
+/* the player card — a VERTICAL mini profile: the banner of the server they
+   play most, the ringed avatar
+   over its foot with the identity, the level and its bar, then the context
+   line, owns, regulars, their latest review, the footer bar */
+.vm-player-card {
+  position: fixed;
+  z-index: 75; /* above the server peek (70); the modal keeps 80, menus 300 */
+  width: 320px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-2);
+  animation: vm-toast-in 160ms var(--ease);
+}
+.vm-pc-banner {
+  position: relative;
+  height: 56px;
+  overflow: hidden;
+  clip-path: inset(0);
+  background: var(--grad-sunset);
+}
+.vm-pc-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 11, 15, 0.1) 0%, rgba(10, 11, 15, 0.55) 100%);
+}
+.vm-pc-head {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: -30px; /* the ring sits over the banner's foot */
+  padding: 0 12px 10px;
+}
+.vm-pc-id {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 3px;
+}
+.vm-pc-handle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+}
+.vm-pc-meta,
+.vm-pc-context {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+.vm-pc-meta {
+  margin-top: 2px;
+}
+.vm-pc-context {
+  padding: 0 12px 8px;
+  color: var(--teal);
+}
+.vm-pc-owns {
+  padding: 0 12px 10px;
+}
+/* the level and its bar: the ring's fraction, in a line */
+.vm-pc-level {
+  display: grid;
+  gap: 5px;
+  padding: 0 12px 10px;
+}
+.vm-pc-level-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.vm-pc-level-label {
+  color: var(--text-1);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.vm-pc-level-words {
+  margin-left: auto;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+.vm-pc-level-bar {
+  height: calc(var(--dev-px, 1px) * 3);
+}
+.vm-pc-sec {
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+.vm-pc-label {
+  margin-bottom: 5px;
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.vm-pc-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 0;
+  font-size: var(--fs-xs);
+}
+.vm-pc-row > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vm-pc-row > span:last-child {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+.vm-pc-owns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-3);
+  font-size: 10px;
+}
+.vm-pc-review {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+.vm-pc-review p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+}
+.vm-pc-review-server {
+  color: var(--text-3);
+  font-size: 10px;
+}
+/* the status line: Discord's row — a dot and where they are (or Offline) */
+.vm-pc-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+.vm-pc-status.on {
+  color: var(--text-2);
+}
+.vm-presence-dot {
+  flex: none;
+  width: calc(var(--dev-px, 1px) * 8);
+  height: calc(var(--dev-px, 1px) * 8);
+  border-radius: 50%;
+  background: var(--text-3);
+}
+.vm-pc-status.on .vm-presence-dot {
+  background: var(--teal);
+}
+/* the footer is a bar of actions: Join them leads when they're online, View
+   profile always; the bar carries the chrome, the buttons none */
+.vm-pc-actions {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--r-m) var(--r-m);
+  overflow: hidden;
+}
+.vm-pc-join {
+  flex: none;
+  height: 26px;
+  margin-left: 12px;
+  padding: 0 10px;
+  font-size: var(--fs-xs);
+}
+.vm-pc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.vm-pc-foot:hover,
+.vm-pc-foot:focus-visible {
+  color: var(--text-1);
+  background: var(--hover);
+  outline: none;
+}
+
+/* who's going (components/GoingList.tsx) — the count is a trigger: the
+   link ink on hover, the list the card's grammar. A row's card is portaled
+   after the list, so it paints above it at the same layer. */
+.vm-who {
+  display: inline-flex;
+  align-items: center;
+}
+.vm-who-trigger {
+  cursor: pointer;
+  border-radius: var(--r-s);
+  transition: color var(--t-fast) var(--ease);
+}
+.vm-who-trigger:hover,
+.vm-who-trigger[aria-expanded='true'] {
+  color: var(--text-1);
+}
+.vm-who-trigger:focus-visible {
+  outline: calc(var(--dev-px, 1px) * 2) solid var(--pink);
+  outline-offset: calc(var(--dev-px, 1px) * 2);
+}
+.vm-who-list {
+  position: fixed;
+  z-index: 75;
+  min-width: 200px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-2);
+  animation: vm-toast-in 160ms var(--ease);
+}
+.vm-who-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+}
+.vm-who-more {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+/* presence (the vm-on modifier on a player tile): a teal dot at the tile's
+   bottom-right — a real box with a border, so it snaps with the tile (a
+   shadow from a fractional box would not), 6 device px over a 2-device-px
+   ring of the surface it sits on; 5 on the small tiles (16–18 px) */
+.vm-player-ava.vm-on {
+  position: relative;
+}
+.vm-player-ava.vm-on::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(var(--dev-px, 1px) * 6);
+  height: calc(var(--dev-px, 1px) * 6);
+  box-sizing: content-box;
+  border: calc(var(--dev-px, 1px) * 2) solid var(--bg-2);
+  border-radius: 50%;
+  background: var(--teal);
+}
+.vm-pile-face .vm-player-ava.vm-on::after,
+.vm-who-row .vm-player-ava.vm-on::after,
+.vm-friends-row .vm-player-ava.vm-on::after {
+  width: calc(var(--dev-px, 1px) * 5);
+  height: calc(var(--dev-px, 1px) * 5);
+}
+.vm-ev-row .vm-player-ava.vm-on::after {
+  border-color: var(--bg-1); /* the server card's event rows sit on bg-1; the rail rows (vm-srv-card) are bg-2, the default */
+}
+.vm-ev-card .vm-pile-face .vm-player-ava.vm-on::after {
+  border-color: rgba(10, 11, 15, 0.92);
+}
+/* friends online (components/FriendsRail.tsx) — the rail's first block. The
+   row is two lines over the server tile: the name owns line one (it never
+   truncates — it is the row's identity), the pile, the count and the Join cap
+   share line two; the host yields first when the line is tight */
+.vm-friends-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 3px;
+  align-items: center;
+}
+.vm-friends-row > .vm-avatar:first-child {
+  grid-row: 1 / 3;
+}
+.vm-friends-row > .vm-srv-card-body {
+  grid-column: 2 / 4;
+  grid-row: 1;
+}
+.vm-friends-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+}
+.vm-friends-meta .vm-srv-card-meta {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vm-friends-pile {
+  flex: none;
+}
+.vm-friends-join {
+  grid-column: 3;
+  grid-row: 2;
+  height: 26px;
+  padding: 0 12px;
+  font-size: var(--fs-xs);
+}
+/* the list's sections (GoingList): Friends leads, then everyone else. A
+   label is a mono microlabel over a hairline; the "no friends" line is a
+   sentence, not a label */
+.vm-who-sec {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.vm-who-sec.none {
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.vm-who-you {
+  margin-left: auto;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 15px;
+}
+.vm-who-all {
+  display: block;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--fs-xs);
+  text-align: left;
+  cursor: pointer;
+}
+/* the cursor tip (components/CursorTip.tsx): a name tag at the pointer — the
+   pile's faces are small, a face alone is nobody. Above the list (75) and
+   the account menu (90); never takes the pointer */
+.vm-cursor-tip {
+  position: fixed;
+  z-index: 95;
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-2);
+  color: var(--text-1);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: vm-toast-in 120ms var(--ease);
+}
+/* the pile beside the count: the list's first faces, overlapped — each face
+   steps 9 device px under the one before it (whole device px, so the step
+   never lands on a half pixel at 125%), the first on top (you, once you're
+   going). Ringed in the surface it sits on so faces read as separate people;
+   on art the ring is the dark ink the chips use. Narrow cards (the foot is
+   the container): the third face folds, then the whole pile — the count is
+   the information, the faces are the garnish. */
+.vm-pile {
+  display: inline-flex;
+  align-items: center;
+  text-shadow: none; /* the count's shadow over art is for text, not faces */
+}
+.vm-pile-face {
+  position: relative;
+  display: inline-flex;
+  margin-left: calc(var(--dev-px, 1px) * -9);
+}
+.vm-pile-face:first-child {
+  margin-left: 0;
+}
+.vm-pile-face .vm-avatar {
+  outline: calc(var(--dev-px, 1px) * 2) solid var(--bg-1);
+  outline-offset: 0;
+}
+.vm-ev-card .vm-pile-face .vm-avatar {
+  outline-color: rgba(10, 11, 15, 0.92);
+}
+/* the thresholds, from the foot's parts at the widest text setting: the
+   action (86.6) + the gap (8) + pile + gap (6) + count (41 two digits, 46
+   three) + 6 of air → three faces from 198, two from 185, none below (the
+   200px card floor leaves a 177px foot: not even two fit) */
+@container evfoot (max-width: 197px) {
+  .vm-pile-face:nth-child(3) {
+    display: none;
+  }
+}
+@container evfoot (max-width: 184px) {
+  .vm-pile {
+    display: none;
+  }
+}
+
+/* ---- profile page (pages/Profile.tsx) — THE DECK.
+   Full bleed: the page cancels the content scroller's
+   padding (global.css: 24 px at the sides, 28 below) so the hero and the panels
+   span edge to edge; panels are divided by hairlines, not floated as cards. A
+   back chip over the hero, the identity ON the hero, the level plate at its
+   right end, the XP bar as its foot, a strip of stats, two columns. */
+.vm-profile {
+  display: flex;
+  flex-direction: column;
+  container: profile / inline-size;
+  /* width AUTO: the negative margins below then widen the page to the
+     scroller's padding box (width: 100% would only shift it) */
+  width: auto;
+  margin: 0 -24px -28px;
+}
+/* the hero: the top server's cover under a scrim, the identity at its foot */
+.vm-deck-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  min-height: clamp(168px, 24vh, 224px);
+  padding: 0 24px 22px;
+  isolation: isolate;
+  overflow: hidden;
+  clip-path: inset(0);
+}
+.vm-deck-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  clip-path: inset(0);
+}
+.vm-deck-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* the cover cards' dark, heavier at the foot and where the identity sits */
+  background:
+    linear-gradient(90deg, rgba(10, 11, 15, 0.72) 0%, rgba(10, 11, 15, 0.25) 55%, rgba(10, 11, 15, 0) 100%),
+    linear-gradient(180deg, rgba(10, 11, 15, 0.3) 0%, rgba(10, 11, 15, 0.5) 55%, rgba(17, 19, 25, 0.96) 100%);
+}
+/* the back link — a glass chip over the hero's top-left, no line of its own */
+.vm-deck-back {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  z-index: 3;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(10, 11, 15, 0.55);
+  backdrop-filter: blur(8px);
+  color: var(--text-1);
+}
+.vm-deck-back:hover {
+  color: #fff;
+}
+.vm-deck-id {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  gap: 18px;
+  min-width: 0;
+}
+.vm-profile-id {
+  min-width: 0;
+}
+.vm-profile-handle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vm-profile-handle h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+.vm-profile-edit {
+  font-size: var(--fs-xs);
+}
+/* someone else's header: Add friend → a Friends chip (a state) */
+.vm-profile-friend {
+  height: 26px;
+  padding: 0 10px;
+  font-size: var(--fs-xs);
+}
+.vm-profile-meta {
+  margin-top: 3px;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+.vm-profile-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 6px;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+.vm-profile-stats b {
+  color: var(--text-1);
+  font-family: var(--font-mono);
+}
+/* the XP bar IS the hero's bottom edge: the sunset fill over the track, the
+   ring's fraction */
+.vm-deck-xp {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: calc(var(--dev-px, 1px) * 3);
+  background: rgba(255, 255, 255, 0.14);
+}
+.vm-deck-xp > i {
+  display: block;
+  height: 100%;
+  width: calc(var(--f, 0) * 100%);
+  background: var(--grad-sunset);
+  transition: width 600ms var(--ease);
+}
+/* the stat strip: big numbers, micro labels, hairlines between */
+.vm-deck-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-1);
+}
+.vm-stat {
+  min-width: 0;
+  padding: 12px 20px 10px;
+  border-left: 1px solid var(--line);
+}
+.vm-stat:first-child {
+  border-left: 0;
+}
+.vm-stat > b {
+  display: block;
+  overflow: hidden;
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vm-stat > span {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* the columns: the record left, the person right — a hairline between, each
+   stacking on its own (no row can leave a hole under a taller neighbour) */
+.vm-deck-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.vm-deck-body > .vm-profile-col:first-child {
+  border-right: 1px solid var(--line);
+}
+.vm-profile-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  align-content: start;
+}
+.vm-profile-panel {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  align-content: start;
+  padding: 14px 20px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.vm-deck-body .vm-detail-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.vm-profile-panel-count {
+  margin-left: auto;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.vm-profile-rows {
+  display: grid;
+  gap: 4px;
+}
+.vm-profile-panel-empty {
+  display: grid;
+  gap: 6px;
+}
+/* a level bar — the server rows, the achievements' heads, the card. The fill
+   is the sunset unless --bar says otherwise (a server's own palette) */
+.vm-lvl-bar {
+  height: calc(var(--dev-px, 1px) * 2);
+  overflow: hidden;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.vm-lvl-bar > i {
+  display: block;
+  height: 100%;
+  width: calc(var(--f, 0) * 100%);
+  background: var(--bar, var(--grad-sunset));
+  transition: width 600ms var(--ease);
+}
+/* a server row: the tile, the name and its level, the bar, the sessions and
+   the way to the next level, the way back in */
+.vm-srow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px;
+  margin: 0 -6px;
+  border-radius: var(--r-s);
+  cursor: pointer;
+}
+.vm-srow:hover {
+  background: var(--hover);
+}
+.vm-srow:focus-visible,
+.vm-act:focus-visible {
+  outline: calc(var(--dev-px, 1px) * 2) solid var(--pink);
+}
+.vm-srow-body {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+.vm-srow-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.vm-srow-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-1);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vm-srow-level {
+  flex: none;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+.vm-srow-meta {
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* the achievements: the head's bar, then each scope with its own bar and
+   count; the groups flow in two columns when the panel has the room */
+.vm-profile-achievements {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  column-gap: 24px;
+}
+.vm-profile-achievements > h3,
+.vm-profile-achievements > .vm-ach-bar {
+  grid-column: 1 / -1;
+}
+.vm-ach-bar {
+  height: calc(var(--dev-px, 1px) * 3);
+}
+.vm-ach-group {
+  display: grid;
+  gap: 4px;
+  margin-top: 4px;
+}
+.vm-ach-group-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.vm-ach-group-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.vm-ach-group-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+/* a compact panel row (going): the tile, a name and one line of meta, an action */
+.vm-p-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 5px 6px;
+  margin: 0 -6px;
+  border-radius: var(--r-s);
+  cursor: pointer;
+}
+.vm-p-row:hover {
+  background: var(--hover);
+}
+.vm-p-row-body {
+  flex: 1;
+  min-width: 0;
+}
+.vm-p-row-name {
+  overflow: hidden;
+  color: var(--text-1);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vm-p-row-meta {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+/* the rail's card rows, used inside panels (bumps): the compact rhythm */
+.vm-profile-panel .vm-srv-card {
+  padding: 5px 6px;
+  margin: 0 -6px;
+}
+.vm-profile-panel .vm-srv-card-name {
+  font-size: var(--fs-small);
+}
+/* the feed's rows — one thing you did: the tile, the words, the when */
+.vm-act-list {
+  display: grid;
+  gap: 2px;
+}
+.vm-act {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px;
+  margin: 0 -6px;
+  border-radius: var(--r-s);
+  cursor: pointer;
+}
+.vm-act:hover {
+  background: var(--hover);
+}
+.vm-act-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-s);
+  background: var(--bg-3);
+  color: var(--text-2);
+}
+.vm-act-tile.down {
+  color: var(--danger);
+}
+.vm-act-body {
+  flex: 1;
+  min-width: 0;
+}
+.vm-act-text {
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vm-act-text > b {
+  color: var(--text-1);
+  font-weight: 600;
+}
+.vm-act-meta {
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vm-act-go {
+  flex: none;
+  color: var(--text-3);
+}
+/* your Friends section — tiles: the avatar (dotted when online) with the
+   handle under it, where they are, Join when online; the remove × shows on
+   hover/focus so the tiles read as people, not controls */
+.vm-friend-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px 8px;
+}
+.vm-friend-row {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 10px 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+  text-align: center;
+}
+.vm-friend-row .vm-friend-handle {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.vm-friend-row .vm-player-handle {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--fs-small);
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vm-friend-row .vm-player-ava {
+  display: block;
+  margin: 0 auto 7px;
+}
+.vm-friend-row:not(.off) .vm-player-ava {
+  position: relative;
+}
+.vm-friend-row:not(.off) .vm-player-ava::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(var(--dev-px, 1px) * 6);
+  height: calc(var(--dev-px, 1px) * 6);
+  box-sizing: content-box;
+  border: calc(var(--dev-px, 1px) * 2) solid var(--bg-1);
+  border-radius: 50%;
+  background: var(--teal);
+}
+.vm-friend-status {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vm-friend-join {
+  height: 22px;
+  padding: 0 8px;
+}
+.vm-friend-row.off .vm-player-handle,
+.vm-friend-row.off .vm-friend-status {
+  opacity: 0.6;
+}
+.vm-friend-x {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--t-fast) var(--ease), color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.vm-friend-row:hover .vm-friend-x,
+.vm-friend-x:focus-visible {
+  opacity: 1;
+}
+.vm-friend-x:hover {
+  color: var(--text-1);
+  background: var(--hover);
+}
+.vm-friend-x:focus-visible {
+  outline: calc(var(--dev-px, 1px) * 2) solid var(--pink);
+}
+@media (max-width: 1100px) {
+  .vm-deck-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .vm-deck-stats .vm-stat:nth-child(4) {
+    border-left: 0;
+  }
+  .vm-deck-stats .vm-stat:nth-child(n + 4) {
+    border-top: 1px solid var(--line);
+  }
+  .vm-deck-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vm-deck-body > .vm-profile-col:first-child {
+    order: 2; /* narrow: the person first, the record after */
+    border-right: 0;
+  }
+  .vm-deck-hero {
+    flex-wrap: wrap;
+  }
+}
+.vm-profile-review {
+  display: grid;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg-1);
+  cursor: pointer;
+}
+.vm-profile-review p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+}
+.vm-profile-review-server {
+  color: var(--text-3);
+  font-size: 10px;
+}
+.vm-profile-empty {
+  margin-top: 8px;
+}
+
+/* ---- direct connect ---- */
+
+.vm-direct-card {
+  width: 560px;
+  max-width: 100%;
+}
+.vm-direct-card h1 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+.vm-direct-sub {
+  color: var(--text-2);
+  margin: 4px 0 16px;
+}
+.vm-direct-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+  color: var(--text-3);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.vm-direct-input:focus-within {
+  border-color: var(--pink);
+  box-shadow: var(--ring);
+}
+.vm-direct-input.err {
+  border-color: var(--danger);
+}
+.vm-direct-input input {
+  flex: 1;
+  border: 0;
+  background: none;
+  color: var(--text-1);
+  font: 400 13.5px var(--font-mono);
+  outline: none;
+  min-width: 0;
+}
+.vm-direct-err {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--danger);
+  font-size: var(--fs-xs);
+  margin-top: 8px;
+}
+.vm-direct-ok {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--teal);
+  font-size: var(--fs-xs);
+  font-family: var(--font-mono);
+  margin-top: 8px;
+}
+.vm-direct-recents {
+  margin-top: 24px;
+}
+.vm-direct-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vm-direct-note {
+  margin-top: 24px;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+.vm-direct-note code {
+  font-family: var(--font-mono);
+  color: var(--text-2);
+}
+
+/* ---- connect: the shared box's one question, the partner line, the Ctrl+D dialog ---- */
+.vm-direct-ask {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+.vm-direct-ask span {
+  flex: none;
+}
+.vm-direct-ask input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+  color: var(--text-1);
+  font: 400 12.5px var(--font-mono);
+  padding: 4px 8px;
+}
+.vm-partner-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--pink);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+}
+.vm-partner-line.is-live {
+  border-left-color: var(--teal);
+}
+.vm-partner-line-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.vm-partner-line-main {
+  color: var(--text-1);
+}
+.vm-partner-sub {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  font-family: var(--font-mono);
+}
+.vm-partner-line .vm-btn {
+  flex: none;
+}
+.vm-connect-dialog {
+  width: 460px;
+  padding-top: 22px;
+}
+.vm-connect-dialog h2 {
+  margin-bottom: 12px;
+}
+/* the focus sits on the dialog itself while a session's line has no box: the frame
+   is its own ring — none around it */
+.vm-connect-dialog:focus {
+  outline: none;
+}
+.vm-connect-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+}
+.vm-connect-close:hover {
+  background: var(--bg-3);
+  color: var(--text-1);
+}
+.vm-direct-note kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+/* ---- create: the creator program — what it takes, the application, the forms,
+   the creator's servers, the staff band ---- */
+.vm-page-create {
+  max-width: 960px;
+}
+.vm-cp-card {
+  max-width: 720px;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-l);
+  background: var(--bg-2);
+}
+.vm-cp-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+}
+.vm-cp-sub {
+  margin: 4px 0 14px;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+.vm-cp-cond {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+}
+.vm-cp-mark {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--text-3);
+  background: var(--bg-3);
+}
+.vm-cp-cond.met .vm-cp-mark {
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+.vm-cp-text {
+  flex: 1;
+  min-width: 0;
+}
+.vm-cp-cond.met .vm-cp-text {
+  color: var(--text-1);
+}
+.vm-cp-now {
+  flex: none;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+.vm-cp-cond.met .vm-cp-now {
+  color: var(--teal);
+}
+.vm-cp-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+.vm-cp-wait {
+  margin-top: 14px;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+.vm-cp-review,
+.vm-cp-declined {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--teal);
+  border-radius: var(--r-m);
+  background: var(--bg-3);
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+.vm-cp-declined {
+  border-left-color: var(--amber);
+}
+.vm-cp-review p,
+.vm-cp-declined p {
+  margin: 0 0 6px;
+}
+.vm-cp-review p:last-child,
+.vm-cp-declined p:last-child {
+  margin-bottom: 0;
+}
+.vm-cp-quote {
+  color: var(--text-1);
+}
+.vm-cp-when {
+  color: var(--text-3);
+}
+.vm-cp-form {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+/* your servers */
+.vm-cs-dialog {
+  width: 600px;
+}
+.vm-cs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vm-chip-btn.on {
+  color: var(--teal);
+  border-color: rgba(42, 212, 196, 0.4);
+  background: var(--teal-soft);
+}
+.vm-cs-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.vm-cs-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 8px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+}
+.vm-cs-row.is-hidden {
+  opacity: 0.6;
+}
+.vm-cs-row-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.vm-cs-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.vm-cs-row-text b {
+  color: var(--text-1);
+}
+.vm-cs-row-text span {
+  overflow: hidden;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vm-cs-delete:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+/* the staff band */
+.vm-cs-staff {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-strong);
+}
+.vm-cs-review {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+}
+.vm-cs-review-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vm-cs-review-intent {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+.vm-cs-review-when {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+.vm-cs-review-pitch {
+  margin: 8px 0 4px;
+  color: var(--text-1);
+}
+.vm-cs-review-stood {
+  margin: 0 0 10px;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+.vm-cs-review-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vm-cs-note {
+  flex: 1;
+  min-width: 0;
+}
+.vm-cs-decided-title {
+  margin-top: 18px;
+}
+.vm-cs-decided {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-xs);
+}
+.vm-cs-decided li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vm-cs-decided-note {
+  overflow: hidden;
+  color: var(--text-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vm-cs-suggest {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.vm-cs-suggest-item {
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-align: left;
+  cursor: pointer;
+}
+.vm-cs-suggest-item:hover {
+  background: var(--bg-3);
+  color: var(--text-1);
+}
+.vm-cs-viewas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+}
+/* the waiting dot on a nav item */
+.vm-topbar-item,
+.vm-nav-item {
+  position: relative;
+}
+.vm-nav-dot {
+  position: absolute;
+  top: 6px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pink);
+}
+
+
+/* the forms' grammar: a question above its control */
+.vm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.vm-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.vm-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.vm-form-label {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.vm-form-field .vm-input,
+.vm-form-field .vm-select {
+  width: 100%;
+}
+.vm-textarea {
+  min-height: 84px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.vm-form-hint {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+.vm-form-err {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--fs-xs);
+}
+.vm-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.vm-btn-danger {
+  background: var(--danger);
+  color: var(--on-accent);
+}
+.vm-confirm {
+  width: 420px;
+}
+.vm-confirm p {
+  color: var(--text-2);
+}
+/* a created server: nothing measured yet */
+.vm-hc-new {
+  color: var(--text-3);
+}
+.vm-srv-ping.p-none {
+  color: var(--text-3);
+}
+
+
+/* ---- settings ---- */
+
+.vm-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: 14px;
+}
+.vm-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.vm-setting-row:first-of-type {
+  border-top: 0;
+}
+.vm-setting-label span {
+  display: block;
+  font-weight: 500;
+}
+.vm-setting-label small {
+  color: var(--text-3);
+  font-size: var(--fs-xxs);
+}
+.vm-setting-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vm-setting-ctrl .vm-btn {
+  white-space: nowrap;
+}
+/* a row that stacks: the control runs the card's full width (a pick list) */
+.vm-setting-row.vm-setting-stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.vm-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vm-seg {
+  display: flex;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  overflow: hidden;
+}
+.vm-seg button {
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.vm-seg button:hover {
+  color: var(--text-1);
+}
+.vm-seg button.on {
+  /* selected must win twice — filled track AND an inset ring — or the
+     Stable/Beta halves read identical at a glance */
+  background: var(--bg-3);
+  color: var(--text-1);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--line-strong-solid);
+}
+.vm-switch {
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  /* opaque border — the translucent one vanished against the card and the
+     off state read as a floating dot instead of a switch */
+  border: 1px solid var(--line-strong-solid);
+  background: var(--bg-0);
+  position: relative;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.vm-switch span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-3);
+  transition: transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.vm-switch.on {
+  background: var(--pink-soft);
+  border-color: rgba(255, 61, 138, 0.5);
+}
+.vm-switch.on span {
+  transform: translateX(16px);
+  background: var(--pink);
+}
+.vm-about p {
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  margin-bottom: 8px;
+}
+
+/* ---- settings: game (the runtime manager) ---- */
+
+/* a state column: the fact, then its detail in the small print */
+.vm-game-state {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.vm-game-state > span:first-child {
+  color: var(--text-1);
+}
+.vm-game-sub {
+  color: var(--text-3);
+  font-size: var(--fs-xxs);
+}
+/* the stacked rows: the fact and its detail on one line, then the buttons */
+.vm-game-state-row {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
+.vm-setting-stack > .vm-setting-ctrl {
+  flex-wrap: wrap;
+}
+/* the preflight's read: one line of facts, then the findings as microlabels */
+.vm-game-preflight {
+  padding: 10px 0 4px;
+  border-top: 1px solid var(--line);
+}
+.vm-game-preflight.blocked .vm-game-facts {
+  color: var(--text-1);
+}
+/* the build's progress under the Runtime row and the pre-warm's in its own row: the join
+   bar's grammar (a sweep when there is no number), in the game family's frame */
+.vm-game-progress {
+  padding: 10px 0 6px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.vm-game-progress .vm-join-state,
+.vm-setting-ctrl .vm-join-state {
+  width: 100%;
+}
+.vm-game-progress .vm-game-note,
+.vm-setting-ctrl .vm-game-note {
+  max-height: 72px;
+  padding-top: 0;
+}
+.vm-game-facts {
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+.vm-game-findings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 8px;
+}
+.vm-game-findings .vm-microlabel {
+  white-space: normal;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  font-size: var(--fs-xxs);
+}
+/* the profile list: one line per profile, the pick marked */
+.vm-game-profiles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+.vm-game-profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  text-align: left;
+  cursor: pointer;
+}
+.vm-game-profile.on {
+  border-color: var(--teal);
+  color: var(--text-1);
+}
+.vm-game-expects {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  padding: 8px 0 2px;
+}
+.vm-game-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--danger);
+  font-size: var(--fs-small);
+  padding-top: 10px;
+}
+/* the posture: a fact per line, ✓ or ⚠ in the line's own colour */
+.vm-game-posture {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vm-game-posture li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+.vm-game-posture li svg {
+  flex: none;
+  margin-top: 3px;
+}
+.vm-game-posture li.ok svg {
+  color: var(--teal);
+}
+.vm-game-posture li.warn svg {
+  color: var(--amber);
+}
+/* the running numbers: auto-fit cells, the labels in the small print */
+.vm-game-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px 20px;
+  padding: 12px 0 4px;
+  color: var(--text-3);
+  font-size: var(--fs-xxs);
+}
+.vm-game-rows b {
+  color: var(--text-1);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  margin-right: 3px;
+}
+.vm-game-opening {
+  grid-column: 1 / -1;
+  font-family: var(--font-mono);
+}
+.vm-game-elapsed {
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+}
+.vm-game-sparks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 6px 0;
+}
+.vm-game-sparks > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.vm-game-sparks span {
+  color: var(--text-3);
+  font-size: var(--fs-3xs);
+}
+/* the log's notable lines: mono, faint, scrollable */
+.vm-game-note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-3xs);
+  color: var(--text-3);
+  max-height: 120px;
+  overflow: auto;
+  padding-top: 6px;
+  word-break: break-all;
+}
+.vm-game-summary {
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  margin-bottom: 6px;
+}
+/* a microlabel inside a summary line (the fake-run marker) keeps its distance
+   from the words after it — it is a flex item in its own right elsewhere */
+.vm-game-summary .vm-microlabel {
+  margin-right: 8px;
+}
+.vm-game-summary code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+.vm-game-written {
+  margin: 4px 0 0 0;
+  padding-left: 18px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xxs);
+}
+/* the history (Settings → Game): one line per run, aligned columns — a button, the
+   click opens the details under it; the checks' stand-ins behind a link. Every cell
+   clips with an ellipsis, so a long "how" never widens the row past its card */
+.vm-sess-list {
+  display: flex;
+  flex-direction: column;
+}
+.vm-sess-row {
+  display: grid;
+  grid-template-columns: 8em 3.5em minmax(7em, 1.2fr) 4.5em 8.5em minmax(0, 1.6fr);
+  align-items: baseline;
+  gap: 0 12px;
+  width: 100%;
+  margin: 0;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+}
+.vm-sess-row + .vm-sess-row,
+.vm-sess-detail + .vm-sess-row {
+  border-top: 1px solid var(--line);
+}
+.vm-sess-row > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vm-sess-how {
+  color: var(--text-1);
+}
+.vm-sess-row:hover,
+.vm-sess-row.open {
+  background: var(--hover);
+  color: var(--text-1);
+}
+.vm-sess-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px 8px 10px;
+  color: var(--text-3);
+  font-size: var(--fs-small);
+}
+.vm-sess-detail .vm-game-note {
+  max-height: none;
+  padding-top: 0;
+}
+.vm-sess-more {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--fs-small);
+  text-align: left;
+}
+/* the account menu's in-game line: the card's status grammar */
+.vm-am-ingame {
+  margin-top: 4px;
+}
+
+/* ---- responsive ---- */
+
+@media (max-width: 1080px) {
+  .vm-servers-body {
+    grid-template-columns: 1fr;
+  }
+  .vm-detail {
+    display: none;
+  }
+}
+
+/* ---- additions of the sub-pixel audit ---- */
+
+/* numbers that update live (counts, pings, stats) hold their columns —
+   proportional digits made neighbors jitter every poll */
+.vm-srv-players,
+.vm-srv-ping,
+.vm-detail-stats b,
+.vm-hc-stats,
+.vm-lb-value b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* a join in flight locks every strip — the lock must also READ: full
+   saturation on a disabled control invites clicks that do nothing */
+.vm-row-join:disabled {
+  filter: saturate(0.5) brightness(0.72);
+}
+
+/* missing hover/disabled states on shared controls */
+.vm-switch:hover {
+  border-color: var(--line-hover);
+}
+.vm-search input::placeholder {
+  color: var(--text-3);
+}
+
+/* rating tile: the long Steam verbiage keeps to one line so the three
+   tiles share a baseline */
+.vm-rating-label span {
+  white-space: nowrap;
+}
+
+/* featured: all staff picks are strictly equal tiles — an odd card count
+   simply leaves the second row's right cell empty (deliberate: sizing one
+   pick differently reads as a ranking the curation doesn't have) */
+
+/* servers right column before the first selection */
+.vm-detail-empty {
+  min-height: 320px;
+  margin-top: 12px;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-3);
+}
+
+/* direct connect: recents hint on a fresh install */
+.vm-direct-empty {
+  color: var(--text-3);
+  font-size: var(--fs-small);
+  padding: 6px 0 2px;
+}
+
+/* hover-card stats: breathing room above the chart */
+.vm-hc-stats {
+  margin-bottom: 6px;
+}
+
+/* toast dismissal */
+.vm-toast-x {
+  margin-left: auto; /* the × pins right whether the message is short or the tile is there */
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.vm-toast-x:hover {
+  color: var(--text-1);
+}
+
+/* ---- settings: sub-nav tabs + theme cards ---- */
+/* Two-pane pages (Settings, Announcements): the page fills the content area
+   and the BODY pane scrolls on its own, so the list beside it never moves.
+   (A sticky list inside the page's scroll container jumped whenever the
+   scroll reset or a shorter section clamped it.) */
+.vm-page-fill {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.vm-settings {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 28px;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+.vm-settings-nav {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+.vm-settings-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  color: var(--text-2);
+  font-size: var(--fs-body);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
+}
+.vm-settings-tab:hover {
+  color: var(--text-1);
+  background: var(--bg-2);
+}
+.vm-settings-tab.on {
+  color: var(--text-1);
+  border-left-color: var(--pink);
+  background: var(--bg-2);
+}
+.vm-settings-tab.on svg {
+  color: var(--pink);
+}
+.vm-settings-body {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable; /* cards don't shift when the scrollbar arrives */
+  /* the pane reaches toward the window edge so its scrollbar sits there;
+     the cards keep their reading width inside it */
+  padding-right: 12px;
+  margin-right: -12px;
+}
+.vm-settings-body > .vm-card {
+  max-width: 760px;
+}
+.vm-theme-grid {
+  display: grid;
+  /* fixed count — the sidebar toggle animates content width, and auto-fill
+     would snap the column count mid-transition */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+/* avatar palette picker + preview (Settings → Profile) */
+.vm-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vm-swatch {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 0 calc(var(--dev-px, 1px) * 2) transparent; /* whole device px — see the account slot */
+  transition: box-shadow var(--t-fast) var(--ease);
+}
+.vm-swatch:hover {
+  box-shadow: 0 0 0 calc(var(--dev-px, 1px) * 3) var(--pink-soft);
+}
+.vm-swatch.on {
+  box-shadow: 0 0 0 calc(var(--dev-px, 1px) * 2) var(--text-1);
+}
+.vm-swatch:focus-visible {
+  outline: calc(var(--dev-px, 1px) * 2) solid var(--pink);
+  outline-offset: calc(var(--dev-px, 1px) * 2);
+}
+.vm-profile-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vm-profile-preview b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14px;
+}
+.vm-profile-preview span {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+.vm-theme-card {
+  display: grid;
+  gap: 7px;
+  padding: 9px 9px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+  color: var(--text-1);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.vm-theme-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+/* selected = the sunset seam, the house "active" mark */
+.vm-theme-card.on {
+  border-color: var(--line-strong-solid);
+}
+.vm-theme-card.on::after {
+  content: '';
+  display: block;
+  height: 2px;
+  margin: 0 -9px -8px;
+  border-radius: 0 0 var(--r-m) var(--r-m);
+  background: var(--grad-sunset-line);
+}
+.vm-theme-chips {
+  display: flex;
+  gap: 4px;
+}
+.vm-theme-chips i {
+  flex: 1;
+  height: 22px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+}
+.vm-theme-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+.vm-theme-name svg {
+  color: var(--pink);
+}
+.vm-theme-hint {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+@media (max-width: 980px) {
+  .vm-settings {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr); /* nav row, then the scrolling pane */
+    gap: 14px;
+  }
+  .vm-settings-nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .vm-settings-tab {
+    justify-content: center;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+  }
+  .vm-settings-tab.on {
+    border-bottom-color: var(--pink);
+  }
+}
+
+/* ---- top bar (components/TopBar.tsx) — a program window's top row ---- */
+.vm-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30; /* under hover cards (70) and menus (300) */
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px 0 10px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--line);
+}
+/* the brand corner: app icon + window title, static like any window's —
+   the custom window chrome (v1) inherits this position */
+.vm-topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 10px 0 4px;
+  user-select: none;
+}
+.vm-topbar-brand img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+.vm-topbar-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-body);
+  letter-spacing: 0.02em;
+  color: var(--text-1);
+  white-space: nowrap;
+}
+/* the nav row — left to right beside the brand, so future buttons append
+   without disturbing anything */
+.vm-topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.vm-topbar-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--text-2);
+  font: 500 var(--fs-small) var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.vm-topbar-item:hover {
+  background: var(--bg-2);
+  color: var(--text-1);
+}
+.vm-topbar-item.active {
+  color: var(--text-1);
+}
+.vm-topbar-item.active svg {
+  color: var(--pink);
+}
+/* the sunset seam — the house "active" mark, along the bar's bottom edge:
+   a 36px item centered in the 56px bar, so bottom −10px lands it */
+.vm-topbar-item::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -10px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--grad-sunset-line);
+  opacity: 0;
+  transition: opacity var(--t-med) var(--ease);
+}
+.vm-topbar-item.active::after {
+  opacity: 1;
+}
+/* ---- account slot + menu (components/AccountMenu.tsx) ----
+   The slot is the tile itself (people are circles, servers squares); the
+   menu hangs under it, flush with the bar's edge — a program window's
+   account menu. The rail keeps the same component at its foot, opening to
+   the right. */
+.vm-account-topbar-slot {
+  margin-left: auto; /* pins to the far right */
+}
+.vm-account {
+  position: relative;
+  display: inline-flex;
+}
+.vm-topbar-account {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: box-shadow var(--t-fast) var(--ease);
+}
+/* rings in whole DEVICE px (--dev-px): the slot sits at a fractional device
+   offset under the UI scale, and a 3 CSS px spread (3.75 device px) put the
+   ring's outer edge on a quarter pixel — a dimmer row (21 vs 25 at 125%) */
+.vm-topbar-account:hover {
+  box-shadow: 0 0 0 calc(var(--dev-px, 1px) * 3) var(--pink-soft);
+}
+.vm-topbar-account.active {
+  box-shadow: 0 0 0 calc(var(--dev-px, 1px) * 2) var(--pink);
+}
+.vm-account-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 90;
+  width: 300px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-2);
+  animation: vm-toast-in 160ms var(--ease);
+}
+.vm-account-rail-slot .vm-account-menu {
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: calc(100% + 8px);
+}
+.vm-account-rail-slot {
+  width: 100%;
+}
+.vm-am-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 10px;
+}
+.vm-am-id {
+  min-width: 0;
+}
+.vm-am-handle {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+}
+.vm-am-edit {
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.vm-am-meta,
+.vm-am-stats {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+.vm-am-meta {
+  margin-top: 1px;
+}
+.vm-am-stats {
+  margin-top: 4px;
+}
+.vm-am-items {
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border-top: 1px solid var(--line);
+}
+.vm-am-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--text-1);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.vm-am-item:hover,
+.vm-am-item:focus-visible {
+  background: var(--hover);
+  outline: none;
+}
+/* narrow windows: labels become tooltips, the nav tightens up */
+@media (max-width: 980px) {
+  .vm-topbar-label {
+    display: none;
+  }
+  .vm-topbar-item {
+    padding: 0 9px;
+  }
+  .vm-topbar {
+    gap: 8px;
+  }
+}
+
+/* ---- XP + badges. The level in
+   two shapes — a chip (the number alone) and an emblem (the number in a
+   rounded square over the sunset); the badge emblem follows the achievement
+   tile's rules (a one-device-px inner highlight, dimmed by opacity never a
+   filter), with its level's pips along the foot when the size has room. */
+.vm-level-chip {
+  display: inline-grid;
+  place-items: center;
+  height: 14px;
+  min-width: 14px;
+  padding: 0 4px;
+  border-radius: 7px;
+  background: var(--grad-sunset);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+/* ---- the rings. Geometry in CSS, in DEVICE px through --dev-px: the face
+   (--ring-face, CSS px), the stroke and the gap whole device px, so the
+   circle's radius and its stroke never land on a half pixel at 125 % */
+.vm-level-ring,
+.vm-avatar-ring {
+  --ring-stroke: calc(var(--dev-px, 1px) * 2);
+  --ring-gap: var(--dev-px, 1px);
+  --ring-box: calc(var(--ring-face) + (var(--ring-stroke) + var(--ring-gap)) * 2);
+  --ring-r: calc(var(--ring-box) / 2 - var(--ring-stroke) / 2);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--ring-box);
+  height: var(--ring-box);
+}
+.vm-avatar-ring.lg {
+  --ring-stroke: calc(var(--dev-px, 1px) * 4);
+}
+.vm-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.vm-ring-svg > circle {
+  cx: 50%;
+  cy: 50%;
+  r: var(--ring-r);
+  fill: none;
+  stroke-width: var(--ring-stroke);
+  transition:
+    stroke-width 180ms var(--ease),
+    stroke 180ms var(--ease),
+    r 180ms var(--ease);
+}
+.vm-ring-track {
+  stroke: var(--line);
+}
+.vm-ring-arc {
+  stroke: url(#vm-play-grad);
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  /* the arc IS the progress: the dash out of the circumference */
+  stroke-dasharray: calc(6.283185307 * var(--ring-r) * var(--f, 0)) calc(6.283185307 * var(--ring-r));
+  transition:
+    stroke-dasharray 600ms var(--ease),
+    stroke-width 180ms var(--ease);
+}
+.vm-level-ring-n {
+  position: relative;
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+/* the hero's level plate — at the right end: the micro label, the number in
+   the sunset, the words ("411 XP · 189 to level 4") */
+.vm-profile-level {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  margin-left: auto;
+  padding-left: 16px;
+  flex: none;
+  text-align: right;
+}
+.vm-deck-level-label {
+  color: var(--text-2);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.vm-deck-level-n {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--grad-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.vm-profile-level-words {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+/* a badge is a PICTURE, not a tile — an SVG pictogram with its
+   level's ornaments drawn in the same box; no tile, no pips. Not earned yet =
+   the hollow outline, in the muted ink. */
+.vm-badge-emblem {
+  display: inline-block;
+  flex: none;
+  overflow: visible;
+}
+.vm-badge-emblem.locked {
+  color: var(--text-3);
+}
+.vm-badge-family {
+  margin-top: 8px;
+}
+.vm-badge-family-name {
+  margin-bottom: 6px;
+  color: var(--text-3);
+  font-size: var(--fs-3xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.vm-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+/* the server coins sit close — a collection, not a list */
+.vm-badge-row-coins {
+  gap: 10px 6px;
+}
+.vm-badge-row-road {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(216px, 1fr));
+  gap: 10px 14px;
+}
+.vm-badge-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.vm-badge-item-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+.vm-badge-item-text > b {
+  color: var(--text-1);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vm-badge-item-text > span {
+  line-height: 1.3;
+}
+/* ---- the badge case's server cards — mini server cards that turn on hover
+   to show their back: Home's cover card in miniature. The cover, the name, the level
+   plate, your level bar as the foot; the back is your history there. AT REST
+   neither face carries a transform (crisp text at any zoom): the 3D context
+   exists only while the card is turning (.vm-sbc-flying), and the turn is
+   written frame by frame on the main thread (components/ServerBadgeCard.tsx).
+   4:3, not 16:9 — the back's six lines have to fit at the largest text scale. */
+.vm-sbc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+.vm-sbc {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-s);
+  background: var(--bg-2);
+  color: var(--text-1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.vm-sbc-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.vm-sbc-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 calc(var(--dev-px, 1px) * 1) var(--line);
+}
+.vm-sbc-rear {
+  padding: 7px 9px 6px;
+  visibility: hidden;
+}
+.vm-sbc-back .vm-sbc-front {
+  visibility: hidden;
+}
+.vm-sbc-back .vm-sbc-rear {
+  visibility: visible;
+}
+/* mid-turn only: the perspective, each face seen from where it is */
+.vm-sbc-flying {
+  perspective: 720px;
+}
+.vm-sbc-flying .vm-sbc-inner {
+  transform-style: preserve-3d;
+}
+.vm-sbc-flying .vm-sbc-face {
+  visibility: visible;
+  backface-visibility: hidden;
+}
+.vm-sbc-flying .vm-sbc-rear {
+  transform: rotateY(180deg);
+}
+/* the front */
+.vm-sbc-media {
+  position: absolute;
+  inset: 0;
+}
+.vm-sbc-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 10, 18, 0) 42%, rgba(8, 10, 18, 0.88) 100%);
+}
+.vm-sbc-name {
+  position: absolute;
+  left: 8px;
+  right: 38px;
+  bottom: 8px;
+  z-index: 1;
+  overflow: hidden;
+  color: #fff;
+  font-size: var(--fs-xxs);
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+.vm-sbc-front-level {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: var(--fs-3xs);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.vm-sbc-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: calc(var(--dev-px, 1px) * 3);
+  border-radius: 0;
+}
+/* the back */
+.vm-sbc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vm-sbc-rear-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-xxs);
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vm-sbc-rear-level {
+  flex: none;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-3xs);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.vm-sbc-way {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 5px 0 4px;
+}
+.vm-sbc-way > .vm-lvl-bar {
+  flex: 1;
+  min-width: 0;
+}
+.vm-sbc-xp {
+  flex: none;
+}
+.vm-sbc-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: calc(10px * var(--text-scale));
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vm-sbc-line svg {
+  flex: none;
+}
+
+.vm-history-level {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+/* the history block's level line: its own row under the stats and the button,
+   which stay on the line they had */
+.vm-history-level {
+  flex-basis: 100%;
+}
+
+/* ---- the marks beside a handle (roles, then the top badges), the role
+   badges' two colours, the feed */
+.vm-handle-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* the role marks — RIBBONS: a dark gray interior inside a
+   one-device-px outline, skewed like the shelf's FULL ribbon (the contents
+   skewed back). Staff: the golden outline, the logo (the wordmark's
+   own image, small, in place of the drawn VI); Creator: the outline in the
+   blue-teal (a two-layer background paints a gradient border),
+   an arcade stick. `size` is the height (set inline). */
+.vm-role-badge {
+  --role-ink: var(--amber);
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 0 7px;
+  border: calc(var(--dev-px, 1px) * 1) solid rgba(255, 180, 84, 0.6);
+  border-radius: 2px;
+  background: rgb(24, 24, 28);
+  color: var(--role-ink);
+  transform: skewX(-10deg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+.vm-role-creator {
+  --role-ink: #9db1ff;
+  border-color: transparent;
+  background:
+    linear-gradient(rgb(24, 24, 28), rgb(24, 24, 28)) padding-box,
+    linear-gradient(135deg, #2ad4c4, #4e7cff) border-box;
+}
+.vm-role-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transform: skewX(10deg);
+}
+.vm-role-logo {
+  display: block;
+  flex: none;
+  object-fit: contain;
+}
+.vm-role-text {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.vm-btn-sm {
+  padding: 3px 9px;
+  font-size: var(--fs-xs);
+}
+.vm-btn-sm .vm-vimark {
+  width: 14px;
+  height: 14px;
+}
+.vm-post-compose {
+  display: grid;
+  gap: 6px;
+}
+.vm-post-input {
+  width: 100%;
+  resize: vertical;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg-2);
+  color: var(--text-1);
+  font: inherit;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+.vm-post-input:focus {
+  outline: none;
+  border-color: var(--line-hover);
+}
+.vm-post-compose-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vm-post-count,
+.vm-post-hint {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+.vm-post-hint {
+  margin-left: auto;
+}
+.vm-post-list {
+  display: grid;
+  gap: 2px;
+}
+.vm-post {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 6px;
+  margin: 0 -6px;
+  border-radius: var(--r-s);
+}
+.vm-post:hover {
+  background: var(--hover);
+}
+.vm-post-body {
+  flex: 1;
+  min-width: 0;
+}
+.vm-post-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--fs-xs);
+}
+.vm-post-head > b {
+  color: var(--text-1);
+  font-weight: 600;
+}
+.vm-post-head > span {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+.vm-post-body > p {
+  margin: 2px 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vm-post-x {
+  flex: none;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+}
+.vm-post:hover .vm-post-x,
+.vm-post-x:focus-visible {
+  opacity: 1;
+}
+
+.vm-avatar-ring-face {
+  display: grid;
+  place-items: center;
+}
+.vm-avatar-ring-face {
+  display: grid;
+  place-items: center;
+  transition: opacity 160ms var(--ease);
+}
+/* the tile's reveal: the arc thickens OUTWARD by half a device px and the
+   track brightens; the face fades and the number takes its place inside the
+   ring — no scale, so nothing around the slot ever moves */
+.vm-avatar-ring-level {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 160ms var(--ease);
+  pointer-events: none;
+}
+.vm-topbar-account:hover .vm-avatar-ring.reveal .vm-avatar-ring-level,
+.vm-topbar-account:focus-visible .vm-avatar-ring.reveal .vm-avatar-ring-level {
+  opacity: 1;
+}
+.vm-topbar-account:hover .vm-avatar-ring.reveal .vm-avatar-ring-face,
+.vm-topbar-account:focus-visible .vm-avatar-ring.reveal .vm-avatar-ring-face {
+  opacity: 0;
+}
+.vm-topbar-account:hover .vm-avatar-ring.reveal > .vm-ring-svg > circle,
+.vm-topbar-account:focus-visible .vm-avatar-ring.reveal > .vm-ring-svg > circle {
+  stroke-width: calc(var(--dev-px, 1px) * 3);
+  r: calc(var(--ring-r) + var(--dev-px, 1px) / 2);
+}
+.vm-topbar-account:hover .vm-avatar-ring.reveal .vm-ring-track,
+.vm-topbar-account:focus-visible .vm-avatar-ring.reveal .vm-ring-track {
+  stroke: var(--line-hover);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vm-ring-svg > circle,
+  .vm-ring-arc,
+  .vm-avatar-ring-level,
+  .vm-avatar-ring-face {
+    transition: none;
+  }
+}

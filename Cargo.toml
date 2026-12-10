@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["crates/vicem-core", "crates/vicem-runtime", "crates/vicem-sixm", "crates/vicem-world", "crates/vicem-host", "crates/vicem-masterlist", "apps/launcher/src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
+sha2 = "0.10"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+walkdir = "2"
+# the layer's source tarball (codeload's .tar.gz) — unpacked by ViceM, never built inside
+tar = "0.4"
+flate2 = "1"
